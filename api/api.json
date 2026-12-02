@@ -51282,10 +51282,10 @@
           "kind": "method",
           "static": false,
           "async": false,
-          "signature": "::addDefaultDockItem(getItem)",
+          "signature": "::addDefaultDockItem(getItem, placement)",
           "category": "Dock Items",
           "visibility": "Extended",
-          "description": "Register a dock item's initial visibility declaration without constructing\nit during package activation. Call this from the package's synchronous\nbootstrap and dispose the registration when the package deactivates.\n\nAfter the synchronous package bootstraps, the workspace calls `getItem`\nand reads the item's `getDefaultVisibility()`. It reserves the dock's space\nbefore the first workspace frame, then opens its content after layout\nrestoration. A saved dock layout takes precedence over defaults.\nRegistrations made after this initial preparation do not open automatically.\n\nDisposing cancels an unfinished default opening. The package retains\nownership of the item and is responsible for destroying it on deactivation.",
+          "description": "Register a dock item's initial visibility declaration without constructing\nit during package activation. Call this from the package's synchronous\nbootstrap and dispose the registration when the package deactivates.\n\nAfter the synchronous package bootstraps, the workspace checks `placement`\nwhen provided and only calls `getItem` for an eligible dock. The actual\nitem still determines its visibility, location and size. The workspace\nreserves the dock's space before the first workspace frame, then opens its\ncontent after layout restoration. A saved dock layout takes precedence over\ndefaults.\nRegistrations made after this initial preparation do not open automatically.\n\nDisposing cancels an unfinished default opening. The package retains\nownership of the item and is responsible for destroying it on deactivation.",
           "summary": "Register a dock item's initial visibility declaration without constructing it during package activation. Call this from the package's synchronous bootstrap and dispose the registration when the package deactivates.",
           "parameters": [
             {
@@ -51296,13 +51296,22 @@
               "type": "Function",
               "description": "Return the package's current dock item synchronously.",
               "defaultValue": null
+            },
+            {
+              "name": "placement",
+              "source": "placement",
+              "optional": true,
+              "rest": false,
+              "type": "Object",
+              "description": "An optional lightweight declaration of the item's synchronous `getDefaultVisibility()`, `getDefaultLocation()` and, if needed to determine its location, `getAllowedLocations()` methods.",
+              "defaultValue": null
             }
           ],
           "returnType": "Disposable",
           "returnDescription": "The registration to dispose when the package deactivates.",
           "throws": [],
           "propertyType": null,
-          "line": 1304
+          "line": 1307
         },
         {
           "name": "clear",
@@ -51348,7 +51357,7 @@
           "returnDescription": "that resolves once they are empty.",
           "throws": [],
           "propertyType": null,
-          "line": 1645
+          "line": 1659
         },
         {
           "name": "observeTextEditors",
@@ -51385,7 +51394,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2278
+          "line": 2292
         },
         {
           "name": "observePaneItems",
@@ -51422,7 +51431,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2296
+          "line": 2310
         },
         {
           "name": "onDidChangePaneItemURI",
@@ -51449,7 +51458,7 @@
           "returnDescription": "Subscription to the URI changes.",
           "throws": [],
           "propertyType": null,
-          "line": 2313
+          "line": 2327
         },
         {
           "name": "onDidChangeActivePaneItem",
@@ -51486,7 +51495,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2357
+          "line": 2371
         },
         {
           "name": "onDidStopChangingActivePaneItem",
@@ -51523,7 +51532,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2378
+          "line": 2392
         },
         {
           "name": "onDidChangeActiveTextEditor",
@@ -51560,7 +51569,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2393
+          "line": 2407
         },
         {
           "name": "observeActivePaneItem",
@@ -51597,7 +51606,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2408
+          "line": 2422
         },
         {
           "name": "observeActiveTextEditor",
@@ -51634,7 +51643,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2425
+          "line": 2439
         },
         {
           "name": "onDidChangeActiveFileTextEditor",
@@ -51671,7 +51680,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2442
+          "line": 2456
         },
         {
           "name": "observeActiveFileTextEditor",
@@ -51708,7 +51717,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2457
+          "line": 2471
         },
         {
           "name": "onDidChangeActiveEmbeddedTextEditor",
@@ -51745,7 +51754,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2474
+          "line": 2488
         },
         {
           "name": "observeActiveEmbeddedTextEditor",
@@ -51782,7 +51791,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2489
+          "line": 2503
         },
         {
           "name": "onDidOpen",
@@ -51859,7 +51868,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2511
+          "line": 2525
         },
         {
           "name": "onDidAddPane",
@@ -51906,7 +51915,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2526
+          "line": 2540
         },
         {
           "name": "onWillDestroyPane",
@@ -51953,7 +51962,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2544
+          "line": 2558
         },
         {
           "name": "onDidDestroyPane",
@@ -52000,7 +52009,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2562
+          "line": 2576
         },
         {
           "name": "observePanes",
@@ -52037,7 +52046,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2579
+          "line": 2593
         },
         {
           "name": "onDidChangeActivePane",
@@ -52074,7 +52083,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2595
+          "line": 2609
         },
         {
           "name": "observeActivePane",
@@ -52111,7 +52120,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2610
+          "line": 2624
         },
         {
           "name": "onDidAddPaneItem",
@@ -52178,7 +52187,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2629
+          "line": 2643
         },
         {
           "name": "onWillDestroyPaneItem",
@@ -52245,7 +52254,7 @@
           "returnDescription": "on which `.dispose` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2649
+          "line": 2663
         },
         {
           "name": "onDidDestroyPaneItem",
@@ -52312,7 +52321,7 @@
           "returnDescription": "on which `.dispose` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2668
+          "line": 2682
         },
         {
           "name": "onDidAddTextEditor",
@@ -52379,7 +52388,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2688
+          "line": 2702
         },
         {
           "name": "open",
@@ -52555,7 +52564,7 @@
           "returnDescription": "that resolves to the opened item, or `undefined` when cancelled or refused.",
           "throws": [],
           "propertyType": null,
-          "line": 2731
+          "line": 2745
         },
         {
           "name": "hide",
@@ -52582,7 +52591,7 @@
           "returnDescription": "indicating whether any visible matching items were found and hiding or closing was requested.",
           "throws": [],
           "propertyType": null,
-          "line": 3211
+          "line": 3225
         },
         {
           "name": "toggle",
@@ -52609,7 +52618,7 @@
           "returnDescription": "that resolves when the item is shown or hidden, or to `false` if closing a center item is prevented or cancelled. Rejects if closing fails.",
           "throws": [],
           "propertyType": null,
-          "line": 3265
+          "line": 3279
         },
         {
           "name": "createItemForURI",
@@ -52663,7 +52672,7 @@
           "returnDescription": "that resolves to the {@link TextEditor} (or other item) for the given URI.",
           "throws": [],
           "propertyType": null,
-          "line": 3407
+          "line": 3421
         },
         {
           "name": "isTextEditor",
@@ -52690,7 +52699,7 @@
           "returnDescription": "that is `true` if `object` is a `TextEditor`.",
           "throws": [],
           "propertyType": null,
-          "line": 3614
+          "line": 3628
         },
         {
           "name": "buildTextEditor",
@@ -52717,7 +52726,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3628
+          "line": 3642
         },
         {
           "name": "buildSelectList",
@@ -52744,7 +52753,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3672
+          "line": 3686
         },
         {
           "name": "addSelectList",
@@ -52850,7 +52859,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3707
+          "line": 3721
         },
         {
           "name": "buildInputDialog",
@@ -52877,7 +52886,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3735
+          "line": 3749
         },
         {
           "name": "addInputDialog",
@@ -52973,7 +52982,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3759
+          "line": 3773
         },
         {
           "name": "popModal",
@@ -53000,7 +53009,7 @@
           "returnDescription": "— `false` when there is no step to go back to.",
           "throws": [],
           "propertyType": null,
-          "line": 3792
+          "line": 3806
         },
         {
           "name": "popModalTo",
@@ -53027,7 +53036,7 @@
           "returnDescription": "— `false` when the index is not an earlier step.",
           "throws": [],
           "propertyType": null,
-          "line": 3806
+          "line": 3820
         },
         {
           "name": "getModalTrail",
@@ -53044,7 +53053,7 @@
           "returnDescription": "of `String` labels, root first; empty when no flow is active.",
           "throws": [],
           "propertyType": null,
-          "line": 3818
+          "line": 3832
         },
         {
           "name": "onDidChangeModalTrail",
@@ -53071,7 +53080,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 3833
+          "line": 3847
         },
         {
           "name": "reopenItem",
@@ -53088,7 +53097,7 @@
           "returnDescription": "that is resolved when the item is opened",
           "throws": [],
           "propertyType": null,
-          "line": 3847
+          "line": 3861
         },
         {
           "name": "addOpener",
@@ -53144,7 +53153,7 @@
           "returnDescription": "on which `.dispose()` can be called to remove the opener.",
           "throws": [],
           "propertyType": null,
-          "line": 3890
+          "line": 3904
         },
         {
           "name": "onWillResolvePathOpeners",
@@ -53171,7 +53180,7 @@
           "returnDescription": "Removes this callback; opener registrations remain separately owned.",
           "throws": [],
           "propertyType": null,
-          "line": 3920
+          "line": 3934
         },
         {
           "name": "addPathOpener",
@@ -53298,7 +53307,7 @@
           "returnDescription": "Removes this opener and its preview capabilities.",
           "throws": [],
           "propertyType": null,
-          "line": 3964
+          "line": 3978
         },
         {
           "name": "getAvailablePathOpeners",
@@ -53344,7 +53353,7 @@
           "returnDescription": "Descriptors containing `id`, `label`, `isDefault` and `destinations`.",
           "throws": [],
           "propertyType": null,
-          "line": 4060
+          "line": 4074
         },
         {
           "name": "openPathInNewWindow",
@@ -53440,7 +53449,7 @@
           "returnDescription": "Resolves after requesting the new window.",
           "throws": [],
           "propertyType": null,
-          "line": 4166
+          "line": 4180
         },
         {
           "name": "getPaneItems",
@@ -53457,7 +53466,7 @@
           "returnDescription": "of items.",
           "throws": [],
           "propertyType": null,
-          "line": 4224
+          "line": 4238
         },
         {
           "name": "getActivePaneItem",
@@ -53474,7 +53483,7 @@
           "returnDescription": "The active item, or undefined when the active pane is empty.",
           "throws": [],
           "propertyType": null,
-          "line": 4236
+          "line": 4250
         },
         {
           "name": "getTextEditors",
@@ -53491,7 +53500,7 @@
           "returnDescription": "of {@link TextEditor TextEditors}.",
           "throws": [],
           "propertyType": null,
-          "line": 4249
+          "line": 4263
         },
         {
           "name": "getActiveTextEditor",
@@ -53508,7 +53517,7 @@
           "returnDescription": "or `undefined` if the workspace center's current active item is not a {@link TextEditor}.",
           "throws": [],
           "propertyType": null,
-          "line": 4279
+          "line": 4293
         },
         {
           "name": "getTextEditorForElement",
@@ -53554,7 +53563,7 @@
           "returnDescription": "The containing editor, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 4302
+          "line": 4316
         },
         {
           "name": "getFocusedTextEditor",
@@ -53591,7 +53600,7 @@
           "returnDescription": "The focused editor, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 4326
+          "line": 4340
         },
         {
           "name": "getActiveFileTextEditor",
@@ -53608,7 +53617,7 @@
           "returnDescription": "or `undefined` when the active item holds no file content.",
           "throws": [],
           "propertyType": null,
-          "line": 4349
+          "line": 4363
         },
         {
           "name": "getActiveEmbeddedTextEditor",
@@ -53625,7 +53634,7 @@
           "returnDescription": "or `undefined` when nothing editable is active.",
           "throws": [],
           "propertyType": null,
-          "line": 4379
+          "line": 4393
         },
         {
           "name": "saveActivePaneItem",
@@ -53652,7 +53661,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4422
+          "line": 4436
         },
         {
           "name": "saveActivePaneItemAs",
@@ -53679,7 +53688,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4443
+          "line": 4457
         },
         {
           "name": "destroyActivePaneItem",
@@ -53696,7 +53705,7 @@
           "returnDescription": "Whether the active item was closed.",
           "throws": [],
           "propertyType": null,
-          "line": 4470
+          "line": 4484
         },
         {
           "name": "getActivePaneContainer",
@@ -53713,7 +53722,7 @@
           "returnDescription": "or the {@link WorkspaceCenter}.",
           "throws": [],
           "propertyType": null,
-          "line": 4486
+          "line": 4500
         },
         {
           "name": "getPanes",
@@ -53730,7 +53739,7 @@
           "returnDescription": "of {@link Pane Panes}.",
           "throws": [],
           "propertyType": null,
-          "line": 4498
+          "line": 4512
         },
         {
           "name": "getVisiblePanes",
@@ -53747,7 +53756,7 @@
           "returnDescription": "The panes available in the current presentation.",
           "throws": [],
           "propertyType": null,
-          "line": 4512
+          "line": 4526
         },
         {
           "name": "getActivePane",
@@ -53764,7 +53773,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4529
+          "line": 4543
         },
         {
           "name": "focusPaneInDirection",
@@ -53810,7 +53819,7 @@
           "returnDescription": "The pane that received focus.",
           "throws": [],
           "propertyType": null,
-          "line": 4543
+          "line": 4557
         },
         {
           "name": "movePaneItem",
@@ -53846,7 +53855,7 @@
           "returnDescription": "The final {pane, item}.",
           "throws": [],
           "propertyType": null,
-          "line": 4560
+          "line": 4574
         },
         {
           "name": "copyPaneItem",
@@ -53882,7 +53891,7 @@
           "returnDescription": "The final {pane, item}, or null when copy() is absent or canCopy() returns false; cancellation rejects with ABORT_ERR.",
           "throws": [],
           "propertyType": null,
-          "line": 4574
+          "line": 4588
         },
         {
           "name": "activateNextPane",
@@ -53899,7 +53908,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4584
+          "line": 4598
         },
         {
           "name": "activatePreviousPane",
@@ -53916,7 +53925,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4594
+          "line": 4608
         },
         {
           "name": "paneContainerForURI",
@@ -53943,7 +53952,7 @@
           "returnDescription": ", the {@link WorkspaceCenter}, or `undefined` if no item exists with the given URI.",
           "throws": [],
           "propertyType": null,
-          "line": 4609
+          "line": 4623
         },
         {
           "name": "paneContainerForItem",
@@ -53970,7 +53979,7 @@
           "returnDescription": ", the {@link WorkspaceCenter}, or `undefined` if no pane container contains the given item.",
           "throws": [],
           "propertyType": null,
-          "line": 4623
+          "line": 4637
         },
         {
           "name": "paneForURI",
@@ -53997,7 +54006,7 @@
           "returnDescription": "or `undefined` if no item exists with the given URI.",
           "throws": [],
           "propertyType": null,
-          "line": 4636
+          "line": 4650
         },
         {
           "name": "paneForItem",
@@ -54024,7 +54033,7 @@
           "returnDescription": "or `undefined` if no pane exists for the given item.",
           "throws": [],
           "propertyType": null,
-          "line": 4654
+          "line": 4668
         },
         {
           "name": "closeActivePaneItemOrEmptyPaneOrWindow",
@@ -54051,7 +54060,7 @@
           "returnDescription": "The selected close operation, or undefined when closing an empty window is disabled.",
           "throws": [],
           "propertyType": null,
-          "line": 4684
+          "line": 4698
         },
         {
           "name": "getCenter",
@@ -54068,7 +54077,7 @@
           "returnDescription": "The document-pane aggregate for this workspace.",
           "throws": [],
           "propertyType": null,
-          "line": 4779
+          "line": 4793
         },
         {
           "name": "getLeftDock",
@@ -54085,7 +54094,7 @@
           "returnDescription": "The main window's dock.",
           "throws": [],
           "propertyType": null,
-          "line": 4790
+          "line": 4804
         },
         {
           "name": "getRightDock",
@@ -54102,7 +54111,7 @@
           "returnDescription": "The main window's dock.",
           "throws": [],
           "propertyType": null,
-          "line": 4801
+          "line": 4815
         },
         {
           "name": "getBottomDock",
@@ -54119,7 +54128,7 @@
           "returnDescription": "The main window's dock.",
           "throws": [],
           "propertyType": null,
-          "line": 4812
+          "line": 4826
         },
         {
           "name": "beginLayoutResize",
@@ -54136,7 +54145,7 @@
           "returnDescription": "Ends this resize session; repeated disposal is safe.",
           "throws": [],
           "propertyType": null,
-          "line": 4845
+          "line": 4859
         },
         {
           "name": "beginLayoutDrag",
@@ -54153,7 +54162,7 @@
           "returnDescription": "on which `.dispose()` ends the drag. It is safe to call more than once, which these gestures usually need: a mouseup, a mousemove that finds no button held any more, a teardown mid-drag.",
           "throws": [],
           "propertyType": null,
-          "line": 4874
+          "line": 4888
         },
         {
           "name": "getBottomPanels",
@@ -54170,7 +54179,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 4890
+          "line": 4904
         },
         {
           "name": "addBottomPanel",
@@ -54227,7 +54236,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4906
+          "line": 4920
         },
         {
           "name": "getLeftPanels",
@@ -54244,7 +54253,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 4917
+          "line": 4931
         },
         {
           "name": "addLeftPanel",
@@ -54301,7 +54310,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4933
+          "line": 4947
         },
         {
           "name": "getRightPanels",
@@ -54318,7 +54327,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 4944
+          "line": 4958
         },
         {
           "name": "addRightPanel",
@@ -54375,7 +54384,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4960
+          "line": 4974
         },
         {
           "name": "getTopPanels",
@@ -54392,7 +54401,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 4971
+          "line": 4985
         },
         {
           "name": "addTopPanel",
@@ -54449,7 +54458,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4987
+          "line": 5001
         },
         {
           "name": "getHeaderPanels",
@@ -54466,7 +54475,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 4998
+          "line": 5012
         },
         {
           "name": "addHeaderPanel",
@@ -54523,7 +54532,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5014
+          "line": 5028
         },
         {
           "name": "getFooterPanels",
@@ -54540,7 +54549,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 5025
+          "line": 5039
         },
         {
           "name": "addFooterPanel",
@@ -54597,7 +54606,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5041
+          "line": 5055
         },
         {
           "name": "getModalPanels",
@@ -54614,7 +54623,7 @@
           "returnDescription": "The panels in this main-window location.",
           "throws": [],
           "propertyType": null,
-          "line": 5052
+          "line": 5066
         },
         {
           "name": "addModalPanel",
@@ -54721,7 +54730,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5073
+          "line": 5087
         },
         {
           "name": "panelForItem",
@@ -54748,7 +54757,7 @@
           "returnDescription": "associated with the given item. Returns `null` when the item has no panel.",
           "throws": [],
           "propertyType": null,
-          "line": 5087
+          "line": 5101
         },
         {
           "name": "scan",
@@ -54863,7 +54872,7 @@
           "returnDescription": "with a `cancel()` method that will cancel all of the underlying searches that were started as part of this scan.",
           "throws": [],
           "propertyType": null,
-          "line": 5151
+          "line": 5165
         },
         {
           "name": "replace",
@@ -54927,7 +54936,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5417
+          "line": 5431
         }
       ]
     },
@@ -57302,5 +57311,5 @@
     }
   ],
   "memberCount": 1660,
-  "generatedAt": "2026-12-02T07:01:17.471Z"
+  "generatedAt": "2026-12-02T07:34:34.573Z"
 }
