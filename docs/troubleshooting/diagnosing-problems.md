@@ -40,4 +40,6 @@ This clears remembered window state while keeping your settings, keymap and pack
 
 Back up the profile before changing it. Reset one customization by clearing its personal file; Settings can also restore individual setting defaults. For a fresh profile, rename `~/.lumine` to a backup and start Lumine again. Use `LUMINE_HOME` to try an isolated profile while keeping your usual one.
 
+Ask for help with setup or troubleshooting in the [Lumine Discord](https://discord.gg/VkUdqcu2vc).
+
 When reporting an issue, include the Lumine version, OS, reproduction steps, relevant console errors and the result of the safe-mode test. Report editor issues in the [editor repository](https://github.com/lumine-code/lumine/issues), or package issues in the package's repository.
