@@ -20555,12 +20555,12 @@ off-screen.</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Number</code><span class="api-return-separator"> — </span><span class="api-return-copy">positive distance multiplier.</span></p></section></div>
                     </article>
 
-                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getsmoothscrolling" data-api-entry="texteditor getsmoothscrolling ::getsmoothscrolling() are mouse wheel and scroll command movements animated?" data-api-expandable>
+                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getsmoothscrolling" data-api-entry="texteditor getsmoothscrolling ::getsmoothscrolling() is smooth scrolling enabled for wheel input, scroll commands and held up and down keys?" data-api-expandable>
                       <div class="api-member-heading">
                         <h4><button class="api-member-toggle" id="texteditor-instance-getsmoothscrolling-toggle" type="button" aria-expanded="false" aria-controls="texteditor-instance-getsmoothscrolling-panel"><span class="api-member-disclosure" aria-hidden="true"></span><code class="api-signature"><span class="api-signature-name">get<wbr>Smooth<wbr>Scrolling</span><span class="api-signature-parameters">()</span></code></button></h4>
                         <div class="api-member-meta"><span class="api-badge api-badge-experimental">Experimental</span><a class="api-source" href="https://github.com/lumine-code/lumine/blob/master/src/text-editor.js#L8910" title="src/text-editor.js:8910" aria-label="View source for getSmoothScrolling(), line 8910">L8910</a><a class="api-anchor" href="#texteditor-instance-getsmoothscrolling" aria-label="Link to ::getSmoothScrolling()">#</a></div>
                       </div>
-                      <div class="api-member-panel" id="texteditor-instance-getsmoothscrolling-panel" aria-labelledby="texteditor-instance-getsmoothscrolling-toggle" hidden="until-found"><div class="api-description-body"><p>Are mouse wheel and scroll command movements animated?</p>
+                      <div class="api-member-panel" id="texteditor-instance-getsmoothscrolling-panel" aria-labelledby="texteditor-instance-getsmoothscrolling-toggle" hidden="until-found"><div class="api-description-body"><p>Is smooth scrolling enabled for wheel input, scroll commands and held Up and Down keys?</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Boolean</code><span class="api-return-separator"></span></p></section></div>
                     </article>
 
@@ -20577,16 +20577,16 @@ A duration of zero scrolls without a glide.</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Number</code><span class="api-return-separator"> — </span><span class="api-return-copy">non-negative duration in milliseconds.</span></p></section></div>
                     </article>
 
-                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getcommandscrollduration" data-api-entry="texteditor getcommandscrollduration ::getcommandscrollduration() maximum animation duration in milliseconds for `editor:scroll-up` and
-`editor:scroll-down`. long movements and existing velocity can shorten it.
-a duration of zero scrolls without a glide." data-api-expandable>
+                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getcommandscrollduration" data-api-entry="texteditor getcommandscrollduration ::getcommandscrollduration() time in milliseconds for one normal or precise scroll step. with smooth
+scrolling enabled, holding either shortcut continues at the same speed.
+zero selects immediate steps with system key repeat." data-api-expandable>
                       <div class="api-member-heading">
                         <h4><button class="api-member-toggle" id="texteditor-instance-getcommandscrollduration-toggle" type="button" aria-expanded="false" aria-controls="texteditor-instance-getcommandscrollduration-panel"><span class="api-member-disclosure" aria-hidden="true"></span><code class="api-signature"><span class="api-signature-name">get<wbr>Command<wbr>Scroll<wbr>Duration</span><span class="api-signature-parameters">()</span></code></button></h4>
                         <div class="api-member-meta"><span class="api-badge api-badge-experimental">Experimental</span><a class="api-source" href="https://github.com/lumine-code/lumine/blob/master/src/text-editor.js#L8940" title="src/text-editor.js:8940" aria-label="View source for getCommandScrollDuration(), line 8940">L8940</a><a class="api-anchor" href="#texteditor-instance-getcommandscrollduration" aria-label="Link to ::getCommandScrollDuration()">#</a></div>
                       </div>
-                      <div class="api-member-panel" id="texteditor-instance-getcommandscrollduration-panel" aria-labelledby="texteditor-instance-getcommandscrollduration-toggle" hidden="until-found"><div class="api-description-body"><p>Maximum animation duration in milliseconds for <code>editor:scroll-up</code> and
-<code>editor:scroll-down</code>. Long movements and existing velocity can shorten it.
-A duration of zero scrolls without a glide.</p>
+                      <div class="api-member-panel" id="texteditor-instance-getcommandscrollduration-panel" aria-labelledby="texteditor-instance-getcommandscrollduration-toggle" hidden="until-found"><div class="api-description-body"><p>Time in milliseconds for one normal or precise scroll step. With smooth
+scrolling enabled, holding either shortcut continues at the same speed.
+Zero selects immediate steps with system key repeat.</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Number</code><span class="api-return-separator"> — </span><span class="api-return-copy">non-negative duration in milliseconds.</span></p></section></div>
                     </article>
 
@@ -20601,16 +20601,16 @@ A duration of zero scrolls without a glide.</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Number</code><span class="api-return-separator"> — </span><span class="api-return-copy">positive distance multiplier.</span></p></section></div>
                     </article>
 
-                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getcommandscrolldistance" data-api-entry="texteditor getcommandscrolldistance ::getcommandscrolldistance() distance scrolled by `editor:scroll-up` and `editor:scroll-down`, measured
-in editor heights. seeded from config; the increase/decrease scroll
-distance commands adjust it per editor." data-api-expandable>
+                    <article class="api-member api-member-method api-member-has-description" id="texteditor-instance-getcommandscrolldistance" data-api-entry="texteditor getcommandscrolldistance ::getcommandscrolldistance() distance of one normal scroll step in editor heights. precise scrolling
+uses one quarter of this distance over the same duration. both modes
+leave the cursor in place in the document." data-api-expandable>
                       <div class="api-member-heading">
                         <h4><button class="api-member-toggle" id="texteditor-instance-getcommandscrolldistance-toggle" type="button" aria-expanded="false" aria-controls="texteditor-instance-getcommandscrolldistance-panel"><span class="api-member-disclosure" aria-hidden="true"></span><code class="api-signature"><span class="api-signature-name">get<wbr>Command<wbr>Scroll<wbr>Distance</span><span class="api-signature-parameters">()</span></code></button></h4>
                         <div class="api-member-meta"><span class="api-badge api-badge-experimental">Experimental</span><a class="api-source" href="https://github.com/lumine-code/lumine/blob/master/src/text-editor.js#L8968" title="src/text-editor.js:8968" aria-label="View source for getCommandScrollDistance(), line 8968">L8968</a><a class="api-anchor" href="#texteditor-instance-getcommandscrolldistance" aria-label="Link to ::getCommandScrollDistance()">#</a></div>
                       </div>
-                      <div class="api-member-panel" id="texteditor-instance-getcommandscrolldistance-panel" aria-labelledby="texteditor-instance-getcommandscrolldistance-toggle" hidden="until-found"><div class="api-description-body"><p>Distance scrolled by <code>editor:scroll-up</code> and <code>editor:scroll-down</code>, measured
-in editor heights. Seeded from config; the increase/decrease scroll
-distance commands adjust it per editor.</p>
+                      <div class="api-member-panel" id="texteditor-instance-getcommandscrolldistance-panel" aria-labelledby="texteditor-instance-getcommandscrolldistance-toggle" hidden="until-found"><div class="api-description-body"><p>Distance of one normal scroll step in editor heights. Precise scrolling
+uses one quarter of this distance over the same duration. Both modes
+leave the cursor in place in the document.</p>
 </div><section class="api-return-section"><h5>Returns</h5><p class="api-return-value"><code class="api-type-expression">Number</code><span class="api-return-separator"> — </span><span class="api-return-copy">positive distance in editor heights.</span></p></section></div>
                     </article>
 

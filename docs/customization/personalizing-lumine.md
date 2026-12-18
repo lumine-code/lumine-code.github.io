@@ -19,6 +19,27 @@ Open the config file with `application:open-your-config`. Base settings live und
 }
 ```
 
+## Scrolling
+
+Use **Alt+Page Down** or **Alt+Page Up** to scroll without moving the cursor in the document. Add **Shift** for precise scrolling. Both modes take 150 ms per step by default.
+
+| Mode | Shortcut | Default step |
+| --- | --- | --- |
+| Normal | Alt+Page Up or Alt+Page Down | 1/4 of the editor height |
+| Precise | Alt+Shift+Page Up or Alt+Shift+Page Down | 1/16 of the editor height |
+
+With **Smooth Scrolling** on, a tap completes one step in the mode you started with. Hold the shortcut to keep scrolling at the same speed without waiting for keyboard repeat. After the first step, press or release **Shift** to switch modes. Release **Alt** or the page key to stop.
+
+If you change the keybindings, the command you bind determines the starting speed. For example, binding `editor:scroll-down-precisely` to **Alt+Page Down** starts in precise mode. Holding **Shift** then switches to normal speed. To use a different command bound to the shifted shortcut, release the page key and press the new shortcut.
+
+Quick taps in the same direction add up. For example, two normal taps move half the editor height at the default settings. If you release **Alt** first, lift the page key before pressing it again to move the cursor.
+
+**Scroll Step Distance** (`editor.commandScrollDistance`) sets the normal step in editor heights. The default is `0.25`. The precise step is always one quarter of that distance. Switching modes leaves the setting unchanged.
+
+**Scroll Step Duration** (`editor.commandScrollDuration`) sets the time per step in milliseconds for both modes. Increase it to slow down continuous scrolling while keeping the same tap distances. Set it to `0` or turn off **Smooth Scrolling** for immediate steps at the keyboard's repeat rate.
+
+**Up** and **Down** move the cursor through the document. With smooth scrolling on, holding either key with a single cursor moves the text under the cursor once it reaches the scroll margin. The cursor stays at the same height on screen. Releasing the key lets the current row line up with the cursor. The scroll step settings apply only to the view commands. The mouse wheel has its own distance and duration settings.
+
 ## Configuration files
 
 The default profile is `~/.lumine` (`%USERPROFILE%\.lumine` on Windows). A portable `.lumine` directory beside the installation takes precedence; `LUMINE_HOME` can also select a profile.
