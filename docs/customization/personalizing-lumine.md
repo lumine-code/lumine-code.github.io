@@ -23,6 +23,8 @@ Open the config file with `application:open-your-config`. Base settings live und
 
 Use **Alt+Page Down** or **Alt+Page Up** to scroll without moving the cursor in the document. Add **Shift** for precise scrolling. Both modes take 150 ms per step by default.
 
+The same shortcuts scroll PDFs, Jupyter notebooks, Markdown previews and panels such as Settings, Tree View and search results. In a notebook they move the notebook in both command and edit mode, preserving the active cell. Plain Page Up and Page Down keep each view's usual behavior.
+
 | Mode | Shortcut | Default step |
 | --- | --- | --- |
 | Normal | Alt+Page Up or Alt+Page Down | 1/4 of the editor height |
