@@ -28474,8 +28474,8 @@
           "signature": "::attach(element, options = {})",
           "category": "DOM Surfaces",
           "visibility": "Public",
-          "description": "Attach shared scrollbar chrome without wrapping or reparenting the scrollport.",
-          "summary": "Attach shared scrollbar chrome without wrapping or reparenting the scrollport.",
+          "description": "Attach shared scrollbar chrome without wrapping or reparenting the scrollport.\nA list with the data-scroll-wheel attribute also uses editor wheel input.\nLists that bind navigation directly can supply the wheel option instead.",
+          "summary": "Attach shared scrollbar chrome without wrapping or reparenting the scrollport. A list with the data-scroll-wheel attribute also uses editor wheel input. Lists that bind navigation directly can supply the wheel option instead.",
           "parameters": [
             {
               "name": "element",
@@ -28500,7 +28500,7 @@
           "returnDescription": "A controller with refresh() and dispose(), or null for an inert document.",
           "throws": [],
           "propertyType": null,
-          "line": 71
+          "line": 74
         },
         {
           "name": "reveal",
@@ -28527,7 +28527,7 @@
           "returnDescription": "Whether transient chrome accepted the activity. Persistent surfaces are unchanged.",
           "throws": [],
           "propertyType": null,
-          "line": 85
+          "line": 88
         },
         {
           "name": "navigationCommands",
@@ -28563,7 +28563,7 @@
           "returnDescription": "Wrapped command map preserving descriptor metadata and each handler's exact return value, including its original Promise. A thrown handler does not reveal chrome; asynchronous completion does not postpone the activity deadline.",
           "throws": [],
           "propertyType": null,
-          "line": 102
+          "line": 105
         },
         {
           "name": "bindNavigation",
@@ -28623,13 +28623,63 @@
               "source": "options.onStart",
               "rest": false,
               "nested": true
+            },
+            {
+              "name": "options.wheel",
+              "type": "Boolean|Object",
+              "description": "Opt into editor wheel settings and frame scheduling on this scrollport.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.wheel",
+              "rest": false,
+              "nested": true
+            },
+            {
+              "name": "options.wheel.target",
+              "type": "HTMLElement",
+              "description": "Wheel event boundary, defaulting to the viewport. Include sibling sticky headers when needed.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.wheel.target",
+              "rest": false,
+              "nested": true
+            },
+            {
+              "name": "options.wheel.getLineHeight",
+              "type": "Function",
+              "description": "Return the line step in CSS pixels.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.wheel.getLineHeight",
+              "rest": false,
+              "nested": true
+            },
+            {
+              "name": "options.wheel.getVerticalScale",
+              "type": "Function",
+              "description": "Return the physical-to-logical height ratio of a compressed scrollport.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.wheel.getVerticalScale",
+              "rest": false,
+              "nested": true
+            },
+            {
+              "name": "options.onScroll",
+              "type": "Function",
+              "description": "Receive actual top and left offsets after an owned wheel frame or scroll step, before paint.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.onScroll",
+              "rest": false,
+              "nested": true
             }
           ],
           "returnType": "Disposable",
-          "returnDescription": "Navigation binding. Its active flag tracks scroll steps and its finished promise resolves when the current movement ends or is interrupted. Call interrupt() before other view navigation and dispose() at teardown.",
+          "returnDescription": "Navigation binding. Its active flag tracks wheel gestures and scroll steps. Its finished promise resolves when the current movement ends or is interrupted. Call interrupt() before other view navigation and dispose() at teardown.",
           "throws": [],
           "propertyType": null,
-          "line": 139
+          "line": 147
         },
         {
           "name": "createPageScroller",
@@ -28701,9 +28751,19 @@
               "nested": true
             },
             {
+              "name": "options.wheel",
+              "type": "Boolean|Object",
+              "description": "Enable the same wheel options as bindNavigation.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.wheel",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.onScroll",
               "type": "Function",
-              "description": "Update the view after each scroll.",
+              "description": "Update the view after each scroll with its top and left offsets.",
               "optional": true,
               "defaultValue": null,
               "source": "options.onScroll",
@@ -28715,7 +28775,7 @@
           "returnDescription": "Controller with scroll(), interrupt() and dispose(). Its active flag tracks scroll steps and its finished promise resolves when the current movement ends or is interrupted.",
           "throws": [],
           "propertyType": null,
-          "line": 168
+          "line": 177
         },
         {
           "name": "createActivity",
@@ -28751,7 +28811,7 @@
           "returnDescription": "Controller with active, reveal(), clear() and dispose(), or null for an inert document. Dispose when the surface is removed or moves to another document.",
           "throws": [],
           "propertyType": null,
-          "line": 183
+          "line": 224
         },
         {
           "name": "getGeometry",
@@ -28778,7 +28838,7 @@
           "returnDescription": "layout (overlay or gutter); CSS-pixel verticalSize and horizontalSize track thicknesses, scrollEndInset (extra bottom extent for an overflowing horizontal overlay), viewportWidth and viewportHeight excluding reserved gutters, verticalTrackSize and horizontalTrackSize lengths (vertical spans the full height including any horizontal gutter, horizontal excludes the vertical rail), scrollWidth and scrollHeight, canScrollVertically and canScrollHorizontally. Editor snapshots also include rowGeometryVersion for marker projection invalidation.",
           "throws": [],
           "propertyType": null,
-          "line": 198
+          "line": 239
         },
         {
           "name": "getVerticalTrack",
@@ -28805,7 +28865,7 @@
           "returnDescription": "Track owned by this scroll surface.",
           "throws": [],
           "propertyType": null,
-          "line": 266
+          "line": 307
         },
         {
           "name": "observe",
@@ -28841,7 +28901,7 @@
           "returnDescription": "Removes exactly this observation.",
           "throws": [],
           "propertyType": null,
-          "line": 284
+          "line": 325
         },
         {
           "name": "getFrameSource",
@@ -28858,7 +28918,7 @@
           "returnDescription": "Standalone browser script; contains no Node integration.",
           "throws": [],
           "propertyType": null,
-          "line": 388
+          "line": 429
         }
       ]
     },
@@ -31310,7 +31370,7 @@
       "source": "src/select-list.js",
       "sourcePath": "src/select-list.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 90,
+      "line": 91,
       "members": [
         {
           "name": "isKeepOpen",
@@ -31327,7 +31387,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 358
+          "line": 359
         },
         {
           "name": "supportsKeepOpen",
@@ -31344,7 +31404,7 @@
           "returnDescription": "False for an explicit supportsKeepOpen opt-out and internal action lists.",
           "throws": [],
           "propertyType": null,
-          "line": 370
+          "line": 371
         },
         {
           "name": "setKeepOpen",
@@ -31371,7 +31431,7 @@
           "returnDescription": "Resolves after the view updates.",
           "throws": [],
           "propertyType": null,
-          "line": 383
+          "line": 384
         },
         {
           "name": "onDidChangeKeepOpen",
@@ -31398,7 +31458,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 416
+          "line": 417
         },
         {
           "name": "getParsedQuery",
@@ -31415,7 +31475,7 @@
           "returnDescription": "A frozen {text, data} record; data is the arbitrary metadata returned by search.parseQuery.",
           "throws": [],
           "propertyType": null,
-          "line": 796
+          "line": 797
         },
         {
           "name": "setSource",
@@ -31442,7 +31502,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 813
+          "line": 814
         },
         {
           "name": "getItems",
@@ -31459,7 +31519,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1316
+          "line": 1320
         },
         {
           "name": "prepareItems",
@@ -31495,7 +31555,7 @@
           "returnDescription": "The same array, ready for a subsequent update.",
           "throws": [],
           "propertyType": null,
-          "line": 1331
+          "line": 1335
         },
         {
           "name": "getFilteredItems",
@@ -31512,7 +31572,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1349
+          "line": 1353
         },
         {
           "name": "getDisplayedItems",
@@ -31529,7 +31589,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1370
+          "line": 1374
         },
         {
           "name": "getItemCount",
@@ -31546,7 +31606,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1381
+          "line": 1385
         },
         {
           "name": "getMatchCount",
@@ -31563,7 +31623,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1393
+          "line": 1397
         },
         {
           "name": "onDidChangeItems",
@@ -31620,7 +31680,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1409
+          "line": 1413
         },
         {
           "name": "onDidChangeSelection",
@@ -31717,7 +31777,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1429
+          "line": 1433
         },
         {
           "name": "setItems",
@@ -31773,7 +31833,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1444
+          "line": 1448
         },
         {
           "name": "setSections",
@@ -31829,7 +31889,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1459
+          "line": 1463
         },
         {
           "name": "refresh",
@@ -31856,7 +31916,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1471
+          "line": 1475
         },
         {
           "name": "refreshScores",
@@ -31873,7 +31933,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1487
+          "line": 1491
         },
         {
           "name": "getItemId",
@@ -31900,7 +31960,7 @@
           "returnDescription": "A non-null primitive stable ID from getItemId, object.id, or a primitive item.",
           "throws": [],
           "propertyType": null,
-          "line": 1506
+          "line": 1510
         },
         {
           "name": "showMore",
@@ -31937,7 +31997,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1929
+          "line": 1968
         },
         {
           "name": "getFilterKey",
@@ -31964,7 +32024,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1980
+          "line": 2019
         },
         {
           "name": "getMatchIndices",
@@ -32000,7 +32060,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1997
+          "line": 2036
         },
         {
           "name": "getSelectedItem",
@@ -32017,7 +32077,7 @@
           "returnDescription": "The selected source item, or null when no item is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 2036
+          "line": 2075
         },
         {
           "name": "getSelectedItemId",
@@ -32034,7 +32094,7 @@
           "returnDescription": "The selected non-null primitive stable ID, or null when none is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 2047
+          "line": 2086
         },
         {
           "name": "getSelectedIndex",
@@ -32051,7 +32111,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2058
+          "line": 2097
         },
         {
           "name": "selectPrevious",
@@ -32068,7 +32128,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2148
+          "line": 2197
         },
         {
           "name": "selectNext",
@@ -32085,7 +32145,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2161
+          "line": 2210
         },
         {
           "name": "selectFirst",
@@ -32102,7 +32162,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2191
+          "line": 2240
         },
         {
           "name": "selectLast",
@@ -32119,7 +32179,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2202
+          "line": 2251
         },
         {
           "name": "selectNone",
@@ -32136,7 +32196,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2231
+          "line": 2280
         },
         {
           "name": "selectIndex",
@@ -32181,7 +32241,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2245
+          "line": 2294
         },
         {
           "name": "selectItem",
@@ -32208,7 +32268,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2291
+          "line": 2343
         },
         {
           "name": "selectItemById",
@@ -32235,7 +32295,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2312
+          "line": 2366
         },
         {
           "name": "getScrollTop",
@@ -32252,7 +32312,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2328
+          "line": 2382
         },
         {
           "name": "setScrollTop",
@@ -32279,7 +32339,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2340
+          "line": 2394
         },
         {
           "name": "scrollToItem",
@@ -32306,7 +32366,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2352
+          "line": 2409
         },
         {
           "name": "scrollToSelectedItem",
@@ -32323,7 +32383,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2369
+          "line": 2426
         },
         {
           "name": "hasMoreItems",
@@ -32340,7 +32400,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2384
+          "line": 2443
         },
         {
           "name": "getRemainingItemCount",
@@ -32357,7 +32417,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2395
+          "line": 2454
         },
         {
           "name": "resetDisplayedItemLimit",
@@ -32374,7 +32434,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2406
+          "line": 2465
         },
         {
           "name": "getRecentItemIds",
@@ -32391,7 +32451,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2425
+          "line": 2484
         },
         {
           "name": "setRecentItemIds",
@@ -32437,7 +32497,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2439
+          "line": 2498
         },
         {
           "name": "getRecentLimit",
@@ -32454,7 +32514,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2468
+          "line": 2527
         },
         {
           "name": "setRecentLimit",
@@ -32481,7 +32541,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2480
+          "line": 2539
         },
         {
           "name": "isRecentItem",
@@ -32508,7 +32568,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2499
+          "line": 2558
         },
         {
           "name": "recordRecentItem",
@@ -32535,7 +32595,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2512
+          "line": 2571
         },
         {
           "name": "removeRecentItem",
@@ -32562,7 +32622,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2527
+          "line": 2586
         },
         {
           "name": "clearRecentItems",
@@ -32579,7 +32639,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2542
+          "line": 2601
         },
         {
           "name": "onDidChangeRecentItemIds",
@@ -32636,7 +32696,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2558
+          "line": 2617
         },
         {
           "name": "confirmSelection",
@@ -32653,7 +32713,7 @@
           "returnDescription": "Primary action completion, a paging result for the Show more row, or undefined after a confirmation event.",
           "throws": [],
           "propertyType": null,
-          "line": 2572
+          "line": 2631
         },
         {
           "name": "onDidConfirmSelection",
@@ -32720,7 +32780,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2605
+          "line": 2664
         },
         {
           "name": "onDidConfirmEmptySelection",
@@ -32767,7 +32827,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2619
+          "line": 2678
         }
       ]
     },
@@ -60384,5 +60444,5 @@
     }
   ],
   "memberCount": 1735,
-  "generatedAt": "2026-12-21T04:46:09.474Z"
+  "generatedAt": "2026-12-22T03:45:51.836Z"
 }
