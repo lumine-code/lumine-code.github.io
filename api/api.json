@@ -50008,6 +50008,33 @@
           "line": 113
         },
         {
+          "name": "onWillMeasureBlockDecorations",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::onWillMeasureBlockDecorations(callback)",
+          "category": "Rendering",
+          "visibility": "Extended",
+          "description": "Update width-dependent block content after the editor lays out its\nlines and before it measures block heights. Patch existing items\nsynchronously without changing the buffer or forcing an editor update.",
+          "summary": "Update width-dependent block content after the editor lays out its lines and before it measures block heights. Patch existing items synchronously without changing the buffer or forcing an editor update.",
+          "parameters": [
+            {
+              "name": "callback",
+              "source": "callback",
+              "optional": false,
+              "rest": false,
+              "type": "Function",
+              "description": "Called once per width remeasurement pass.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "Disposable",
+          "returnDescription": "Subscription to block layout changes.",
+          "throws": [],
+          "propertyType": null,
+          "line": 194
+        },
+        {
           "name": "onDidChangeScrollGeometry",
           "kind": "method",
           "static": false,
@@ -50032,7 +50059,7 @@
           "returnDescription": "Subscription to geometry changes.",
           "throws": [],
           "propertyType": null,
-          "line": 193
+          "line": 207
         },
         {
           "name": "isVisible",
@@ -50049,7 +50076,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 204
+          "line": 218
         },
         {
           "name": "onDidChangeVisibility",
@@ -50076,7 +50103,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 216
+          "line": 230
         },
         {
           "name": "getBaseCharacterWidth",
@@ -50093,7 +50120,7 @@
           "returnDescription": "of pixels.",
           "throws": [],
           "propertyType": null,
-          "line": 243
+          "line": 257
         },
         {
           "name": "scrollToTop",
@@ -50110,7 +50137,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 321
+          "line": 335
         },
         {
           "name": "scrollToBottom",
@@ -50127,7 +50154,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 331
+          "line": 345
         },
         {
           "name": "getInputElement",
@@ -50144,7 +50171,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 347
+          "line": 361
         },
         {
           "name": "pixelPositionForBufferPosition",
@@ -50171,7 +50198,7 @@
           "returnDescription": "with two values: `top` and `left`, representing the pixel position.",
           "throws": [],
           "propertyType": null,
-          "line": 370
+          "line": 384
         },
         {
           "name": "pixelPositionForScreenPosition",
@@ -50198,7 +50225,7 @@
           "returnDescription": "with two values: `top` and `left`, representing the pixel position.",
           "throws": [],
           "propertyType": null,
-          "line": 389
+          "line": 403
         },
         {
           "name": "pixelPositionBeforeBlocksForScreenRow",
@@ -50244,7 +50271,7 @@
           "returnDescription": "Vertical pixel offset before this row's blocks.",
           "throws": [],
           "propertyType": null,
-          "line": 408
+          "line": 422
         },
         {
           "name": "pixelPositionAfterBlocksForScreenRow",
@@ -50290,7 +50317,7 @@
           "returnDescription": "Vertical pixel offset after this row's blocks.",
           "throws": [],
           "propertyType": null,
-          "line": 427
+          "line": 441
         },
         {
           "name": "screenPositionForColumnSelection",
@@ -50317,7 +50344,7 @@
           "returnDescription": "Screen row and column, including virtual space.",
           "throws": [],
           "propertyType": null,
-          "line": 443
+          "line": 457
         },
         {
           "name": "updateDragScroll",
@@ -50353,7 +50380,7 @@
           "returnDescription": "Whether another scroll frame is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 470
+          "line": 484
         },
         {
           "name": "invalidateBlockDecorationDimensions",
@@ -50380,7 +50407,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 544
+          "line": 558
         },
         {
           "name": "pinScrollAnchorToBlockDecoration",
@@ -50407,7 +50434,7 @@
           "returnDescription": "ends the pin",
           "throws": [],
           "propertyType": null,
-          "line": 566
+          "line": 580
         }
       ]
     },
@@ -60775,6 +60802,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1744,
-  "generatedAt": "2026-12-23T01:38:01.761Z"
+  "memberCount": 1745,
+  "generatedAt": "2026-12-25T23:12:38.127Z"
 }
