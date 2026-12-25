@@ -9,7 +9,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 
-const siteRoot = path.resolve(__dirname, "..");
+const siteRoot = fs.realpathSync(path.resolve(__dirname, ".."));
 const startPort = Number(process.argv[2] || process.env.PORT || 8000);
 const maxPortAttempts = 20;
 const host = "127.0.0.1";
@@ -34,37 +34,50 @@ const mimeTypes = {
   ".map": "application/json; charset=utf-8",
 };
 
-const server = http.createServer((request, response) => {
-  const requestPath = decodeURIComponent(request.url.split("?")[0]);
-  let filePath = path.join(siteRoot, requestPath);
+function isInsideSite(filePath) {
+  const relativePath = path.relative(siteRoot, filePath);
+  return (
+    relativePath !== ".." &&
+    !relativePath.startsWith(`..${path.sep}`) &&
+    !path.isAbsolute(relativePath)
+  );
+}
 
-  // Keep every request inside the site root.
-  if (!filePath.startsWith(siteRoot)) {
-    response.writeHead(403).end("Forbidden");
-    return;
+const server = http.createServer(async (request, response) => {
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(request.url.split("?")[0]);
+  } catch {
+    return response.writeHead(400).end("Bad Request");
+  }
+  if (!requestPath.startsWith("/") || requestPath.includes("\0")) {
+    return response.writeHead(400).end("Bad Request");
   }
 
-  fs.stat(filePath, (error, stats) => {
-    if (!error && stats.isDirectory()) {
+  let filePath = path.join(siteRoot, requestPath);
+
+  if (!isInsideSite(filePath)) {
+    return response.writeHead(403).end("Forbidden");
+  }
+
+  try {
+    if ((await fs.promises.stat(filePath)).isDirectory()) {
       filePath = path.join(filePath, "index.html");
     }
-
-    fs.readFile(filePath, (readError, contents) => {
-      if (readError) {
-        response.writeHead(404, {
-          "Content-Type": "text/plain; charset=utf-8",
-        });
-        response.end("404 Not Found");
-        return;
-      }
-
-      const contentType =
-        mimeTypes[path.extname(filePath).toLowerCase()] ||
-        "application/octet-stream";
-      response.writeHead(200, { "Content-Type": contentType });
-      response.end(contents);
-    });
-  });
+    const realFilePath = await fs.promises.realpath(filePath);
+    if (!isInsideSite(realFilePath)) {
+      return response.writeHead(403).end("Forbidden");
+    }
+    const contents = await fs.promises.readFile(realFilePath);
+    const contentType =
+      mimeTypes[path.extname(filePath).toLowerCase()] ||
+      "application/octet-stream";
+    response.writeHead(200, { "Content-Type": contentType }).end(contents);
+  } catch {
+    response
+      .writeHead(404, { "Content-Type": "text/plain; charset=utf-8" })
+      .end("404 Not Found");
+  }
 });
 
 // Open a URL in the platform's default browser.
