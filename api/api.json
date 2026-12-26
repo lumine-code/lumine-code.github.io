@@ -21472,6 +21472,23 @@
           "line": 299
         },
         {
+          "name": "getInstallationTools",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::getInstallationTools()",
+          "category": "General Package Data",
+          "visibility": "Extended",
+          "description": "Access the running editor's package installation and catalogue helpers.\nEach property loads its implementation on first use. Catalogue clients\ncan use the same validation and repository identities as package installs.",
+          "summary": "Access the running editor's package installation and catalogue helpers. Each property loads its implementation on first use. Catalogue clients can use the same validation and repository identities as package installs.",
+          "parameters": [],
+          "returnType": "Object",
+          "returnDescription": "A read-only object with `source` for repository and ref operations, `validatePackageMetadata`, the `InstallationService` constructor, `git.createGitExec` and the window's `catalogCacheVersion`.",
+          "throws": [],
+          "propertyType": null,
+          "line": 319
+        },
+        {
           "name": "resolvePackagePath",
           "kind": "method",
           "static": false,
@@ -21496,7 +21513,7 @@
           "returnDescription": "folder path or `null` if it could not be resolved.",
           "throws": [],
           "propertyType": null,
-          "line": 316
+          "line": 332
         },
         {
           "name": "isBundledPackage",
@@ -21523,7 +21540,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 334
+          "line": 350
         },
         {
           "name": "enablePackage",
@@ -21550,7 +21567,7 @@
           "returnDescription": "Resolves when the enabled package is initialized or active.",
           "throws": [],
           "propertyType": null,
-          "line": 351
+          "line": 367
         },
         {
           "name": "disablePackage",
@@ -21577,7 +21594,7 @@
           "returnDescription": "Resolves after the package is fully deactivated.",
           "throws": [],
           "propertyType": null,
-          "line": 372
+          "line": 388
         },
         {
           "name": "isPackageDisabled",
@@ -21604,7 +21621,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 393
+          "line": 409
         },
         {
           "name": "getActivePackages",
@@ -21621,7 +21638,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 408
+          "line": 424
         },
         {
           "name": "getActivePackage",
@@ -21648,7 +21665,7 @@
           "returnDescription": "or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 437
+          "line": 453
         },
         {
           "name": "isPackageActive",
@@ -21675,7 +21692,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 451
+          "line": 467
         },
         {
           "name": "getPackageLifecycleState",
@@ -21702,7 +21719,7 @@
           "returnDescription": "One of `loaded`, `activating`, `active`, or `deactivating`. An unloaded or unknown package has no current lifecycle record.",
           "throws": [],
           "propertyType": null,
-          "line": 466
+          "line": 482
         },
         {
           "name": "hasActivatedInitialPackages",
@@ -21719,7 +21736,7 @@
           "returnDescription": "indicating whether package activation has occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 505
+          "line": 521
         },
         {
           "name": "getLoadedPackages",
@@ -21736,7 +21753,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 520
+          "line": 536
         },
         {
           "name": "getLoadedPackage",
@@ -21763,7 +21780,7 @@
           "returnDescription": "or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 540
+          "line": 556
         },
         {
           "name": "isPackageLoaded",
@@ -21790,7 +21807,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 553
+          "line": 569
         },
         {
           "name": "hasLoadedInitialPackages",
@@ -21807,7 +21824,7 @@
           "returnDescription": "indicating whether package loading has occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 566
+          "line": 582
         },
         {
           "name": "hasInitializedInitialPackages",
@@ -21824,7 +21841,7 @@
           "returnDescription": "indicating whether the initial package bootstrap has completed.",
           "throws": [],
           "propertyType": null,
-          "line": 580
+          "line": 596
         },
         {
           "name": "getAvailablePackagePaths",
@@ -21841,7 +21858,7 @@
           "returnDescription": "of `Strings` of all the available package paths.",
           "throws": [],
           "propertyType": null,
-          "line": 596
+          "line": 612
         },
         {
           "name": "getAvailablePackageNames",
@@ -21858,7 +21875,7 @@
           "returnDescription": "of `Strings` of all the available package names.",
           "throws": [],
           "propertyType": null,
-          "line": 608
+          "line": 624
         },
         {
           "name": "getAvailablePackageMetadata",
@@ -21875,7 +21892,7 @@
           "returnDescription": "of manifest metadata objects for all available packages.",
           "throws": [],
           "propertyType": null,
-          "line": 620
+          "line": 636
         },
         {
           "name": "getAvailablePackages",
@@ -21912,7 +21929,7 @@
           "returnDescription": "Available package descriptors that own their names, sorted by name.",
           "throws": [],
           "propertyType": null,
-          "line": 641
+          "line": 657
         },
         {
           "name": "getAvailablePackage",
@@ -21939,7 +21956,7 @@
           "returnDescription": "package descriptor or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 655
+          "line": 671
         },
         {
           "name": "getAvailablePackageIndex",
@@ -21956,7 +21973,7 @@
           "returnDescription": "The current package inventory snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 671
+          "line": 687
         },
         {
           "name": "loadAvailablePackageIndex",
@@ -21973,7 +21990,7 @@
           "returnDescription": "A package inventory with the same shape as getAvailablePackageIndex().",
           "throws": [],
           "propertyType": null,
-          "line": 684
+          "line": 700
         },
         {
           "name": "refreshPackageIndex",
@@ -22000,7 +22017,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 697
+          "line": 713
         },
         {
           "name": "initializePackages",
@@ -22017,7 +22034,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 835
+          "line": 851
         },
         {
           "name": "unloadPackage",
@@ -22073,7 +22090,7 @@
           "returnDescription": "Resolves with the unloaded package after teardown.",
           "throws": [],
           "propertyType": null,
-          "line": 1235
+          "line": 1251
         },
         {
           "name": "requestService",
@@ -22109,7 +22126,7 @@
           "returnDescription": "Whether a compatible non-null service is published.",
           "throws": [],
           "propertyType": null,
-          "line": 1380
+          "line": 1396
         },
         {
           "name": "startPackage",
@@ -22136,7 +22153,7 @@
           "returnDescription": "The started package. This never waits for a future trigger.",
           "throws": [],
           "propertyType": null,
-          "line": 1434
+          "line": 1450
         },
         {
           "name": "activatePackage",
@@ -22163,7 +22180,7 @@
           "returnDescription": "The active package.",
           "throws": [],
           "propertyType": null,
-          "line": 1466
+          "line": 1482
         },
         {
           "name": "deactivatePackage",
@@ -22209,7 +22226,7 @@
           "returnDescription": "Resolves when the package reaches `loaded`.",
           "throws": [],
           "propertyType": null,
-          "line": 1577
+          "line": 1593
         }
       ]
     },
@@ -25346,7 +25363,7 @@
       "source": "src/project/project.js",
       "sourcePath": "src/project/project.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 24,
+      "line": 25,
       "members": [
         {
           "name": "onWillChangeState",
@@ -25383,7 +25400,7 @@
           "returnDescription": "The event subscription.",
           "throws": [],
           "propertyType": null,
-          "line": 333
+          "line": 336
         },
         {
           "name": "onDidChangePaths",
@@ -25420,7 +25437,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 352
+          "line": 355
         },
         {
           "name": "onDidAddBuffer",
@@ -25457,7 +25474,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 367
+          "line": 370
         },
         {
           "name": "observeBuffers",
@@ -25494,7 +25511,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 382
+          "line": 385
         },
         {
           "name": "onDidChangeFiles",
@@ -25551,7 +25568,7 @@
           "returnDescription": "to manage this event subscription.",
           "throws": [],
           "propertyType": null,
-          "line": 432
+          "line": 435
         },
         {
           "name": "onDidInvalidateFiles",
@@ -25578,7 +25595,7 @@
           "returnDescription": "The event subscription.",
           "throws": [],
           "propertyType": null,
-          "line": 446
+          "line": 449
         },
         {
           "name": "repositoryForDirectory",
@@ -25605,7 +25622,7 @@
           "returnDescription": "The containing repository, or `null` when none is found.",
           "throws": [],
           "propertyType": null,
-          "line": 463
+          "line": 466
         },
         {
           "name": "repositoryForPath",
@@ -25651,7 +25668,7 @@
           "returnDescription": "The containing repository, or `null` when none is found.",
           "throws": [],
           "propertyType": null,
-          "line": 483
+          "line": 486
         },
         {
           "name": "getPaths",
@@ -25668,7 +25685,7 @@
           "returnDescription": "Root directory paths, or `undefined` if corrupt window state prevents reading them.",
           "throws": [],
           "propertyType": null,
-          "line": 524
+          "line": 527
         },
         {
           "name": "setPaths",
@@ -25724,7 +25741,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 545
+          "line": 548
         },
         {
           "name": "setState",
@@ -25751,7 +25768,7 @@
           "returnDescription": "that resolves to `true` once the new state is in place, or to `false` if the window was left as it was — because the paths were already open, none was given, or the user cancelled at the save prompt.",
           "throws": [],
           "propertyType": null,
-          "line": 616
+          "line": 618
         },
         {
           "name": "addPath",
@@ -25807,7 +25824,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 633
+          "line": 635
         },
         {
           "name": "addPaths",
@@ -25843,7 +25860,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 736
+          "line": 743
         },
         {
           "name": "getWatcherPromise",
@@ -25870,7 +25887,7 @@
           "returnDescription": "The root's initialized watcher handle. The default backend supplies a {@link FileWatchHandle}; directory providers may supply their own handle. The Promise will reject with an error instead if `projectPath` is not currently a root directory.",
           "throws": [],
           "propertyType": null,
-          "line": 785
+          "line": 792
         },
         {
           "name": "removePath",
@@ -25897,7 +25914,7 @@
           "returnDescription": "Whether a project root was removed.",
           "throws": [],
           "propertyType": null,
-          "line": 801
+          "line": 808
         },
         {
           "name": "getDirectories",
@@ -25914,7 +25931,7 @@
           "returnDescription": "The current project root directory objects.",
           "throws": [],
           "propertyType": null,
-          "line": 835
+          "line": 832
         },
         {
           "name": "relativizePath",
@@ -25941,7 +25958,7 @@
           "returnDescription": "with two elements:",
           "throws": [],
           "propertyType": null,
-          "line": 881
+          "line": 878
         },
         {
           "name": "contains",
@@ -25968,7 +25985,7 @@
           "returnDescription": "whether the path is inside the project's root directory.",
           "throws": [],
           "propertyType": null,
-          "line": 925
+          "line": 922
         },
         {
           "name": "compileIgnoredNames",
@@ -26014,7 +26031,7 @@
           "returnDescription": "an immutable `{patterns, matches(relativePath)}` matcher.",
           "throws": [],
           "propertyType": null,
-          "line": 952
+          "line": 962
         },
         {
           "name": "crawl",
@@ -26121,7 +26138,7 @@
           "returnDescription": "with a `cancel()` method that resolves the crawl early.",
           "throws": [],
           "propertyType": null,
-          "line": 989
+          "line": 999
         },
         {
           "name": "observeFilePaths",
@@ -26178,7 +26195,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1056
+          "line": 1066
         },
         {
           "name": "getFilePaths",
@@ -26195,7 +26212,7 @@
           "returnDescription": "of `String` absolute paths.",
           "throws": [],
           "propertyType": null,
-          "line": 1089
+          "line": 1099
         },
         {
           "name": "getFilePathsForRoot",
@@ -26222,7 +26239,7 @@
           "returnDescription": "of `String` absolute paths, empty for a path that is not a project root.",
           "throws": [],
           "propertyType": null,
-          "line": 1106
+          "line": 1116
         },
         {
           "name": "hasFilePath",
@@ -26249,7 +26266,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1126
+          "line": 1136
         },
         {
           "name": "getFilePathCount",
@@ -26266,7 +26283,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1140
+          "line": 1150
         },
         {
           "name": "isIndexing",
@@ -26283,7 +26300,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1155
+          "line": 1165
         },
         {
           "name": "refreshFilePaths",
@@ -26320,7 +26337,193 @@
           "returnDescription": "that resolves when the crawl settles.",
           "throws": [],
           "propertyType": null,
-          "line": 1178
+          "line": 1188
+        }
+      ]
+    },
+    {
+      "name": "ProjectPathIndex",
+      "superClass": null,
+      "visibility": "Extended",
+      "description": "An ordered snapshot of local project paths for matching many files against\nthe same roots. Comparisons are lexical and never read the filesystem.\nWindows paths are case insensitive. Returned roots keep their spelling.",
+      "summary": "An ordered snapshot of local project paths for matching many files against the same roots. Comparisons are lexical and never read the filesystem. Windows paths are case insensitive. Returned roots keep their spelling.",
+      "source": "src/project/project-path-index.js",
+      "sourcePath": "src/project/project-path-index.js",
+      "repository": "https://github.com/lumine-code/lumine",
+      "line": 28,
+      "members": [
+        {
+          "name": "constructor",
+          "kind": "constructor",
+          "static": false,
+          "async": false,
+          "signature": "new ProjectPathIndex(paths, { first = false } = {})",
+          "category": "Methods",
+          "visibility": "Extended",
+          "description": "Index a snapshot of local project folders.",
+          "summary": "Index a snapshot of local project folders.",
+          "parameters": [
+            {
+              "name": "paths",
+              "source": "paths",
+              "optional": false,
+              "rest": false,
+              "type": "Array<String>",
+              "description": "Local directory paths, in project order.",
+              "defaultValue": null
+            },
+            {
+              "name": "options",
+              "source": "{ first = false } = {}",
+              "optional": true,
+              "rest": false,
+              "type": "Object",
+              "description": "",
+              "defaultValue": "{}"
+            },
+            {
+              "name": "options.first",
+              "type": "Boolean",
+              "description": "Prefer project order over longest path.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.first",
+              "rest": false,
+              "nested": true
+            }
+          ],
+          "returnType": null,
+          "returnDescription": "",
+          "throws": [],
+          "propertyType": null,
+          "line": 44
+        },
+        {
+          "name": "matches",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::matches(paths)",
+          "category": "Methods",
+          "visibility": "Extended",
+          "description": "Test whether this index can serve another project snapshot.",
+          "summary": "Test whether this index can serve another project snapshot.",
+          "parameters": [
+            {
+              "name": "paths",
+              "source": "paths",
+              "optional": false,
+              "rest": false,
+              "type": "Array<String>",
+              "description": "A new snapshot of registered roots.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "Boolean",
+          "returnDescription": "Whether order and spelling still match.",
+          "throws": [],
+          "propertyType": null,
+          "line": 71
+        },
+        {
+          "name": "rootFor",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::rootFor(filePath)",
+          "category": "Methods",
+          "visibility": "Extended",
+          "description": "Find the owner of a local path without resolving symlinks.",
+          "summary": "Find the owner of a local path without resolving symlinks.",
+          "parameters": [
+            {
+              "name": "filePath",
+              "source": "filePath",
+              "optional": false,
+              "rest": false,
+              "type": "String",
+              "description": "A local file or directory, including a root itself.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "String|undefined",
+          "returnDescription": "The longest matching root, using project order for ties, or the first matching root when constructed with `first: true`.",
+          "throws": [],
+          "propertyType": null,
+          "line": 85
+        },
+        {
+          "name": "overlaps",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::overlaps(folder)",
+          "category": "Methods",
+          "visibility": "Extended",
+          "description": "Test whether a folder intersects this set of projects.",
+          "summary": "Test whether a folder intersects this set of projects.",
+          "parameters": [
+            {
+              "name": "folder",
+              "source": "folder",
+              "optional": false,
+              "rest": false,
+              "type": "String",
+              "description": "A local directory.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "Boolean",
+          "returnDescription": "Whether a project contains this folder or this folder contains a project.",
+          "throws": [],
+          "propertyType": null,
+          "line": 103
+        },
+        {
+          "name": "group",
+          "kind": "method",
+          "static": false,
+          "async": true,
+          "signature": "::group(paths, { signal } = {})",
+          "category": "Methods",
+          "visibility": "Extended",
+          "description": "Group a selection by its owning roots, yielding between batches.",
+          "summary": "Group a selection by its owning roots, yielding between batches.",
+          "parameters": [
+            {
+              "name": "paths",
+              "source": "paths",
+              "optional": false,
+              "rest": false,
+              "type": "Array<String>",
+              "description": "Selected file and directory paths.",
+              "defaultValue": null
+            },
+            {
+              "name": "options",
+              "source": "{ signal } = {}",
+              "optional": true,
+              "rest": false,
+              "type": "Object",
+              "description": "",
+              "defaultValue": "{}"
+            },
+            {
+              "name": "options.signal",
+              "type": "AbortSignal",
+              "description": "Cancel an unfinished grouping.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.signal",
+              "rest": false,
+              "nested": true
+            }
+          ],
+          "returnType": "Promise<Array<Object>>",
+          "returnDescription": "Groups of unique target paths in selection order. Each entry has a `projectPath` and an array of `targetPaths`. Paths outside every root are omitted. No check for existence or link resolution is made.",
+          "throws": [],
+          "propertyType": null,
+          "line": 127
         }
       ]
     },
@@ -60106,6 +60309,62 @@
       "line": 577
     },
     {
+      "name": "classifyPaths",
+      "accessPath": "require('lumine').classifyPaths",
+      "signature": "require('lumine').classifyPaths(paths, { signal, strict = false } = {})",
+      "async": true,
+      "visibility": "Extended",
+      "description": "Classify local paths in input order with a bounded number of asynchronous\nmetadata requests. Follows symlinks. No file contents or full stat records\nare retained.",
+      "summary": "Classify local paths in input order with a bounded number of asynchronous metadata requests. Follows symlinks. No file contents or full stat records are retained.",
+      "parameters": [
+        {
+          "name": "paths",
+          "source": "paths",
+          "optional": false,
+          "rest": false,
+          "type": "Array<String>",
+          "description": "Local filesystem paths. An empty path is skipped unless strict.",
+          "defaultValue": null
+        },
+        {
+          "name": "options",
+          "source": "{ signal, strict = false } = {}",
+          "optional": true,
+          "rest": false,
+          "type": "Object",
+          "description": "",
+          "defaultValue": "{}"
+        },
+        {
+          "name": "options.signal",
+          "type": "AbortSignal",
+          "description": "Stop waiting and issuing new requests on cancellation.",
+          "optional": true,
+          "defaultValue": null,
+          "source": "options.signal",
+          "rest": false,
+          "nested": true
+        },
+        {
+          "name": "options.strict",
+          "type": "Boolean",
+          "description": "Reject on the first filesystem error.",
+          "optional": true,
+          "defaultValue": null,
+          "source": "options.strict",
+          "rest": false,
+          "nested": true
+        }
+      ],
+      "returnType": "Promise<Array>",
+      "returnDescription": "An entry per input, either `\"file\"`, `\"directory\"`, `\"other\"` or `null` for a missing or unreadable path.",
+      "throws": [],
+      "source": "src/project/classify-paths.js",
+      "sourcePath": "src/project/classify-paths.js",
+      "repository": "https://github.com/lumine-code/lumine",
+      "line": 24
+    },
+    {
       "name": "convertToDOM",
       "accessPath": "lumine.tools.markdown.convertToDOM",
       "signature": "lumine.tools.markdown.convertToDOM(content)",
@@ -60819,6 +61078,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1746,
-  "generatedAt": "2026-12-26T08:02:31.594Z"
+  "memberCount": 1753,
+  "generatedAt": "2026-12-26T09:31:14.840Z"
 }
