@@ -846,14 +846,14 @@
           "signature": "::createTaskProgress()",
           "category": "System Integration",
           "visibility": "Public",
-          "description": "Create an owned reporter for work shown in the operating system's taskbar\nor Dock. Each reporter contributes independently to this workspace's main\nand detached windows; the application badge counts work across workspaces\non platforms that support native badges.\n\nCall `update({count, progress})` with a non-negative task count and an\noptional progress fraction between zero and one. Omit progress, or use\n`null`, for indeterminate work. A zero count clears this reporter. When\nseveral reporters have known progress, the window displays their average\nweighted by task count; any indeterminate work makes it indeterminate.\n\nBoth `update()` and `dispose()` return promises. Dispose the reporter when\nits owner unloads. A renderer reload or crash also clears its reports.\nAfter disposal, updates reject; a failed disposal can be retried.",
+          "description": "Create an owned reporter for work shown in the operating system's taskbar\nor Dock. Each reporter contributes independently to this workspace's main\nand detached windows; the application badge counts work across workspaces\non platforms that support native badges.\n\nCall `update({count, progress})` with a non-negative task count and an\noptional progress fraction between zero and one. Omit progress, or use\n`null`, for indeterminate work. A zero count clears this reporter. When\nseveral reporters have known progress, the window displays their average\nweighted by task count; any indeterminate work makes it indeterminate.\n\nBoth `update()` and `dispose()` return promises. Dispose the reporter when\nits owner unloads. A renderer reload or crash also clears its reports.\nWhile a window is closing, new progress stays off the desktop. Cancelling\nthe close restores the latest count from each active reporter. Clearing a\nreport or disposing its owner takes effect immediately.\nAfter disposal, updates reject; a failed disposal can be retried.",
           "summary": "Create an owned reporter for work shown in the operating system's taskbar or Dock. Each reporter contributes independently to this workspace's main and detached windows; the application badge counts work across workspaces on platforms that support native badges.",
           "parameters": [],
           "returnType": "Object",
           "returnDescription": "An owned reporter with `update(status)` and `dispose()` methods.",
           "throws": [],
           "propertyType": null,
-          "line": 160
+          "line": 163
         },
         {
           "name": "getUserDefault",
@@ -889,7 +889,7 @@
           "returnDescription": "resolving to a serializable preference value.",
           "throws": [],
           "propertyType": null,
-          "line": 177
+          "line": 180
         },
         {
           "name": "getAccentColor",
@@ -906,7 +906,7 @@
           "returnDescription": "resolving to a `#rrggbb` string, or `null` where the platform has no accent color to report.",
           "throws": [],
           "propertyType": null,
-          "line": 190
+          "line": 193
         },
         {
           "name": "printToPDF",
@@ -951,7 +951,7 @@
           "returnDescription": "resolving to `{outcome: 'success', result: outputPath}`, or `{outcome: 'failure', error}` when the document could not be printed.",
           "throws": [],
           "propertyType": null,
-          "line": 213
+          "line": 216
         },
         {
           "name": "isDefaultProtocolClient",
@@ -996,7 +996,7 @@
           "returnDescription": "resolving to a `Boolean`.",
           "throws": [],
           "propertyType": null,
-          "line": 230
+          "line": 233
         },
         {
           "name": "setAsDefaultProtocolClient",
@@ -1041,7 +1041,7 @@
           "returnDescription": "resolving to a `Boolean`.",
           "throws": [],
           "propertyType": null,
-          "line": 245
+          "line": 248
         },
         {
           "name": "getFileIcon",
@@ -1087,7 +1087,7 @@
           "returnDescription": "resolving to a data-URL `String`, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 261
+          "line": 264
         },
         {
           "name": "restart",
@@ -1104,7 +1104,7 @@
           "returnDescription": "that resolves when restart is scheduled.",
           "throws": [],
           "propertyType": null,
-          "line": 274
+          "line": 277
         }
       ]
     },
@@ -10180,7 +10180,7 @@
       "source": "src/git/git-repository.js",
       "sourcePath": "src/git/git-repository.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 191,
+      "line": 183,
       "members": [
         {
           "name": "open",
@@ -10216,7 +10216,7 @@
           "returnDescription": "resolving to an instance or `null` if the repository could not be opened.",
           "throws": [],
           "propertyType": null,
-          "line": 206
+          "line": 200
         },
         {
           "name": "destroy",
@@ -10233,7 +10233,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 299
+          "line": 289
         },
         {
           "name": "isDestroyed",
@@ -10250,7 +10250,7 @@
           "returnDescription": "indicating if this repository has been destroyed.",
           "throws": [],
           "propertyType": null,
-          "line": 345
+          "line": 321
         },
         {
           "name": "getOperations",
@@ -10267,7 +10267,7 @@
           "returnDescription": "stable write facade assigned by lumine.repositories. Its methods are enabled by repositories.operations-provider services.",
           "throws": [],
           "propertyType": null,
-          "line": 358
+          "line": 334
         },
         {
           "name": "onDidDestroy",
@@ -10294,7 +10294,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 377
+          "line": 353
         },
         {
           "name": "onDidChangeStatusSnapshot",
@@ -10321,7 +10321,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 446
+          "line": 433
         },
         {
           "name": "onDidChangeStatusPaths",
@@ -10348,7 +10348,7 @@
           "returnDescription": "Disposes the subscription.",
           "throws": [],
           "propertyType": null,
-          "line": 459
+          "line": 446
         },
         {
           "name": "onDidChangeRefsSnapshot",
@@ -10375,7 +10375,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 489
+          "line": 476
         },
         {
           "name": "onDidChangeCachedState",
@@ -10402,7 +10402,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 515
+          "line": 502
         },
         {
           "name": "getType",
@@ -10419,7 +10419,7 @@
           "returnDescription": ".",
           "throws": [],
           "propertyType": null,
-          "line": 539
+          "line": 526
         },
         {
           "name": "getPath",
@@ -10436,7 +10436,7 @@
           "returnDescription": "path of the repository.",
           "throws": [],
           "propertyType": null,
-          "line": 551
+          "line": 538
         },
         {
           "name": "getWorkingDirectory",
@@ -10453,7 +10453,7 @@
           "returnDescription": "The working directory path, or `null` for a bare repository.",
           "throws": [],
           "propertyType": null,
-          "line": 567
+          "line": 554
         },
         {
           "name": "getCommonDirectory",
@@ -10470,7 +10470,7 @@
           "returnDescription": "directory shared by linked worktrees for refs and configuration.",
           "throws": [],
           "propertyType": null,
-          "line": 579
+          "line": 566
         },
         {
           "name": "relativize",
@@ -10497,7 +10497,7 @@
           "returnDescription": "A relative path inside the working directory, or the input path when it lies outside.",
           "throws": [],
           "propertyType": null,
-          "line": 632
+          "line": 619
         },
         {
           "name": "hasBranch",
@@ -10524,7 +10524,7 @@
           "returnDescription": "true if the given branch exists.",
           "throws": [],
           "propertyType": null,
-          "line": 703
+          "line": 690
         },
         {
           "name": "getShortHead",
@@ -10541,7 +10541,7 @@
           "returnDescription": "The shortened `HEAD` reference.",
           "throws": [],
           "propertyType": null,
-          "line": 719
+          "line": 706
         },
         {
           "name": "isSubmodule",
@@ -10568,7 +10568,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 740
+          "line": 727
         },
         {
           "name": "getAheadBehindCount",
@@ -10595,7 +10595,7 @@
           "returnDescription": "The `ahead` and `behind` commit counts.",
           "throws": [],
           "propertyType": null,
-          "line": 754
+          "line": 741
         },
         {
           "name": "getCachedUpstreamAheadBehindCount",
@@ -10612,7 +10612,7 @@
           "returnDescription": "with the following keys:",
           "throws": [],
           "propertyType": null,
-          "line": 776
+          "line": 763
         },
         {
           "name": "getConfigValueAsync",
@@ -10658,7 +10658,7 @@
           "returnDescription": "The configured value.",
           "throws": [],
           "propertyType": null,
-          "line": 802
+          "line": 789
         },
         {
           "name": "getConfigValuesAsync",
@@ -10704,7 +10704,7 @@
           "returnDescription": "Values keyed by the requested names.",
           "throws": [],
           "propertyType": null,
-          "line": 820
+          "line": 807
         },
         {
           "name": "readRemotes",
@@ -10741,7 +10741,7 @@
           "returnDescription": "Immutable entries with `name`, `fetchUrl`, and `pushUrl`.",
           "throws": [],
           "propertyType": null,
-          "line": 853
+          "line": 840
         },
         {
           "name": "getOriginURL",
@@ -10758,7 +10758,7 @@
           "returnDescription": "origin url of the repository, read from the refs snapshot's remotes. Returns `null` until the snapshot has loaded or when the repository has no `origin` remote.",
           "throws": [],
           "propertyType": null,
-          "line": 872
+          "line": 859
         },
         {
           "name": "getUpstreamBranch",
@@ -10775,7 +10775,7 @@
           "returnDescription": "The upstream branch, such as `refs/remotes/origin/master`, or `null` when HEAD has no upstream.",
           "throws": [],
           "propertyType": null,
-          "line": 888
+          "line": 875
         },
         {
           "name": "getReferences",
@@ -10792,7 +10792,7 @@
           "returnDescription": "with the following keys:",
           "throws": [],
           "propertyType": null,
-          "line": 908
+          "line": 895
         },
         {
           "name": "getReferenceTarget",
@@ -10819,7 +10819,7 @@
           "returnDescription": "The current SHA for the reference, or `null` when it is unavailable.",
           "throws": [],
           "propertyType": null,
-          "line": 927
+          "line": 914
         },
         {
           "name": "isPathModified",
@@ -10846,7 +10846,7 @@
           "returnDescription": "Whether the path is modified in the detailed status snapshot. Returns `false` until the snapshot loads.",
           "throws": [],
           "propertyType": null,
-          "line": 977
+          "line": 964
         },
         {
           "name": "isPathNew",
@@ -10873,7 +10873,7 @@
           "returnDescription": "Whether the path is new in the detailed status snapshot. Returns `false` until the snapshot loads.",
           "throws": [],
           "propertyType": null,
-          "line": 991
+          "line": 978
         },
         {
           "name": "isPathIgnored",
@@ -10900,7 +10900,7 @@
           "returnDescription": "that's true if the `path` is ignored.",
           "throws": [],
           "propertyType": null,
-          "line": 1006
+          "line": 993
         },
         {
           "name": "isPathIgnoredCached",
@@ -10927,7 +10927,7 @@
           "returnDescription": "that's true if the `filePath` is ignored.",
           "throws": [],
           "propertyType": null,
-          "line": 1021
+          "line": 1008
         },
         {
           "name": "getStatusPathKey",
@@ -10954,7 +10954,7 @@
           "returnDescription": "A worktree-relative key, or `null` for a path outside the worktree.",
           "throws": [],
           "propertyType": null,
-          "line": 1048
+          "line": 1035
         },
         {
           "name": "checkIgnoredPaths",
@@ -11000,7 +11000,7 @@
           "returnDescription": "The ignored paths in the input spelling and order.",
           "throws": [],
           "propertyType": null,
-          "line": 1070
+          "line": 1057
         },
         {
           "name": "readHead",
@@ -11047,7 +11047,7 @@
           "returnDescription": "The frozen current HEAD with ref, name, OID, detached and unborn state.",
           "throws": [],
           "propertyType": null,
-          "line": 1100
+          "line": 1087
         },
         {
           "name": "getStatusSnapshot",
@@ -11064,7 +11064,7 @@
           "returnDescription": "latest immutable detailed status snapshot. It contains `head`, `upstream`, `submodulePaths`, per-file staged/unstaged/conflict state, aggregate `counts`, and a monotonic `generation`. The initial snapshot has `initialized: false`; subscribe with {@link #onDidChangeStatusSnapshot} or call {@link #ensureStatusSnapshot} to load it.",
           "throws": [],
           "propertyType": null,
-          "line": 1117
+          "line": 1104
         },
         {
           "name": "ensureStatusSnapshot",
@@ -11111,7 +11111,7 @@
           "returnDescription": "that resolves to the snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 1133
+          "line": 1120
         },
         {
           "name": "getStatusEntry",
@@ -11138,7 +11138,7 @@
           "returnDescription": "detailed cached status for a repository path, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 1161
+          "line": 1142
         },
         {
           "name": "refreshStatusSnapshot",
@@ -11195,7 +11195,7 @@
           "returnDescription": "The refreshed immutable status snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 1737
+          "line": 1472
         },
         {
           "name": "getPathStatusSummary",
@@ -11222,7 +11222,7 @@
           "returnDescription": "frozen `{source, conflicted, modified, added, renamed, staged, unstaged}` object (`source` is always `\"snapshot\"`), or `null` for clean, ignored, unknown, and pre-snapshot paths. Both `staged` and `unstaged` can be true.",
           "throws": [],
           "propertyType": null,
-          "line": 1752
+          "line": 1486
         },
         {
           "name": "getDirectoryStatusSummary",
@@ -11249,7 +11249,7 @@
           "returnDescription": "The aggregate classified status, or `null` when the directory has no reportable changes.",
           "throws": [],
           "propertyType": null,
-          "line": 1771
+          "line": 1505
         },
         {
           "name": "getRefsSnapshot",
@@ -11266,7 +11266,7 @@
           "returnDescription": "latest immutable refs snapshot. It contains `head`, local `branches` with upstream tracking, `remoteBranches`, `tags`, `remotes` with fetch and push URLs, `worktrees`, and a monotonic `generation`. Branch and tag entries include `lastCommit` metadata for their target commit. The initial snapshot has `initialized: false`; subscribe with {@link #onDidChangeRefsSnapshot} or call {@link #ensureRefsSnapshot} to load it.",
           "throws": [],
           "propertyType": null,
-          "line": 1802
+          "line": 1536
         },
         {
           "name": "ensureRefsSnapshot",
@@ -11303,7 +11303,7 @@
           "returnDescription": "that resolves to the snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 1817
+          "line": 1551
         },
         {
           "name": "refreshRefsSnapshot",
@@ -11350,7 +11350,7 @@
           "returnDescription": "The refreshed immutable refs snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 1846
+          "line": 1574
         },
         {
           "name": "getDiff",
@@ -11487,7 +11487,7 @@
           "returnDescription": "resolving to a frozen `{schemaVersion, files, rawPatch?}` object; `rawPatch` is present only for `patch` and `both`.",
           "throws": [],
           "propertyType": null,
-          "line": 1879
+          "line": 1606
         },
         {
           "name": "getCommits",
@@ -11574,7 +11574,7 @@
           "returnDescription": "resolving to a frozen `{commits, hasMore, nextCursor}` object. Each commit has `sha`, `parents`, `author`, `committer`, `subject`, and `body`. An unborn repository resolves to an empty page.",
           "throws": [],
           "propertyType": null,
-          "line": 1968
+          "line": 1695
         },
         {
           "name": "getCommit",
@@ -11620,7 +11620,7 @@
           "returnDescription": "resolving to the commit object extended with `changedFiles`: `[{path, originalPath, status, similarity}]`.",
           "throws": [],
           "propertyType": null,
-          "line": 2020
+          "line": 1747
         },
         {
           "name": "getFileAtRevision",
@@ -11685,7 +11685,7 @@
           "returnDescription": "resolving to the contents, or `null` when the path does not exist at that revision.",
           "throws": [],
           "propertyType": null,
-          "line": 2053
+          "line": 1780
         },
         {
           "name": "getIndexFile",
@@ -11741,7 +11741,7 @@
           "returnDescription": "resolving to the staged contents, or `null` when the path has no stage-0 index entry.",
           "throws": [],
           "propertyType": null,
-          "line": 2079
+          "line": 1806
         },
         {
           "name": "getBlob",
@@ -11797,7 +11797,7 @@
           "returnDescription": "resolving to the contents, or `null` when the oid does not name an object.",
           "throws": [],
           "propertyType": null,
-          "line": 2103
+          "line": 1830
         },
         {
           "name": "getDescription",
@@ -11814,7 +11814,7 @@
           "returnDescription": "The ref description of HEAD, or an empty string for an unborn branch.",
           "throws": [],
           "propertyType": null,
-          "line": 2124
+          "line": 1851
         },
         {
           "name": "getBranchesContaining",
@@ -11880,7 +11880,7 @@
           "returnDescription": "resolving to an `Array` of refname `Strings`.",
           "throws": [],
           "propertyType": null,
-          "line": 2145
+          "line": 1872
         },
         {
           "name": "getFileMode",
@@ -11907,7 +11907,7 @@
           "returnDescription": "resolving to the `String` mode (e.g. `\"100644\"`), or `null` when the path is not tracked.",
           "throws": [],
           "propertyType": null,
-          "line": 2167
+          "line": 1894
         },
         {
           "name": "getSubmodulePaths",
@@ -11944,7 +11944,7 @@
           "returnDescription": "resolving to an `Array` of path `Strings`.",
           "throws": [],
           "propertyType": null,
-          "line": 2186
+          "line": 1913
         },
         {
           "name": "getBlame",
@@ -12010,7 +12010,7 @@
           "returnDescription": "resolving to a frozen `{revision, lines}` object where each line has `line`, `originalLine`, `sha`, `author`, `summary`.",
           "throws": [],
           "propertyType": null,
-          "line": 2216
+          "line": 1943
         },
         {
           "name": "getLineDiffsAsync",
@@ -12095,7 +12095,7 @@
           "returnDescription": "resolving to an `Array` of hunk `Objects`, each with `oldStart`, `newStart`, `oldLines`, and `newLines`.",
           "throws": [],
           "propertyType": null,
-          "line": 2257
+          "line": 1984
         },
         {
           "name": "checkoutHead",
@@ -12122,7 +12122,7 @@
           "returnDescription": "resolving to a `Boolean` that's true on success.",
           "throws": [],
           "propertyType": null,
-          "line": 2323
+          "line": 2050
         },
         {
           "name": "checkoutReference",
@@ -12158,7 +12158,7 @@
           "returnDescription": "resolving to a `Boolean` that's true on success.",
           "throws": [],
           "propertyType": null,
-          "line": 2345
+          "line": 2072
         }
       ]
     },
@@ -22124,7 +22124,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 905
+          "line": 908
         },
         {
           "name": "unloadPackage",
@@ -22180,7 +22180,7 @@
           "returnDescription": "Resolves with the unloaded package after teardown.",
           "throws": [],
           "propertyType": null,
-          "line": 1334
+          "line": 1337
         },
         {
           "name": "requestService",
@@ -22216,7 +22216,7 @@
           "returnDescription": "Whether a compatible non-null service is published.",
           "throws": [],
           "propertyType": null,
-          "line": 1480
+          "line": 1483
         },
         {
           "name": "startPackage",
@@ -22243,7 +22243,7 @@
           "returnDescription": "The started package. This never waits for a future trigger.",
           "throws": [],
           "propertyType": null,
-          "line": 1534
+          "line": 1537
         },
         {
           "name": "activatePackage",
@@ -22270,7 +22270,7 @@
           "returnDescription": "The active package.",
           "throws": [],
           "propertyType": null,
-          "line": 1566
+          "line": 1569
         },
         {
           "name": "deactivatePackage",
@@ -22316,7 +22316,7 @@
           "returnDescription": "Resolves when the package reaches `loaded`.",
           "throws": [],
           "propertyType": null,
-          "line": 1677
+          "line": 1680
         }
       ]
     },
@@ -27342,7 +27342,7 @@
           "returnDescription": ", or `null` when the active item belongs to none.",
           "throws": [],
           "propertyType": null,
-          "line": 236
+          "line": 245
         },
         {
           "name": "getActiveRepositoryContext",
@@ -27359,7 +27359,7 @@
           "returnDescription": "frozen `Object`.",
           "throws": [],
           "propertyType": null,
-          "line": 260
+          "line": 269
         },
         {
           "name": "isActiveRepositoryPinned",
@@ -27376,7 +27376,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 272
+          "line": 281
         },
         {
           "name": "onDidChangeActiveRepository",
@@ -27403,7 +27403,7 @@
           "returnDescription": "A subscription that can be disposed to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 288
+          "line": 297
         },
         {
           "name": "observeActiveRepository",
@@ -27430,7 +27430,7 @@
           "returnDescription": "A subscription that can be disposed to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 305
+          "line": 314
         },
         {
           "name": "setActiveRepository",
@@ -27476,7 +27476,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 323
+          "line": 332
         },
         {
           "name": "setActiveRepositoryForPath",
@@ -27522,7 +27522,7 @@
           "returnDescription": "that resolves to the {@link GitRepository}, or to `null` when the path is not in one.",
           "throws": [],
           "propertyType": null,
-          "line": 342
+          "line": 351
         },
         {
           "name": "getSnapshot",
@@ -27539,7 +27539,7 @@
           "returnDescription": "frozen `Object`.",
           "throws": [],
           "propertyType": null,
-          "line": 448
+          "line": 457
         },
         {
           "name": "getRepositories",
@@ -27556,7 +27556,7 @@
           "returnDescription": "of {@link GitRepository}.",
           "throws": [],
           "propertyType": null,
-          "line": 466
+          "line": 475
         },
         {
           "name": "getById",
@@ -27583,7 +27583,7 @@
           "returnDescription": ", or `null` if nothing is registered under it.",
           "throws": [],
           "propertyType": null,
-          "line": 479
+          "line": 488
         },
         {
           "name": "observeRepositories",
@@ -27610,7 +27610,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 497
+          "line": 506
         },
         {
           "name": "onDidAddRepository",
@@ -27637,7 +27637,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 511
+          "line": 520
         },
         {
           "name": "onDidRemoveRepository",
@@ -27664,7 +27664,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 527
+          "line": 536
         },
         {
           "name": "onDidChangeRepositoryState",
@@ -27691,7 +27691,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 543
+          "line": 552
         },
         {
           "name": "onDidChange",
@@ -27788,7 +27788,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 574
+          "line": 583
         },
         {
           "name": "onDidStartRescan",
@@ -27825,7 +27825,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 588
+          "line": 597
         },
         {
           "name": "onDidFinishRescan",
@@ -27882,7 +27882,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 605
+          "line": 614
         },
         {
           "name": "onDidQueueOperation",
@@ -27909,7 +27909,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 619
+          "line": 628
         },
         {
           "name": "onDidStartOperation",
@@ -27936,7 +27936,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 632
+          "line": 641
         },
         {
           "name": "onDidFinishOperation",
@@ -27963,7 +27963,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 646
+          "line": 655
         },
         {
           "name": "getForPath",
@@ -27990,7 +27990,7 @@
           "returnDescription": ", or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 670
+          "line": 679
         },
         {
           "name": "observeForPath",
@@ -28035,7 +28035,7 @@
           "returnDescription": "disposing discovery delivery and repository retention.",
           "throws": [],
           "propertyType": null,
-          "line": 699
+          "line": 708
         },
         {
           "name": "getBufferStatusSummary",
@@ -28101,7 +28101,7 @@
           "returnDescription": "Frozen `{status, staged, unstaged, ignored, conflicted, untracked, canDiff, bufferModified}` summary, or null when Git status is unavailable.",
           "throws": [],
           "propertyType": null,
-          "line": 726
+          "line": 735
         },
         {
           "name": "compareText",
@@ -28186,7 +28186,7 @@
           "returnDescription": "Line hunks with oldStart, oldLines, newStart and newLines.",
           "throws": [],
           "propertyType": null,
-          "line": 746
+          "line": 755
         },
         {
           "name": "getCommandContext",
@@ -28222,7 +28222,7 @@
           "returnDescription": "frozen {repository, editor, path} context.",
           "throws": [],
           "propertyType": null,
-          "line": 783
+          "line": 792
         },
         {
           "name": "resolveForPath",
@@ -28268,7 +28268,7 @@
           "returnDescription": "that resolves to a {@link GitRepository}, or to `null` when the path is not in one.",
           "throws": [],
           "propertyType": null,
-          "line": 825
+          "line": 834
         },
         {
           "name": "retain",
@@ -28304,7 +28304,7 @@
           "returnDescription": "that releases the hold.",
           "throws": [],
           "propertyType": null,
-          "line": 920
+          "line": 929
         },
         {
           "name": "runOperation",
@@ -28340,7 +28340,7 @@
           "returnDescription": "for whatever the operation returned.",
           "throws": [],
           "propertyType": null,
-          "line": 948
+          "line": 957
         },
         {
           "name": "addOperationProvider",
@@ -28386,7 +28386,7 @@
           "returnDescription": "that removes the provider and everything it implemented.",
           "throws": [],
           "propertyType": null,
-          "line": 1009
+          "line": 1018
         },
         {
           "name": "getOperations",
@@ -28413,7 +28413,7 @@
           "returnDescription": "The stable operation facade, or `null` when the repository is not registered. Use {@link #canPerformOperation} to check which methods providers can run.",
           "throws": [],
           "propertyType": null,
-          "line": 1022
+          "line": 1031
         },
         {
           "name": "canPerformOperation",
@@ -28449,7 +28449,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1040
+          "line": 1049
         },
         {
           "name": "getOperationCapabilities",
@@ -28476,7 +28476,7 @@
           "returnDescription": "frozen `Array` of `String` operation names.",
           "throws": [],
           "propertyType": null,
-          "line": 1053
+          "line": 1062
         },
         {
           "name": "getPendingOperations",
@@ -28503,7 +28503,7 @@
           "returnDescription": "frozen `Array` of frozen `Objects`.",
           "throws": [],
           "propertyType": null,
-          "line": 1076
+          "line": 1085
         },
         {
           "name": "getWorkspaceOperationCapabilities",
@@ -28520,7 +28520,7 @@
           "returnDescription": "frozen `Array` of `String` operation names.",
           "throws": [],
           "propertyType": null,
-          "line": 1095
+          "line": 1104
         },
         {
           "name": "canPerformWorkspaceOperation",
@@ -28547,7 +28547,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1108
+          "line": 1117
         },
         {
           "name": "canExecuteGitCommands",
@@ -28564,7 +28564,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1124
+          "line": 1133
         },
         {
           "name": "executeGit",
@@ -28609,7 +28609,7 @@
           "returnDescription": "for the provider's result. It rejects with a `TypeError` if `args` is not an array, and with an `Error` whose `code` is `ERR_GIT_EXECUTION_UNAVAILABLE` when no provider runs Git commands.",
           "throws": [],
           "propertyType": null,
-          "line": 1143
+          "line": 1152
         },
         {
           "name": "initialize",
@@ -28645,7 +28645,7 @@
           "returnDescription": "that resolves to the new {@link GitRepository}. It rejects when no provider implements `initialize`, and with an `Error` whose `code` is `ERR_REPOSITORY_DISCOVERY_FAILED` if the command succeeded but nothing was found at the path afterwards.",
           "throws": [],
           "propertyType": null,
-          "line": 1183
+          "line": 1192
         },
         {
           "name": "clone",
@@ -28690,7 +28690,7 @@
           "returnDescription": "that resolves to the new {@link GitRepository}, and rejects the same way {@link #initialize} does.",
           "throws": [],
           "propertyType": null,
-          "line": 1198
+          "line": 1207
         },
         {
           "name": "performWorkflow",
@@ -28744,7 +28744,7 @@
           "returnDescription": "callback result, with partial/unknown outcomes on failure.",
           "throws": [],
           "propertyType": null,
-          "line": 1251
+          "line": 1260
         },
         {
           "name": "performRemoteOperation",
@@ -28789,7 +28789,7 @@
           "returnDescription": "the named operation result.",
           "throws": [],
           "propertyType": null,
-          "line": 1267
+          "line": 1276
         },
         {
           "name": "add",
@@ -28835,7 +28835,7 @@
           "returnDescription": "that resolves to an `Object`, or to `null` when no live repository remains registered after discovery.",
           "throws": [],
           "propertyType": null,
-          "line": 1371
+          "line": 1380
         },
         {
           "name": "forget",
@@ -28862,7 +28862,7 @@
           "returnDescription": ": `true` if the repository was registered.",
           "throws": [],
           "propertyType": null,
-          "line": 1412
+          "line": 1421
         },
         {
           "name": "update",
@@ -28879,7 +28879,7 @@
           "returnDescription": "that resolves to an `Array` of every registered {@link GitRepository}.",
           "throws": [],
           "propertyType": null,
-          "line": 1563
+          "line": 1572
         },
         {
           "name": "observeProjectWorktreeUpdates",
@@ -28915,7 +28915,7 @@
           "returnDescription": "A lease with ready, covers(event) and dispose().",
           "throws": [],
           "propertyType": null,
-          "line": 1793
+          "line": 1802
         }
       ]
     },
@@ -31587,7 +31587,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1155
+          "line": 1156
         },
         {
           "name": "autoIndentSelectedRows",
@@ -31624,7 +31624,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1187
+          "line": 1190
         },
         {
           "name": "toggleLineComments",
@@ -31661,7 +31661,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1205
+          "line": 1208
         },
         {
           "name": "cutToEndOfLine",
@@ -31717,7 +31717,7 @@
           "returnDescription": "A promise when the clipboard adapter is asynchronous; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 1227
+          "line": 1230
         },
         {
           "name": "cutToEndOfBufferLine",
@@ -31773,7 +31773,7 @@
           "returnDescription": "A promise when the clipboard adapter is asynchronous; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 1250
+          "line": 1253
         },
         {
           "name": "cut",
@@ -31827,7 +31827,7 @@
           "returnDescription": "A promise when the clipboard adapter is asynchronous; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 1273
+          "line": 1276
         },
         {
           "name": "copy",
@@ -31872,7 +31872,7 @@
           "returnDescription": "A promise when the clipboard adapter is asynchronous; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 1300
+          "line": 1303
         },
         {
           "name": "fold",
@@ -31889,7 +31889,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1358
+          "line": 1361
         },
         {
           "name": "indentSelectedRows",
@@ -31926,7 +31926,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1446
+          "line": 1449
         },
         {
           "name": "addSelectionBelow",
@@ -31943,7 +31943,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1468
+          "line": 1472
         },
         {
           "name": "addSelectionAbove",
@@ -31960,7 +31960,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1503
+          "line": 1507
         },
         {
           "name": "merge",
@@ -31996,7 +31996,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1542
+          "line": 1546
         },
         {
           "name": "compare",
@@ -32023,7 +32023,7 @@
           "returnDescription": "-1, 0, or 1 according to the ordering of the selection ranges.",
           "throws": [],
           "propertyType": null,
-          "line": 1573
+          "line": 1577
         }
       ]
     },
@@ -61567,5 +61567,5 @@
     }
   ],
   "memberCount": 1769,
-  "generatedAt": "2026-12-27T05:44:47.630Z"
+  "generatedAt": "2026-12-27T07:03:18.869Z"
 }
