@@ -6,7 +6,7 @@ Lumine is an open-source desktop editor built on Electron and Node.js. Packages 
 
 ## Build from source
 
-Install Git, the Node.js version named in the editor's `.nvmrc`, stable Rust with Cargo, and a C/C++ build toolchain. Windows uses Visual Studio Build Tools with C++. macOS uses the Xcode command-line tools. Linux needs a compiler, make and Python.
+Install Git, the Node.js version named in the editor's `.nvmrc`, and a C/C++ build toolchain. Windows uses Visual Studio Build Tools with C++. macOS uses the Xcode command-line tools. Linux needs a compiler, make and Python.
 
 ```sh
 git clone https://github.com/lumine-code/lumine.git
@@ -16,7 +16,7 @@ npm run build
 npm start -- .
 ```
 
-`npm run build` compiles the project file walker and rebuilds native modules for Lumine's Electron runtime. To create installable binaries in `binaries/`, run `npm run dist`.
+`npm run build` rebuilds native modules for Lumine's Electron runtime. To create installable binaries in `binaries/`, run `npm run dist`.
 
 ## Open files and projects
 
