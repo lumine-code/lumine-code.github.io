@@ -3585,8 +3585,8 @@
       "visibility": "Extended",
       "description": "The `Cursor` class represents the little blinking line identifying\nwhere text can be inserted.\n\nCursors belong to {@link TextEditor TextEditors} and have some metadata attached in the form\nof a {@link DisplayMarker}.",
       "summary": "The `Cursor` class represents the little blinking line identifying where text can be inserted.",
-      "source": "src/editor/cursor.js",
-      "sourcePath": "src/editor/cursor.js",
+      "source": "src/editor/selections/cursor.js",
+      "sourcePath": "src/editor/selections/cursor.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 16,
       "members": [
@@ -4932,7 +4932,7 @@
           "returnDescription": "buffer Range occupied by the word located under the cursor.",
           "throws": [],
           "propertyType": null,
-          "line": 939
+          "line": 937
         },
         {
           "name": "getCurrentLineBufferRange",
@@ -4969,7 +4969,7 @@
           "returnDescription": "buffer Range for the current line.",
           "throws": [],
           "propertyType": null,
-          "line": 963
+          "line": 960
         },
         {
           "name": "getCurrentParagraphBufferRange",
@@ -4986,7 +4986,7 @@
           "returnDescription": "Inclusive paragraph row bounds, or undefined on a blank row. Worker syntax resolves asynchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 977
+          "line": 974
         },
         {
           "name": "getCurrentWordPrefix",
@@ -5003,7 +5003,7 @@
           "returnDescription": "characters preceding the cursor in the current word.",
           "throws": [],
           "propertyType": null,
-          "line": 989
+          "line": 986
         },
         {
           "name": "compare",
@@ -5030,7 +5030,7 @@
           "returnDescription": "-1, 0, or 1 according to the ordering of the buffer positions.",
           "throws": [],
           "propertyType": null,
-          "line": 1011
+          "line": 1008
         },
         {
           "name": "clearSelection",
@@ -5077,7 +5077,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1029
+          "line": 1026
         },
         {
           "name": "wordRegExp",
@@ -5114,7 +5114,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1043
+          "line": 1040
         },
         {
           "name": "subwordRegExp",
@@ -5151,7 +5151,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1062
+          "line": 1059
         }
       ]
     },
@@ -5161,8 +5161,8 @@
       "visibility": "Essential",
       "description": "Represents a decoration that follows a {@link DisplayMarker}. A decoration is\nbasically a visual representation of a marker. It allows you to add CSS\nclasses to line numbers in the gutter, lines, and add selection-line regions\naround marked ranges of text.\n\n{@link Decoration} objects are not meant to be created directly, but created with\n{@link TextEditor#decorateMarker}. eg.\n\n```js\nconst range = editor.getSelectedBufferRange() // any range you like\nconst marker = editor.markBufferRange(range)\nconst decoration = editor.decorateMarker(marker, { type: 'line', class: 'my-line-class' })\n```\n\nBest practice for destroying the decoration is by destroying the {@link DisplayMarker}.\n\n```js\nmarker.destroy()\n```\n\nYou should only use {@link Decoration#destroy} when you still need or do not own\nthe marker.",
       "summary": "Represents a decoration that follows a {@link DisplayMarker}. A decoration is basically a visual representation of a marker. It allows you to add CSS classes to line numbers in the gutter, lines, and add selection-line regions around marked ranges of text.",
-      "source": "src/editor/decoration.js",
-      "sourcePath": "src/editor/decoration.js",
+      "source": "src/editor/decorations/decoration.js",
+      "sourcePath": "src/editor/decorations/decoration.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 48,
       "members": [
@@ -12234,7 +12234,7 @@
           "returnDescription": "that indicates whether the language was successfully found.",
           "throws": [],
           "propertyType": null,
-          "line": 221
+          "line": 235
         },
         {
           "name": "setRootLanguageRanges",
@@ -12270,7 +12270,7 @@
           "returnDescription": "Removes this policy and restores full-buffer parsing, unless a newer policy replaced it.",
           "throws": [],
           "propertyType": null,
-          "line": 253
+          "line": 267
         },
         {
           "name": "assignGrammar",
@@ -12306,7 +12306,7 @@
           "returnDescription": "that indicates whether the assignment was successful",
           "throws": [],
           "propertyType": null,
-          "line": 312
+          "line": 326
         },
         {
           "name": "getAssignedLanguageId",
@@ -12333,7 +12333,7 @@
           "returnDescription": "The explicit language id, including `text.plain.null-grammar` for None, or `null`/`undefined` when no id is assigned.",
           "throws": [],
           "propertyType": null,
-          "line": 393
+          "line": 411
         },
         {
           "name": "autoAssignLanguageMode",
@@ -12360,7 +12360,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 407
+          "line": 425
         },
         {
           "name": "selectGrammar",
@@ -12396,7 +12396,7 @@
           "returnDescription": "a Tree-sitter grammar or the null grammar sentinel.",
           "throws": [],
           "propertyType": null,
-          "line": 531
+          "line": 549
         },
         {
           "name": "selectGrammarAsync",
@@ -12442,7 +12442,7 @@
           "returnDescription": "Resolves to the best grammar or the null grammar sentinel.",
           "throws": [],
           "propertyType": null,
-          "line": 549
+          "line": 567
         },
         {
           "name": "getGrammarScore",
@@ -12487,7 +12487,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 571
+          "line": 589
         },
         {
           "name": "onDidAddGrammar",
@@ -12524,7 +12524,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 660
+          "line": 678
         },
         {
           "name": "onDidUpdateGrammar",
@@ -12561,7 +12561,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 675
+          "line": 693
         },
         {
           "name": "registerSyntaxModule",
@@ -12617,7 +12617,7 @@
           "returnDescription": "Removes this module and its injection points.",
           "throws": [],
           "propertyType": null,
-          "line": 693
+          "line": 711
         },
         {
           "name": "onDidRemoveGrammar",
@@ -12654,7 +12654,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 753
+          "line": 771
         },
         {
           "name": "addInjectionPoint",
@@ -12820,7 +12820,7 @@
           "returnDescription": "A disposable that removes the injection point.",
           "throws": [],
           "propertyType": null,
-          "line": 784
+          "line": 802
         },
         {
           "name": "loadGrammar",
@@ -12876,7 +12876,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1066
+          "line": 1084
         },
         {
           "name": "loadGrammarSync",
@@ -12903,7 +12903,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1083
+          "line": 1101
         },
         {
           "name": "readGrammar",
@@ -12959,7 +12959,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1101
+          "line": 1119
         },
         {
           "name": "readGrammarSync",
@@ -12986,7 +12986,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1124
+          "line": 1142
         },
         {
           "name": "getGrammars",
@@ -13003,7 +13003,7 @@
           "returnDescription": "Registered grammar instances; excludes the null sentinel and unloaded stubs.",
           "throws": [],
           "propertyType": null,
-          "line": 1147
+          "line": 1165
         }
       ]
     },
@@ -13013,8 +13013,8 @@
       "visibility": "Extended",
       "description": "Represents a gutter within a {@link TextEditor}.\n\nSee {@link TextEditor#addGutter} for information on creating a gutter.",
       "summary": "Represents a gutter within a {@link TextEditor}.",
-      "source": "src/editor/gutter.js",
-      "sourcePath": "src/editor/gutter.js",
+      "source": "src/editor/decorations/gutter.js",
+      "sourcePath": "src/editor/decorations/gutter.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 13,
       "members": [
@@ -17816,8 +17816,8 @@
       "visibility": "Essential",
       "description": "Represents a decoration that applies to every marker on a given\nlayer. Created via {@link TextEditor#decorateMarkerLayer}.",
       "summary": "Represents a decoration that applies to every marker on a given layer. Created via {@link TextEditor#decorateMarkerLayer}.",
-      "source": "src/editor/layer-decoration.js",
-      "sourcePath": "src/editor/layer-decoration.js",
+      "source": "src/editor/decorations/layer-decoration.js",
+      "sourcePath": "src/editor/decorations/layer-decoration.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 14,
       "members": [
@@ -21249,7 +21249,7 @@
           "returnDescription": "A snapshot of the loaded stylesheet paths.",
           "throws": [],
           "propertyType": null,
-          "line": 867
+          "line": 871
         },
         {
           "name": "isCompatible",
@@ -21266,7 +21266,7 @@
           "returnDescription": ", true if compatible, false if incompatible.",
           "throws": [],
           "propertyType": null,
-          "line": 1422
+          "line": 1426
         },
         {
           "name": "rebuild",
@@ -21283,7 +21283,7 @@
           "returnDescription": "that resolves with an object containing `code`, `stdout`, and `stderr` properties based on the results of running `npm rebuild` on the package.",
           "throws": [],
           "propertyType": null,
-          "line": 1443
+          "line": 1447
         },
         {
           "name": "getBuildFailureOutput",
@@ -21300,7 +21300,7 @@
           "returnDescription": "or null if no previous build failure occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 1466
+          "line": 1470
         }
       ]
     },
@@ -21340,7 +21340,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 189
+          "line": 192
         },
         {
           "name": "onDidActivateInitialPackages",
@@ -21367,7 +21367,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 202
+          "line": 205
         },
         {
           "name": "onDidInitializeInitialPackages",
@@ -21394,7 +21394,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 215
+          "line": 218
         },
         {
           "name": "onDidActivatePackage",
@@ -21431,7 +21431,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 247
+          "line": 250
         },
         {
           "name": "onDidDeactivatePackage",
@@ -21468,7 +21468,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 261
+          "line": 264
         },
         {
           "name": "onDidLoadPackage",
@@ -21505,7 +21505,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 275
+          "line": 278
         },
         {
           "name": "onDidUnloadPackage",
@@ -21542,7 +21542,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 289
+          "line": 292
         },
         {
           "name": "getPackageDirPaths",
@@ -21559,7 +21559,7 @@
           "returnDescription": "of `String` directory paths.",
           "throws": [],
           "propertyType": null,
-          "line": 305
+          "line": 308
         },
         {
           "name": "getInstallationTools",
@@ -21569,14 +21569,14 @@
           "signature": "::getInstallationTools()",
           "category": "General Package Data",
           "visibility": "Extended",
-          "description": "Access the running editor's package installation and catalogue helpers.\nEach property loads its implementation on first use. Catalogue clients\ncan use the same validation and repository identities as package installs.",
-          "summary": "Access the running editor's package installation and catalogue helpers. Each property loads its implementation on first use. Catalogue clients can use the same validation and repository identities as package installs.",
+          "description": "Access the running editor's package installation and catalogue helpers.\nCatalogue clients can use the same validation and repository identities\nas package installs. The semantic version helpers return the normalized\nversion or range for a valid string and null for an invalid string.",
+          "summary": "Access the running editor's package installation and catalogue helpers. Catalogue clients can use the same validation and repository identities as package installs. The semantic version helpers return the normalized version or range for a valid string and null for an invalid string.",
           "parameters": [],
           "returnType": "Object",
-          "returnDescription": "A read-only object with `source` for repository and ref operations, `validatePackageMetadata`, the `InstallationService` constructor, `git.createGitExec` and the window's `catalogCacheVersion`.",
+          "returnDescription": "A read-only object with `source` for repository and ref operations, `semver.valid`, `semver.validRange`, `validatePackageMetadata`, the `InstallationService` constructor, `git.createGitExec` and the window's `catalogCacheVersion`.",
           "throws": [],
           "propertyType": null,
-          "line": 325
+          "line": 329
         },
         {
           "name": "resolvePackagePath",
@@ -21603,7 +21603,7 @@
           "returnDescription": "folder path or `null` if it could not be resolved.",
           "throws": [],
           "propertyType": null,
-          "line": 338
+          "line": 342
         },
         {
           "name": "isBundledPackage",
@@ -21630,7 +21630,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 356
+          "line": 360
         },
         {
           "name": "enablePackage",
@@ -21657,7 +21657,7 @@
           "returnDescription": "Resolves when the enabled package is initialized or active.",
           "throws": [],
           "propertyType": null,
-          "line": 373
+          "line": 377
         },
         {
           "name": "disablePackage",
@@ -21684,7 +21684,7 @@
           "returnDescription": "Resolves after the package is fully deactivated.",
           "throws": [],
           "propertyType": null,
-          "line": 394
+          "line": 398
         },
         {
           "name": "isPackageDisabled",
@@ -21711,7 +21711,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 415
+          "line": 419
         },
         {
           "name": "getActivePackages",
@@ -21728,7 +21728,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 430
+          "line": 434
         },
         {
           "name": "getActivePackage",
@@ -21755,7 +21755,7 @@
           "returnDescription": "or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 459
+          "line": 463
         },
         {
           "name": "isPackageActive",
@@ -21782,7 +21782,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 473
+          "line": 477
         },
         {
           "name": "getPackageLifecycleState",
@@ -21809,7 +21809,7 @@
           "returnDescription": "One of `loaded`, `activating`, `active`, or `deactivating`. An unloaded or unknown package has no current lifecycle record.",
           "throws": [],
           "propertyType": null,
-          "line": 488
+          "line": 492
         },
         {
           "name": "hasActivatedInitialPackages",
@@ -21826,7 +21826,7 @@
           "returnDescription": "indicating whether package activation has occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 527
+          "line": 531
         },
         {
           "name": "getLoadedPackages",
@@ -21843,7 +21843,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 542
+          "line": 546
         },
         {
           "name": "getLoadedPackage",
@@ -21870,7 +21870,7 @@
           "returnDescription": "or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 562
+          "line": 566
         },
         {
           "name": "isPackageLoaded",
@@ -21897,7 +21897,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 575
+          "line": 579
         },
         {
           "name": "hasLoadedInitialPackages",
@@ -21914,7 +21914,7 @@
           "returnDescription": "indicating whether package loading has occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 588
+          "line": 592
         },
         {
           "name": "hasInitializedInitialPackages",
@@ -21931,7 +21931,7 @@
           "returnDescription": "indicating whether the initial package bootstrap has completed.",
           "throws": [],
           "propertyType": null,
-          "line": 602
+          "line": 606
         },
         {
           "name": "getAvailablePackagePaths",
@@ -21948,7 +21948,7 @@
           "returnDescription": "of `Strings` of all the available package paths.",
           "throws": [],
           "propertyType": null,
-          "line": 618
+          "line": 622
         },
         {
           "name": "getAvailablePackageNames",
@@ -21965,7 +21965,7 @@
           "returnDescription": "of `Strings` of all the available package names.",
           "throws": [],
           "propertyType": null,
-          "line": 630
+          "line": 634
         },
         {
           "name": "getAvailablePackageMetadata",
@@ -21982,7 +21982,7 @@
           "returnDescription": "of manifest metadata objects for all available packages.",
           "throws": [],
           "propertyType": null,
-          "line": 642
+          "line": 646
         },
         {
           "name": "getAvailablePackages",
@@ -22019,7 +22019,7 @@
           "returnDescription": "Available package descriptors that own their names, sorted by name.",
           "throws": [],
           "propertyType": null,
-          "line": 663
+          "line": 667
         },
         {
           "name": "getAvailablePackage",
@@ -22046,7 +22046,7 @@
           "returnDescription": "package descriptor or undefined.",
           "throws": [],
           "propertyType": null,
-          "line": 677
+          "line": 681
         },
         {
           "name": "getAvailablePackageIndex",
@@ -22063,7 +22063,7 @@
           "returnDescription": "The current package inventory snapshot.",
           "throws": [],
           "propertyType": null,
-          "line": 693
+          "line": 697
         },
         {
           "name": "loadAvailablePackageIndex",
@@ -22080,7 +22080,7 @@
           "returnDescription": "A package inventory with the same shape as getAvailablePackageIndex().",
           "throws": [],
           "propertyType": null,
-          "line": 706
+          "line": 710
         },
         {
           "name": "refreshPackageIndex",
@@ -22107,7 +22107,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 719
+          "line": 723
         },
         {
           "name": "initializePackages",
@@ -22124,7 +22124,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 866
+          "line": 887
         },
         {
           "name": "unloadPackage",
@@ -22180,7 +22180,7 @@
           "returnDescription": "Resolves with the unloaded package after teardown.",
           "throws": [],
           "propertyType": null,
-          "line": 1266
+          "line": 1287
         },
         {
           "name": "requestService",
@@ -22216,7 +22216,7 @@
           "returnDescription": "Whether a compatible non-null service is published.",
           "throws": [],
           "propertyType": null,
-          "line": 1411
+          "line": 1432
         },
         {
           "name": "startPackage",
@@ -22243,7 +22243,7 @@
           "returnDescription": "The started package. This never waits for a future trigger.",
           "throws": [],
           "propertyType": null,
-          "line": 1465
+          "line": 1486
         },
         {
           "name": "activatePackage",
@@ -22270,7 +22270,7 @@
           "returnDescription": "The active package.",
           "throws": [],
           "propertyType": null,
-          "line": 1497
+          "line": 1518
         },
         {
           "name": "deactivatePackage",
@@ -22316,7 +22316,7 @@
           "returnDescription": "Resolves when the package reaches `loaded`.",
           "throws": [],
           "propertyType": null,
-          "line": 1608
+          "line": 1629
         }
       ]
     },
@@ -24790,8 +24790,8 @@
       "visibility": "Experimental",
       "description": "Lets a package claim a paste before the editor turns the\nclipboard into text.\n\nAn instance of this class is always available as the `lumine.pasteProviders`\nglobal.\n\nThis is a dispatch table, not a second clipboard. {@link Clipboard} owns what the\nclipboard holds; this owns who gets first refusal on putting it somewhere.\nThe two are deliberately separate, because a provider is chosen by the\npaste's *target* — a text editor, a tree-view directory — and that is\nworkspace vocabulary the clipboard has no business knowing.\n\nProviders are offered the paste highest `priority` first, and equal\npriorities keep registration order. The first one to resolve to `true`\nclaims it and no later provider is consulted; when none does, the caller\nfalls back to its own behavior — inserting text, in the editor's case. A paste that sets\n`skipPasteProviders` in its options skips the registry outright, which is how\n`editor:paste-without-reformatting` guarantees it pastes raw text.\n\nA provider may return a `Promise`, but it must copy everything it needs from\na native `paste` ClipboardEvent before its first asynchronous step because\n`clipboardData` is readable only for the duration of that event.\n\n## Examples\n\nTake over pasting an image, and leave every other paste alone:\n\n```js\nlumine.pasteProviders.add({\n  handlePaste({ target, clipboardData }) {\n    if (target.type !== 'text-editor') return false\n    const image = imageFrom(clipboardData)\n    if (!image) return false\n    saveAndInsert(image, target.editor) // may finish asynchronously\n    return true\n  }\n}, { priority: 100 })\n```",
       "summary": "Lets a package claim a paste before the editor turns the clipboard into text.",
-      "source": "src/editor/paste-provider-registry.js",
-      "sourcePath": "src/editor/paste-provider-registry.js",
+      "source": "src/editor/input/paste-provider-registry.js",
+      "sourcePath": "src/editor/input/paste-provider-registry.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 46,
       "members": [
@@ -29751,8 +29751,8 @@
       "visibility": "Extended",
       "description": "Represents a selection in the {@link TextEditor}.",
       "summary": "Represents a selection in the {@link TextEditor}.",
-      "source": "src/editor/selection.js",
-      "sourcePath": "src/editor/selection.js",
+      "source": "src/editor/selections/selection.js",
+      "sourcePath": "src/editor/selections/selection.js",
       "repository": "https://github.com/lumine-code/lumine",
       "line": 41,
       "members": [
@@ -34795,7 +34795,7 @@
       "source": "src/buffer/text-buffer.js",
       "sourcePath": "src/buffer/text-buffer.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 117,
+      "line": 120,
       "members": [
         {
           "name": "constructor",
@@ -34872,7 +34872,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 141
+          "line": 156
         },
         {
           "name": "load",
@@ -34938,7 +34938,7 @@
           "returnDescription": "Resolves to the buffer when the operation completes.",
           "throws": [],
           "propertyType": null,
-          "line": 243
+          "line": 257
         },
         {
           "name": "loadSync",
@@ -34994,7 +34994,7 @@
           "returnDescription": "instance.",
           "throws": [],
           "propertyType": null,
-          "line": 311
+          "line": 326
         },
         {
           "name": "createTextSnapshot",
@@ -35021,7 +35021,7 @@
           "returnDescription": "An immutable snapshot supporting chunks, subtext and source-coordinate reads.",
           "throws": [],
           "propertyType": null,
-          "line": 334
+          "line": 349
         },
         {
           "name": "deserialize",
@@ -35048,7 +35048,7 @@
           "returnDescription": "Resolves to the restored buffer, or undefined when the serialized version is incompatible.",
           "throws": [],
           "propertyType": null,
-          "line": 348
+          "line": 363
         },
         {
           "name": "serialize",
@@ -35105,7 +35105,7 @@
           "returnDescription": "State accepted by {@link TextBuffer.deserialize}.",
           "throws": [],
           "propertyType": null,
-          "line": 492
+          "line": 507
         },
         {
           "name": "onWillChange",
@@ -35132,7 +35132,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 578
+          "line": 592
         },
         {
           "name": "onDidChange",
@@ -35249,7 +35249,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 601
+          "line": 615
         },
         {
           "name": "onDidApplyChanges",
@@ -35276,7 +35276,7 @@
           "returnDescription": "Subscription to the applied edit batches.",
           "throws": [],
           "propertyType": null,
-          "line": 625
+          "line": 639
         },
         {
           "name": "onDidChangeText",
@@ -35303,7 +35303,7 @@
           "returnDescription": "Subscription to the same change events as {@link #onDidChange}.",
           "throws": [],
           "propertyType": null,
-          "line": 637
+          "line": 651
         },
         {
           "name": "onDidStopChanging",
@@ -35410,7 +35410,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 664
+          "line": 678
         },
         {
           "name": "onDidChangeFileState",
@@ -35437,7 +35437,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 677
+          "line": 691
         },
         {
           "name": "onDidUpdateMarkers",
@@ -35464,7 +35464,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 703
+          "line": 717
         },
         {
           "name": "onDidCreateMarker",
@@ -35501,7 +35501,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 717
+          "line": 731
         },
         {
           "name": "onDidChangePath",
@@ -35538,7 +35538,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 731
+          "line": 745
         },
         {
           "name": "onDidChangeEncoding",
@@ -35575,7 +35575,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 762
+          "line": 776
         },
         {
           "name": "onWillSave",
@@ -35602,7 +35602,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 775
+          "line": 789
         },
         {
           "name": "onDidSave",
@@ -35659,7 +35659,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 791
+          "line": 805
         },
         {
           "name": "onWillReload",
@@ -35686,7 +35686,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 805
+          "line": 819
         },
         {
           "name": "onDidReload",
@@ -35713,7 +35713,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 819
+          "line": 833
         },
         {
           "name": "onDidDestroy",
@@ -35740,7 +35740,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 832
+          "line": 846
         },
         {
           "name": "onWillThrowWatchError",
@@ -35797,7 +35797,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 849
+          "line": 863
         },
         {
           "name": "getStoppedChangingDelay",
@@ -35814,7 +35814,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 863
+          "line": 877
         },
         {
           "name": "getFileState",
@@ -35831,7 +35831,7 @@
           "returnDescription": "`\"unmodified\"`, `\"modified\"`, `\"conflicted\"`, or `\"removed\"`.",
           "throws": [],
           "propertyType": null,
-          "line": 883
+          "line": 897
         },
         {
           "name": "getPath",
@@ -35848,7 +35848,7 @@
           "returnDescription": "The backing path, or undefined when the buffer has no backing file.",
           "throws": [],
           "propertyType": null,
-          "line": 895
+          "line": 909
         },
         {
           "name": "getPathRevision",
@@ -35865,7 +35865,7 @@
           "returnDescription": "A buffer-local revision that changes before observers receive a change to the backing path. Saving to the same path keeps it.",
           "throws": [],
           "propertyType": null,
-          "line": 907
+          "line": 921
         },
         {
           "name": "setPath",
@@ -35892,7 +35892,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 920
+          "line": 934
         },
         {
           "name": "setFile",
@@ -35999,7 +35999,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 984
+          "line": 998
         },
         {
           "name": "setEncoding",
@@ -36026,7 +36026,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1048
+          "line": 1062
         },
         {
           "name": "getEncoding",
@@ -36043,7 +36043,7 @@
           "returnDescription": "encoding of this buffer.",
           "throws": [],
           "propertyType": null,
-          "line": 1074
+          "line": 1088
         },
         {
           "name": "hasDecodingErrors",
@@ -36060,7 +36060,7 @@
           "returnDescription": "Whether saving is blocked by decoding errors.",
           "throws": [],
           "propertyType": null,
-          "line": 1088
+          "line": 1102
         },
         {
           "name": "reopenWithEncoding",
@@ -36106,7 +36106,7 @@
           "returnDescription": "Resolves to this buffer if the read commits.",
           "throws": [],
           "propertyType": null,
-          "line": 1112
+          "line": 1126
         },
         {
           "name": "getUri",
@@ -36123,7 +36123,7 @@
           "returnDescription": "The backing path, or undefined when the buffer has no backing file.",
           "throws": [],
           "propertyType": null,
-          "line": 1141
+          "line": 1155
         },
         {
           "name": "isEmpty",
@@ -36140,7 +36140,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1167
+          "line": 1181
         },
         {
           "name": "getText",
@@ -36157,7 +36157,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1180
+          "line": 1194
         },
         {
           "name": "canMaterializeText",
@@ -36184,7 +36184,7 @@
           "returnDescription": "Whether this document fits both limits.",
           "throws": [],
           "propertyType": null,
-          "line": 1197
+          "line": 1211
         },
         {
           "name": "getTextSnapshot",
@@ -36201,7 +36201,7 @@
           "returnDescription": "An immutable text snapshot with indexed and sequential readers.",
           "throws": [],
           "propertyType": null,
-          "line": 1229
+          "line": 1243
         },
         {
           "name": "getTextSnapshotInRange",
@@ -36228,7 +36228,7 @@
           "returnDescription": "An immutable text snapshot with the interface of {@link #getTextSnapshot}.",
           "throws": [],
           "propertyType": null,
-          "line": 1245
+          "line": 1259
         },
         {
           "name": "analyzeSyntax",
@@ -36282,7 +36282,7 @@
           "returnDescription": "Data, or null when analysis is unavailable, disabled by None, or the captured revision is invalidated.",
           "throws": [],
           "propertyType": null,
-          "line": 1263
+          "line": 1277
         },
         {
           "name": "getSyntaxSnapshotToken",
@@ -36299,7 +36299,7 @@
           "returnDescription": "An opaque immutable token for revision-bound caches.",
           "throws": [],
           "propertyType": null,
-          "line": 1275
+          "line": 1289
         },
         {
           "name": "getTextRevision",
@@ -36316,7 +36316,7 @@
           "returnDescription": "Monotonically increasing text revision for this buffer.",
           "throws": [],
           "propertyType": null,
-          "line": 1310
+          "line": 1324
         },
         {
           "name": "getTextInRange",
@@ -36343,7 +36343,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1327
+          "line": 1341
         },
         {
           "name": "getTextLengthInRange",
@@ -36370,7 +36370,7 @@
           "returnDescription": "Length in UTF-16 code units, including both units of CRLF.",
           "throws": [],
           "propertyType": null,
-          "line": 1339
+          "line": 1353
         },
         {
           "name": "getLines",
@@ -36387,7 +36387,7 @@
           "returnDescription": "The buffer lines, excluding line endings.",
           "throws": [],
           "propertyType": null,
-          "line": 1352
+          "line": 1366
         },
         {
           "name": "getLastLine",
@@ -36404,7 +36404,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1365
+          "line": 1379
         },
         {
           "name": "lineForRow",
@@ -36431,7 +36431,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1379
+          "line": 1393
         },
         {
           "name": "lineEndingForRow",
@@ -36458,7 +36458,7 @@
           "returnDescription": "The returned newline is represented as a literal string: `'\\n'`, `'\\r\\n'`, or `''` for the last line of the buffer, which doesn't end in a newline.",
           "throws": [],
           "propertyType": null,
-          "line": 1392
+          "line": 1406
         },
         {
           "name": "getLineEndings",
@@ -36475,7 +36475,7 @@
           "returnDescription": "LF and/or CRLF endings currently present in the buffer.",
           "throws": [],
           "propertyType": null,
-          "line": 1404
+          "line": 1418
         },
         {
           "name": "lineLengthForRow",
@@ -36502,7 +36502,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1418
+          "line": 1432
         },
         {
           "name": "isRowBlank",
@@ -36529,7 +36529,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1431
+          "line": 1445
         },
         {
           "name": "previousNonBlankRow",
@@ -36556,7 +36556,7 @@
           "returnDescription": "The preceding non-blank row, or null when none exists.",
           "throws": [],
           "propertyType": null,
-          "line": 1447
+          "line": 1461
         },
         {
           "name": "nextNonBlankRow",
@@ -36583,7 +36583,7 @@
           "returnDescription": "The next non-blank row, or null when none exists.",
           "throws": [],
           "propertyType": null,
-          "line": 1469
+          "line": 1483
         },
         {
           "name": "hasAstral",
@@ -36600,7 +36600,7 @@
           "returnDescription": "Whether the buffer contains astral-plane Unicode characters encoded as surrogate pairs.",
           "throws": [],
           "propertyType": null,
-          "line": 1501
+          "line": 1515
         },
         {
           "name": "setText",
@@ -36627,7 +36627,7 @@
           "returnDescription": "spanning the new buffer contents.",
           "throws": [],
           "propertyType": null,
-          "line": 1523
+          "line": 1537
         },
         {
           "name": "getChangesToText",
@@ -36654,7 +36654,7 @@
           "returnDescription": "Changes containing oldRange, newRange, source snapshots and lazy oldText/newText string getters.",
           "throws": [],
           "propertyType": null,
-          "line": 1538
+          "line": 1552
         },
         {
           "name": "setTextViaDiff",
@@ -36681,7 +36681,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1572
+          "line": 1586
         },
         {
           "name": "setTextInRange",
@@ -36746,7 +36746,7 @@
           "returnDescription": "of the inserted text.",
           "throws": [],
           "propertyType": null,
-          "line": 1696
+          "line": 1710
         },
         {
           "name": "setTextInIndependentRanges",
@@ -36802,7 +36802,7 @@
           "returnDescription": "Whether the batch changed text.",
           "throws": [],
           "propertyType": null,
-          "line": 1753
+          "line": 1767
         },
         {
           "name": "applyTextEdits",
@@ -36898,7 +36898,7 @@
           "returnDescription": "Number of committed edits; a committed observer failure has `committed: true`.",
           "throws": [],
           "propertyType": null,
-          "line": 1881
+          "line": 1895
         },
         {
           "name": "insert",
@@ -36963,7 +36963,7 @@
           "returnDescription": "of the inserted text.",
           "throws": [],
           "propertyType": null,
-          "line": 1996
+          "line": 2010
         },
         {
           "name": "append",
@@ -37019,7 +37019,7 @@
           "returnDescription": "of the inserted text",
           "throws": [],
           "propertyType": null,
-          "line": 2012
+          "line": 2026
         },
         {
           "name": "delete",
@@ -37046,7 +37046,7 @@
           "returnDescription": "empty {@link Range} starting at the start of deleted range.",
           "throws": [],
           "propertyType": null,
-          "line": 2235
+          "line": 2249
         },
         {
           "name": "deleteRow",
@@ -37073,7 +37073,7 @@
           "returnDescription": "of the deleted text.",
           "throws": [],
           "propertyType": null,
-          "line": 2248
+          "line": 2262
         },
         {
           "name": "deleteRows",
@@ -37109,7 +37109,7 @@
           "returnDescription": "of the deleted text.",
           "throws": [],
           "propertyType": null,
-          "line": 2265
+          "line": 2279
         },
         {
           "name": "addMarkerLayer",
@@ -37186,7 +37186,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2317
+          "line": 2331
         },
         {
           "name": "getMarkerLayer",
@@ -37213,7 +37213,7 @@
           "returnDescription": "The layer, or undefined when the id is unknown.",
           "throws": [],
           "propertyType": null,
-          "line": 2332
+          "line": 2346
         },
         {
           "name": "getDefaultMarkerLayer",
@@ -37230,7 +37230,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2347
+          "line": 2361
         },
         {
           "name": "markRange",
@@ -37296,7 +37296,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2367
+          "line": 2381
         },
         {
           "name": "markPosition",
@@ -37352,7 +37352,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2384
+          "line": 2398
         },
         {
           "name": "getMarkers",
@@ -37369,7 +37369,7 @@
           "returnDescription": "The matching markers.",
           "throws": [],
           "propertyType": null,
-          "line": 2396
+          "line": 2410
         },
         {
           "name": "getMarker",
@@ -37396,7 +37396,7 @@
           "returnDescription": "The marker on the default layer, or undefined when the id is unknown.",
           "throws": [],
           "propertyType": null,
-          "line": 2409
+          "line": 2423
         },
         {
           "name": "findMarkers",
@@ -37513,7 +37513,7 @@
           "returnDescription": "The matching markers.",
           "throws": [],
           "propertyType": null,
-          "line": 2435
+          "line": 2449
         },
         {
           "name": "getMarkerCount",
@@ -37530,7 +37530,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2447
+          "line": 2461
         },
         {
           "name": "undo",
@@ -37567,7 +37567,7 @@
           "returnDescription": "of whether or not a change was made.",
           "throws": [],
           "propertyType": null,
-          "line": 2518
+          "line": 2532
         },
         {
           "name": "redo",
@@ -37604,7 +37604,7 @@
           "returnDescription": "of whether or not a change was made.",
           "throws": [],
           "propertyType": null,
-          "line": 2536
+          "line": 2550
         },
         {
           "name": "transact",
@@ -37660,7 +37660,7 @@
           "returnDescription": "The callback result, or undefined when the transaction is aborted.",
           "throws": [],
           "propertyType": null,
-          "line": 2593
+          "line": 2607
         },
         {
           "name": "abortTransaction",
@@ -37677,7 +37677,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2774
+          "line": 2788
         },
         {
           "name": "clearUndoStack",
@@ -37694,7 +37694,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2784
+          "line": 2798
         },
         {
           "name": "clearRedoStack",
@@ -37711,7 +37711,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2795
+          "line": 2809
         },
         {
           "name": "createCheckpoint",
@@ -37748,7 +37748,7 @@
           "returnDescription": "checkpoint id value.",
           "throws": [],
           "propertyType": null,
-          "line": 2811
+          "line": 2825
         },
         {
           "name": "revertToCheckpoint",
@@ -37794,7 +37794,7 @@
           "returnDescription": "Whether the operation succeeded.",
           "throws": [],
           "propertyType": null,
-          "line": 2834
+          "line": 2848
         },
         {
           "name": "groupChangesSinceCheckpoint",
@@ -37840,7 +37840,7 @@
           "returnDescription": "indicating whether the operation succeeded.",
           "throws": [],
           "propertyType": null,
-          "line": 2867
+          "line": 2881
         },
         {
           "name": "groupLastChanges",
@@ -37857,7 +37857,7 @@
           "returnDescription": "indicating whether the operation succeeded.",
           "throws": [],
           "propertyType": null,
-          "line": 2885
+          "line": 2899
         },
         {
           "name": "getChangesSinceCheckpoint",
@@ -37884,7 +37884,7 @@
           "returnDescription": "Changes since the checkpoint. See *Working With Aggregated Changes* in the {@link TextBuffer} class description for the fields.",
           "throws": [],
           "propertyType": null,
-          "line": 2908
+          "line": 2922
         },
         {
           "name": "scan",
@@ -38029,7 +38029,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2947
+          "line": 2961
         },
         {
           "name": "backwardsScan",
@@ -38174,7 +38174,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2979
+          "line": 2993
         },
         {
           "name": "scanInRange",
@@ -38347,7 +38347,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3014
+          "line": 3028
         },
         {
           "name": "backwardsScanInRange",
@@ -38491,7 +38491,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3047
+          "line": 3061
         },
         {
           "name": "replace",
@@ -38527,7 +38527,7 @@
           "returnDescription": "representing the number of replacements made.",
           "throws": [],
           "propertyType": null,
-          "line": 3069
+          "line": 3083
         },
         {
           "name": "createSearch",
@@ -38563,7 +38563,7 @@
           "returnDescription": "Revision-bound search session.",
           "throws": [],
           "propertyType": null,
-          "line": 3118
+          "line": 3132
         },
         {
           "name": "replaceAllMatches",
@@ -38618,7 +38618,7 @@
           "returnDescription": "Number of replaced matches.",
           "throws": [],
           "propertyType": null,
-          "line": 3139
+          "line": 3153
         },
         {
           "name": "prepareReplaceAllMatches",
@@ -38663,7 +38663,7 @@
           "returnDescription": "Revision-bound replacement plan.",
           "throws": [],
           "propertyType": null,
-          "line": 3154
+          "line": 3168
         },
         {
           "name": "commitPreparedReplacements",
@@ -38699,7 +38699,7 @@
           "returnDescription": "Replaced occurrences; observer failures are marked committed.",
           "throws": [],
           "propertyType": null,
-          "line": 3167
+          "line": 3181
         },
         {
           "name": "find",
@@ -38726,7 +38726,7 @@
           "returnDescription": "Resolves to the first range-compatible object with start/end points, or null when no match exists. Use {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3180
+          "line": 3194
         },
         {
           "name": "findInRange",
@@ -38762,7 +38762,7 @@
           "returnDescription": "Resolves to the first range-compatible object with start/end points, or null when no match exists. Use {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3194
+          "line": 3208
         },
         {
           "name": "findSync",
@@ -38789,7 +38789,7 @@
           "returnDescription": "The first range-compatible object with start/end points, or null when no match exists. Use {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3207
+          "line": 3221
         },
         {
           "name": "findInRangeSync",
@@ -38825,7 +38825,7 @@
           "returnDescription": "The first range-compatible object with start/end points, or null when no match exists. Use {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3221
+          "line": 3235
         },
         {
           "name": "findAll",
@@ -38852,7 +38852,7 @@
           "returnDescription": "Resolves to range-compatible objects with start/end points. Convert an entry with {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3234
+          "line": 3248
         },
         {
           "name": "findAllInRange",
@@ -38888,7 +38888,7 @@
           "returnDescription": "Resolves to range-compatible objects with start/end points. Convert an entry with {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3248
+          "line": 3262
         },
         {
           "name": "findAllSync",
@@ -38915,7 +38915,7 @@
           "returnDescription": "Range-compatible objects with start/end points. Convert an entry with {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3261
+          "line": 3275
         },
         {
           "name": "findAllInRangeSync",
@@ -38951,7 +38951,7 @@
           "returnDescription": "Range-compatible objects with start/end points. Convert an entry with {@link Range.fromObject} when a Range instance is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 3275
+          "line": 3289
         },
         {
           "name": "findAndMarkAllInRangeSync",
@@ -39035,7 +39035,7 @@
           "returnDescription": "The matching markers.",
           "throws": [],
           "propertyType": null,
-          "line": 3295
+          "line": 3309
         },
         {
           "name": "findWordsWithSubsequence",
@@ -39080,7 +39080,7 @@
           "returnDescription": "Resolves to subsequence matches containing plain row/column positions, or null when the search provides no result.",
           "throws": [],
           "propertyType": null,
-          "line": 3324
+          "line": 3338
         },
         {
           "name": "findWordsWithSubsequenceInRange",
@@ -39134,7 +39134,7 @@
           "returnDescription": "Resolves to subsequence matches containing plain row/column positions, or null when the search provides no result.",
           "throws": [],
           "propertyType": null,
-          "line": 3340
+          "line": 3354
         },
         {
           "name": "findWordCandidates",
@@ -39220,7 +39220,7 @@
           "returnDescription": "Ranked candidates. Distance is Infinity without a position.",
           "throws": [],
           "propertyType": null,
-          "line": 3369
+          "line": 3383
         },
         {
           "name": "getRange",
@@ -39237,7 +39237,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3389
+          "line": 3403
         },
         {
           "name": "getLineCount",
@@ -39254,7 +39254,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3401
+          "line": 3415
         },
         {
           "name": "getLastRow",
@@ -39271,7 +39271,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3413
+          "line": 3427
         },
         {
           "name": "getFirstPosition",
@@ -39288,7 +39288,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3425
+          "line": 3439
         },
         {
           "name": "getEndPosition",
@@ -39305,7 +39305,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3438
+          "line": 3452
         },
         {
           "name": "getLength",
@@ -39322,7 +39322,7 @@
           "returnDescription": "The number of UTF-16 code units, including line endings.",
           "throws": [],
           "propertyType": null,
-          "line": 3449
+          "line": 3463
         },
         {
           "name": "getMaxCharacterIndex",
@@ -39339,7 +39339,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3461
+          "line": 3475
         },
         {
           "name": "rangeForRow",
@@ -39375,7 +39375,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3475
+          "line": 3489
         },
         {
           "name": "characterIndexForPosition",
@@ -39402,7 +39402,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3497
+          "line": 3511
         },
         {
           "name": "positionForCharacterIndex",
@@ -39429,7 +39429,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3513
+          "line": 3527
         },
         {
           "name": "clipRange",
@@ -39456,7 +39456,7 @@
           "returnDescription": "given {@link Range} if it is already in bounds, or a new clipped {@link Range} if the given range is out-of-bounds.",
           "throws": [],
           "propertyType": null,
-          "line": 3529
+          "line": 3543
         },
         {
           "name": "clipPosition",
@@ -39502,7 +39502,7 @@
           "returnDescription": "new {@link Point} if the given position is invalid, otherwise returns the given position.",
           "throws": [],
           "propertyType": null,
-          "line": 3577
+          "line": 3591
         },
         {
           "name": "save",
@@ -39549,7 +39549,7 @@
           "returnDescription": "Resolves to the saved buffer. Rejects with SaveCancelledError if confirmation is cancelled, the backing file changes before writing, or a newer save supersedes this one.",
           "throws": [],
           "propertyType": null,
-          "line": 3622
+          "line": 3636
         },
         {
           "name": "saveAs",
@@ -39605,7 +39605,7 @@
           "returnDescription": "Resolves to the saved buffer. Rejects with SaveCancelledError if confirmation is cancelled or a newer save supersedes this one. A successful save to another path clears the confirmation policy.",
           "throws": [],
           "propertyType": null,
-          "line": 3638
+          "line": 3652
         },
         {
           "name": "setSaveConfirmation",
@@ -39652,7 +39652,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3665
+          "line": 3679
         },
         {
           "name": "getSaveConfirmation",
@@ -39669,7 +39669,7 @@
           "returnDescription": "The message and optional detail, or null.",
           "throws": [],
           "propertyType": null,
-          "line": 3706
+          "line": 3720
         },
         {
           "name": "canSaveAutomatically",
@@ -39686,7 +39686,7 @@
           "returnDescription": "Whether an automatic save may proceed.",
           "throws": [],
           "propertyType": null,
-          "line": 3722
+          "line": 3736
         },
         {
           "name": "reload",
@@ -39703,7 +39703,7 @@
           "returnDescription": "Resolves to this buffer after loading, or undefined when a newer operation supersedes the load.",
           "throws": [],
           "propertyType": null,
-          "line": 3793
+          "line": 3807
         },
         {
           "name": "getLanguageMode",
@@ -39720,7 +39720,7 @@
           "returnDescription": "language mode `Object` (See {@link TextBuffer#setLanguageMode} for its interface).",
           "throws": [],
           "propertyType": null,
-          "line": 3858
+          "line": 3872
         },
         {
           "name": "setLanguageMode",
@@ -39897,7 +39897,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3885
+          "line": 3899
         },
         {
           "name": "onDidChangeLanguageMode",
@@ -39944,7 +39944,7 @@
           "returnDescription": "that can be used to stop the callback from being called.",
           "throws": [],
           "propertyType": null,
-          "line": 3916
+          "line": 3930
         },
         {
           "name": "destroy",
@@ -39961,7 +39961,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4034
+          "line": 4048
         },
         {
           "name": "isDestroyed",
@@ -39978,7 +39978,7 @@
           "returnDescription": "Whether the buffer has been destroyed.",
           "throws": [],
           "propertyType": null,
-          "line": 4083
+          "line": 4098
         },
         {
           "name": "getFileWatchStartPromise",
@@ -39995,7 +39995,7 @@
           "returnDescription": "that resolves once this buffer's file watcher has been armed and is delivering external-change events. Watching is served asynchronously by the file-watcher worker; this lets callers wait for it before relying on external-change detection. Resolves immediately when the buffer has no path or a custom data source that watches synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 4218
+          "line": 4233
         }
       ]
     },
@@ -40008,7 +40008,7 @@
       "source": "src/editor/text-editor.js",
       "sourcePath": "src/editor/text-editor.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 114,
+      "line": 117,
       "members": [
         {
           "name": "serializeViewState",
@@ -40025,7 +40025,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 977
+          "line": 368
         },
         {
           "name": "restoreViewState",
@@ -40052,7 +40052,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1000
+          "line": 381
         },
         {
           "name": "destroy",
@@ -40069,7 +40069,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1120
+          "line": 473
         },
         {
           "name": "isDestroyed",
@@ -40086,7 +40086,7 @@
           "returnDescription": "Whether the editor has been destroyed.",
           "throws": [],
           "propertyType": null,
-          "line": 1175
+          "line": 528
         },
         {
           "name": "onDidChangeTitle",
@@ -40113,7 +40113,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1192
+          "line": 545
         },
         {
           "name": "onDidChangePath",
@@ -40140,7 +40140,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1205
+          "line": 558
         },
         {
           "name": "onDidChange",
@@ -40167,7 +40167,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1230
+          "line": 583
         },
         {
           "name": "onDidStopChanging",
@@ -40194,7 +40194,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1245
+          "line": 598
         },
         {
           "name": "onDidChangeCursorPosition",
@@ -40301,7 +40301,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1267
+          "line": 620
         },
         {
           "name": "onDidChangeCursorBufferPosition",
@@ -40388,7 +40388,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1288
+          "line": 641
         },
         {
           "name": "onDidChangeSelectionRange",
@@ -40495,7 +40495,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1309
+          "line": 662
         },
         {
           "name": "onDidChangeSelectionBufferRange",
@@ -40582,7 +40582,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1330
+          "line": 683
         },
         {
           "name": "getSelectionPreview",
@@ -40599,7 +40599,7 @@
           "returnDescription": "A snapshot with kind, anchor, head, bufferPosition and preserve, or null outside a preview.",
           "throws": [],
           "propertyType": null,
-          "line": 1345
+          "line": 698
         },
         {
           "name": "onDidChangeSelectionPreview",
@@ -40626,7 +40626,7 @@
           "returnDescription": "Subscription to preview changes.",
           "throws": [],
           "propertyType": null,
-          "line": 1360
+          "line": 713
         },
         {
           "name": "getSelectionPreviewRows",
@@ -40643,7 +40643,7 @@
           "returnDescription": "Immutable cursorRows and selectionRows in screen coordinates, bufferRows in buffer coordinates, lastCursorRow and lastSelection on screen, cursorCount, activeRange in buffer coordinates and reversed, or null when the gesture leaves the current selection unchanged.",
           "throws": [],
           "propertyType": null,
-          "line": 1376
+          "line": 729
         },
         {
           "name": "getDisplaySelection",
@@ -40660,7 +40660,7 @@
           "returnDescription": "Buffer range, head, tail and cursorCount.",
           "throws": [],
           "propertyType": null,
-          "line": 1388
+          "line": 741
         },
         {
           "name": "onDidChangeDisplaySelection",
@@ -40687,7 +40687,7 @@
           "returnDescription": "Subscription to both event sources.",
           "throws": [],
           "propertyType": null,
-          "line": 1410
+          "line": 763
         },
         {
           "name": "getDisplayCursorBufferPosition",
@@ -40704,7 +40704,7 @@
           "returnDescription": "Buffer position of the displayed cursor.",
           "throws": [],
           "propertyType": null,
-          "line": 1430
+          "line": 783
         },
         {
           "name": "onDidChangeDisplayCursorBufferPosition",
@@ -40731,7 +40731,7 @@
           "returnDescription": "Subscription to display cursor changes.",
           "throws": [],
           "propertyType": null,
-          "line": 1443
+          "line": 796
         },
         {
           "name": "onDidChangeSelectionSet",
@@ -40758,7 +40758,7 @@
           "returnDescription": "Subscription to selection changes.",
           "throws": [],
           "propertyType": null,
-          "line": 1469
+          "line": 822
         },
         {
           "name": "onDidChangeSoftWrapped",
@@ -40785,7 +40785,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1516
+          "line": 871
         },
         {
           "name": "onDidChangeSoftWrapColumn",
@@ -40822,7 +40822,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1532
+          "line": 887
         },
         {
           "name": "onDidChangePreferredLineLength",
@@ -40859,7 +40859,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1546
+          "line": 901
         },
         {
           "name": "onDidChangeOvertypeMode",
@@ -40896,7 +40896,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1561
+          "line": 916
         },
         {
           "name": "onDidChangeEncoding",
@@ -40923,7 +40923,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1574
+          "line": 929
         },
         {
           "name": "observeGrammar",
@@ -40960,7 +40960,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1590
+          "line": 945
         },
         {
           "name": "onDidChangeGrammar",
@@ -40997,7 +40997,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1606
+          "line": 961
         },
         {
           "name": "onDidChangeFileState",
@@ -41024,7 +41024,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1621
+          "line": 976
         },
         {
           "name": "onWillInsertText",
@@ -41081,7 +41081,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1637
+          "line": 992
         },
         {
           "name": "onDidInsertText",
@@ -41148,7 +41148,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1658
+          "line": 1013
         },
         {
           "name": "onDidSettleTextInput",
@@ -41175,7 +41175,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1672
+          "line": 1027
         },
         {
           "name": "isApplyingTextInput",
@@ -41192,7 +41192,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1683
+          "line": 1038
         },
         {
           "name": "dispatchTextInput",
@@ -41228,7 +41228,7 @@
           "returnDescription": "The operation's result, or a promise for it.",
           "throws": [],
           "propertyType": null,
-          "line": 1697
+          "line": 1052
         },
         {
           "name": "onWillPublishTextInsertion",
@@ -41305,7 +41305,7 @@
           "returnDescription": "Subscription to insertion preparation.",
           "throws": [],
           "propertyType": null,
-          "line": 1717
+          "line": 1072
         },
         {
           "name": "onDidSave",
@@ -41362,7 +41362,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1762
+          "line": 1117
         },
         {
           "name": "onDidDestroy",
@@ -41389,7 +41389,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1775
+          "line": 1130
         },
         {
           "name": "observeCursors",
@@ -41426,7 +41426,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1790
+          "line": 1145
         },
         {
           "name": "onDidAddCursor",
@@ -41463,7 +41463,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1806
+          "line": 1161
         },
         {
           "name": "onDidRemoveCursor",
@@ -41500,7 +41500,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1820
+          "line": 1175
         },
         {
           "name": "observeSelections",
@@ -41537,7 +41537,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1835
+          "line": 1190
         },
         {
           "name": "onDidAddSelection",
@@ -41574,7 +41574,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1851
+          "line": 1206
         },
         {
           "name": "onDidRemoveSelection",
@@ -41611,7 +41611,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1865
+          "line": 1220
         },
         {
           "name": "observeDecorations",
@@ -41648,7 +41648,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1880
+          "line": 1235
         },
         {
           "name": "onDidAddDecoration",
@@ -41685,7 +41685,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1894
+          "line": 1249
         },
         {
           "name": "onDidRemoveDecoration",
@@ -41722,7 +41722,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1908
+          "line": 1263
         },
         {
           "name": "onDidChangePlaceholderText",
@@ -41759,7 +41759,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1929
+          "line": 1284
         },
         {
           "name": "setReadOnly",
@@ -41786,7 +41786,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2022
+          "line": 1339
         },
         {
           "name": "isReadOnly",
@@ -41803,7 +41803,7 @@
           "returnDescription": "Whether the editor is read-only.",
           "throws": [],
           "propertyType": null,
-          "line": 2036
+          "line": 1353
         },
         {
           "name": "onDidChangeReadOnly",
@@ -41830,7 +41830,7 @@
           "returnDescription": "Removes the subscription.",
           "throws": [],
           "propertyType": null,
-          "line": 2049
+          "line": 1366
         },
         {
           "name": "observeGutters",
@@ -41867,7 +41867,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2092
+          "line": 1409
         },
         {
           "name": "onDidAddGutter",
@@ -41904,7 +41904,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2106
+          "line": 1423
         },
         {
           "name": "onDidRemoveGutter",
@@ -41941,7 +41941,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2120
+          "line": 1437
         },
         {
           "name": "getBuffer",
@@ -41958,7 +41958,7 @@
           "returnDescription": "The buffer shared by this editor.",
           "throws": [],
           "propertyType": null,
-          "line": 2153
+          "line": 1470
         },
         {
           "name": "getTitle",
@@ -41975,7 +41975,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2173
+          "line": 1490
         },
         {
           "name": "getLongTitle",
@@ -41992,7 +41992,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2192
+          "line": 1509
         },
         {
           "name": "getPath",
@@ -42009,7 +42009,7 @@
           "returnDescription": "The backing path, or undefined when the buffer has no backing file.",
           "throws": [],
           "propertyType": null,
-          "line": 2290
+          "line": 1607
         },
         {
           "name": "getEncoding",
@@ -42026,7 +42026,7 @@
           "returnDescription": "character set encoding of this editor's text buffer.",
           "throws": [],
           "propertyType": null,
-          "line": 2312
+          "line": 1629
         },
         {
           "name": "getMetadata",
@@ -42063,7 +42063,7 @@
           "returnDescription": "Sections with stable IDs, titles and scalar rows.",
           "throws": [],
           "propertyType": null,
-          "line": 2329
+          "line": 1646
         },
         {
           "name": "onDidChangeMetadata",
@@ -42090,7 +42090,7 @@
           "returnDescription": "Dispose to stop observing metadata changes.",
           "throws": [],
           "propertyType": null,
-          "line": 2372
+          "line": 1689
         },
         {
           "name": "setEncoding",
@@ -42117,7 +42117,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2398
+          "line": 1715
         },
         {
           "name": "getFileState",
@@ -42134,7 +42134,7 @@
           "returnDescription": "`\"unmodified\"`, `\"modified\"`, `\"conflicted\"`, or `\"removed\"`.",
           "throws": [],
           "propertyType": null,
-          "line": 2410
+          "line": 1727
         },
         {
           "name": "isEmpty",
@@ -42151,7 +42151,7 @@
           "returnDescription": "`true` if this editor has no content.",
           "throws": [],
           "propertyType": null,
-          "line": 2423
+          "line": 1740
         },
         {
           "name": "save",
@@ -42188,7 +42188,7 @@
           "returnDescription": "Resolves to the saved text buffer or rejects with SaveCancelledError when the save is cancelled or superseded.",
           "throws": [],
           "propertyType": null,
-          "line": 2443
+          "line": 1760
         },
         {
           "name": "saveAs",
@@ -42234,7 +42234,7 @@
           "returnDescription": "Resolves to the saved text buffer or rejects with SaveCancelledError when the save is cancelled or superseded.",
           "throws": [],
           "propertyType": null,
-          "line": 2461
+          "line": 1778
         },
         {
           "name": "setSaveConfirmation",
@@ -42281,7 +42281,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2481
+          "line": 1798
         },
         {
           "name": "getSaveConfirmation",
@@ -42298,7 +42298,7 @@
           "returnDescription": "The message and optional detail, or null.",
           "throws": [],
           "propertyType": null,
-          "line": 2494
+          "line": 1811
         },
         {
           "name": "canSaveAutomatically",
@@ -42315,7 +42315,7 @@
           "returnDescription": "Whether an automatic save may proceed.",
           "throws": [],
           "propertyType": null,
-          "line": 2509
+          "line": 1826
         },
         {
           "name": "getText",
@@ -42332,7 +42332,7 @@
           "returnDescription": "representing the entire contents of the editor.",
           "throws": [],
           "propertyType": null,
-          "line": 2549
+          "line": 1866
         },
         {
           "name": "getTextInBufferRange",
@@ -42359,7 +42359,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2562
+          "line": 1879
         },
         {
           "name": "getLineCount",
@@ -42376,7 +42376,7 @@
           "returnDescription": "representing the number of lines in the buffer.",
           "throws": [],
           "propertyType": null,
-          "line": 2574
+          "line": 1891
         },
         {
           "name": "getScreenLineCount",
@@ -42393,7 +42393,7 @@
           "returnDescription": "representing the number of screen lines in the editor. This accounts for folds.",
           "throws": [],
           "propertyType": null,
-          "line": 2586
+          "line": 1903
         },
         {
           "name": "getLastBufferRow",
@@ -42410,7 +42410,7 @@
           "returnDescription": "representing the last zero-indexed buffer row number of the editor.",
           "throws": [],
           "propertyType": null,
-          "line": 2602
+          "line": 1919
         },
         {
           "name": "getLastScreenRow",
@@ -42427,7 +42427,7 @@
           "returnDescription": "representing the last zero-indexed screen row number of the editor.",
           "throws": [],
           "propertyType": null,
-          "line": 2614
+          "line": 1931
         },
         {
           "name": "lineTextForBufferRow",
@@ -42454,7 +42454,7 @@
           "returnDescription": "representing the contents of the line at the given buffer row.",
           "throws": [],
           "propertyType": null,
-          "line": 2627
+          "line": 1944
         },
         {
           "name": "lineTextForScreenRow",
@@ -42481,7 +42481,7 @@
           "returnDescription": "The screen-line text, or undefined when the row is outside the rendered screen lines.",
           "throws": [],
           "propertyType": null,
-          "line": 2640
+          "line": 1957
         },
         {
           "name": "requestHighlightingForScreenRows",
@@ -42545,7 +42545,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2710
+          "line": 2027
         },
         {
           "name": "getCurrentParagraphBufferRange",
@@ -42562,7 +42562,7 @@
           "returnDescription": "Inclusive paragraph row bounds, or undefined on a blank row. Worker syntax resolves asynchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 2799
+          "line": 2116
         },
         {
           "name": "setText",
@@ -42608,7 +42608,7 @@
           "returnDescription": "The range spanning the new contents, or undefined when a read-only editor refuses the edit.",
           "throws": [],
           "propertyType": null,
-          "line": 2818
+          "line": 2135
         },
         {
           "name": "setTextInBufferRange",
@@ -42683,7 +42683,7 @@
           "returnDescription": "The inserted range, or undefined when a read-only editor refuses the edit.",
           "throws": [],
           "propertyType": null,
-          "line": 2837
+          "line": 2154
         },
         {
           "name": "insertText",
@@ -42729,7 +42729,7 @@
           "returnDescription": "The inserted range for each selection, or a promise when automatic indentation requires syntax preparation. Await it before reading the result or issuing dependent edits. Returns false on cancellation, or undefined when a read-only editor refuses the edit.",
           "throws": [],
           "propertyType": null,
-          "line": 2853
+          "line": 2170
         },
         {
           "name": "insertNewline",
@@ -42766,7 +42766,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2876
+          "line": 2193
         },
         {
           "name": "delete",
@@ -42803,7 +42803,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2890
+          "line": 2207
         },
         {
           "name": "backspace",
@@ -42840,7 +42840,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2909
+          "line": 2226
         },
         {
           "name": "mutateSelectedText",
@@ -42876,7 +42876,7 @@
           "returnDescription": "The callback result for each selection, or undefined when the transaction is aborted.",
           "throws": [],
           "propertyType": null,
-          "line": 2931
+          "line": 2248
         },
         {
           "name": "transpose",
@@ -42923,7 +42923,7 @@
           "returnDescription": "True on completion, false on cancellation, or undefined when refused.",
           "throws": [],
           "propertyType": null,
-          "line": 3090
+          "line": 2407
         },
         {
           "name": "upperCase",
@@ -42970,7 +42970,7 @@
           "returnDescription": "True on completion, false on cancellation, or undefined when refused.",
           "throws": [],
           "propertyType": null,
-          "line": 3111
+          "line": 2428
         },
         {
           "name": "lowerCase",
@@ -43017,7 +43017,7 @@
           "returnDescription": "True on completion, false on cancellation, or undefined when refused.",
           "throws": [],
           "propertyType": null,
-          "line": 3132
+          "line": 2449
         },
         {
           "name": "toggleLineCommentsInSelection",
@@ -43054,7 +43054,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3148
+          "line": 2465
         },
         {
           "name": "collapseBlankLines",
@@ -43091,7 +43091,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3216
+          "line": 2533
         },
         {
           "name": "collapseContentSpaces",
@@ -43128,7 +43128,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3251
+          "line": 2568
         },
         {
           "name": "insertNewlineBelow",
@@ -43165,7 +43165,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3284
+          "line": 2601
         },
         {
           "name": "insertNewlineAbove",
@@ -43202,7 +43202,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3310
+          "line": 2627
         },
         {
           "name": "deleteToBeginningOfWord",
@@ -43239,7 +43239,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3360
+          "line": 2677
         },
         {
           "name": "deleteToPreviousWordBoundary",
@@ -43276,7 +43276,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3375
+          "line": 2692
         },
         {
           "name": "deleteToNextWordBoundary",
@@ -43313,7 +43313,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3390
+          "line": 2707
         },
         {
           "name": "deleteToBeginningOfSubword",
@@ -43350,7 +43350,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3406
+          "line": 2723
         },
         {
           "name": "deleteToEndOfSubword",
@@ -43387,7 +43387,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3422
+          "line": 2739
         },
         {
           "name": "deleteToBeginningOfLine",
@@ -43424,7 +43424,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3438
+          "line": 2755
         },
         {
           "name": "deleteToEndOfLine",
@@ -43461,7 +43461,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3455
+          "line": 2772
         },
         {
           "name": "deleteToNextLineContent",
@@ -43498,7 +43498,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3473
+          "line": 2790
         },
         {
           "name": "deleteToEndOfWord",
@@ -43535,7 +43535,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3532
+          "line": 2849
         },
         {
           "name": "deleteLine",
@@ -43572,7 +43572,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3546
+          "line": 2863
         },
         {
           "name": "undo",
@@ -43609,7 +43609,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3619
+          "line": 2911
         },
         {
           "name": "redo",
@@ -43646,7 +43646,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3637
+          "line": 2929
         },
         {
           "name": "transact",
@@ -43682,7 +43682,7 @@
           "returnDescription": "The callback result, or undefined when the transaction is aborted.",
           "throws": [],
           "propertyType": null,
-          "line": 3665
+          "line": 2957
         },
         {
           "name": "transactWithAutoIndentation",
@@ -43778,7 +43778,7 @@
           "returnDescription": "The synchronous result, or a promise for prepared publication.",
           "throws": [],
           "propertyType": null,
-          "line": 3696
+          "line": 2988
         },
         {
           "name": "abortTransaction",
@@ -43795,7 +43795,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3721
+          "line": 3013
         },
         {
           "name": "createCheckpoint",
@@ -43812,7 +43812,7 @@
           "returnDescription": "checkpoint value.",
           "throws": [],
           "propertyType": null,
-          "line": 3734
+          "line": 3026
         },
         {
           "name": "revertToCheckpoint",
@@ -43839,7 +43839,7 @@
           "returnDescription": "Whether the operation succeeded.",
           "throws": [],
           "propertyType": null,
-          "line": 3754
+          "line": 3046
         },
         {
           "name": "groupChangesSinceCheckpoint",
@@ -43866,7 +43866,7 @@
           "returnDescription": "indicating whether the operation succeeded.",
           "throws": [],
           "propertyType": null,
-          "line": 3771
+          "line": 3063
         },
         {
           "name": "screenPositionForBufferPosition",
@@ -43902,7 +43902,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3795
+          "line": 3087
         },
         {
           "name": "bufferPositionForScreenPosition",
@@ -43938,7 +43938,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3811
+          "line": 3103
         },
         {
           "name": "screenRangeForBufferRange",
@@ -43974,7 +43974,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3825
+          "line": 3117
         },
         {
           "name": "bufferRangeForScreenRange",
@@ -44001,7 +44001,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3841
+          "line": 3133
         },
         {
           "name": "bufferRangesForScreenColumnBlock",
@@ -44064,7 +44064,7 @@
           "returnDescription": "of `{bufferRange, screenColumn}` objects, one per screen row, where `bufferRange` is a {@link Range} and `screenColumn` is a `Number` or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 3880
+          "line": 3172
         },
         {
           "name": "beginColumnSelection",
@@ -44130,7 +44130,7 @@
           "returnDescription": "Session with update, commit and cancel methods.",
           "throws": [],
           "propertyType": null,
-          "line": 3907
+          "line": 3199
         },
         {
           "name": "commitSelectionPreview",
@@ -44147,7 +44147,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3933
+          "line": 3225
         },
         {
           "name": "clipBufferPosition",
@@ -44174,7 +44174,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3960
+          "line": 3252
         },
         {
           "name": "clipBufferRange",
@@ -44201,7 +44201,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 3974
+          "line": 3266
         },
         {
           "name": "clipScreenPosition",
@@ -44247,7 +44247,7 @@
           "returnDescription": "The clipped screen position.",
           "throws": [],
           "propertyType": null,
-          "line": 4003
+          "line": 3295
         },
         {
           "name": "clipScreenRange",
@@ -44283,7 +44283,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4018
+          "line": 3310
         },
         {
           "name": "decorateMarker",
@@ -44479,7 +44479,7 @@
           "returnDescription": "created {@link Decoration} object.",
           "throws": [],
           "propertyType": null,
-          "line": 4096
+          "line": 3388
         },
         {
           "name": "decorateMarkerLayer",
@@ -44515,7 +44515,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4112
+          "line": 3404
         },
         {
           "name": "batchDecorations",
@@ -44542,7 +44542,7 @@
           "returnDescription": "The callback result.",
           "throws": [],
           "propertyType": null,
-          "line": 4132
+          "line": 3424
         },
         {
           "name": "getDecorations",
@@ -44569,7 +44569,7 @@
           "returnDescription": "The decorations matching the property filter.",
           "throws": [],
           "propertyType": null,
-          "line": 4164
+          "line": 3456
         },
         {
           "name": "getLineDecorations",
@@ -44596,7 +44596,7 @@
           "returnDescription": "The decorations matching the property filter.",
           "throws": [],
           "propertyType": null,
-          "line": 4177
+          "line": 3469
         },
         {
           "name": "getLineNumberDecorations",
@@ -44623,7 +44623,7 @@
           "returnDescription": "The decorations matching the property filter.",
           "throws": [],
           "propertyType": null,
-          "line": 4190
+          "line": 3482
         },
         {
           "name": "getHighlightDecorations",
@@ -44650,7 +44650,7 @@
           "returnDescription": "The decorations matching the property filter.",
           "throws": [],
           "propertyType": null,
-          "line": 4203
+          "line": 3495
         },
         {
           "name": "getOverlayDecorations",
@@ -44677,7 +44677,7 @@
           "returnDescription": "The decorations matching the property filter.",
           "throws": [],
           "propertyType": null,
-          "line": 4216
+          "line": 3508
         },
         {
           "name": "markBufferRange",
@@ -44743,7 +44743,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4240
+          "line": 3532
         },
         {
           "name": "markScreenRange",
@@ -44809,7 +44809,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4260
+          "line": 3552
         },
         {
           "name": "markBufferPosition",
@@ -44855,7 +44855,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4277
+          "line": 3569
         },
         {
           "name": "markScreenPosition",
@@ -44911,7 +44911,7 @@
           "returnDescription": "The new marker.",
           "throws": [],
           "propertyType": null,
-          "line": 4295
+          "line": 3587
         },
         {
           "name": "findMarkers",
@@ -44978,7 +44978,7 @@
           "returnDescription": "The markers matching the query.",
           "throws": [],
           "propertyType": null,
-          "line": 4318
+          "line": 3610
         },
         {
           "name": "getMarker",
@@ -45005,7 +45005,7 @@
           "returnDescription": "The marker on the default layer, or undefined when the id is unknown.",
           "throws": [],
           "propertyType": null,
-          "line": 4332
+          "line": 3624
         },
         {
           "name": "getMarkers",
@@ -45022,7 +45022,7 @@
           "returnDescription": "The markers on the default layer.",
           "throws": [],
           "propertyType": null,
-          "line": 4344
+          "line": 3636
         },
         {
           "name": "getMarkerCount",
@@ -45039,7 +45039,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4356
+          "line": 3648
         },
         {
           "name": "addMarkerLayer",
@@ -45096,7 +45096,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4377
+          "line": 3669
         },
         {
           "name": "getMarkerLayer",
@@ -45123,7 +45123,7 @@
           "returnDescription": "The layer, or undefined when the id is unknown.",
           "throws": [],
           "propertyType": null,
-          "line": 4390
+          "line": 3682
         },
         {
           "name": "getDefaultMarkerLayer",
@@ -45140,7 +45140,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4405
+          "line": 3697
         },
         {
           "name": "getCursorBufferPosition",
@@ -45157,7 +45157,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4422
+          "line": 3714
         },
         {
           "name": "getCursorBufferPositions",
@@ -45174,7 +45174,7 @@
           "returnDescription": "The cursor positions in creation order.",
           "throws": [],
           "propertyType": null,
-          "line": 4434
+          "line": 3726
         },
         {
           "name": "setCursorBufferPosition",
@@ -45230,7 +45230,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4452
+          "line": 3744
         },
         {
           "name": "getCursorAtScreenPosition",
@@ -45257,7 +45257,7 @@
           "returnDescription": "first matched {@link Cursor} or undefined",
           "throws": [],
           "propertyType": null,
-          "line": 4465
+          "line": 3757
         },
         {
           "name": "getCursorScreenPosition",
@@ -45274,7 +45274,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4481
+          "line": 3773
         },
         {
           "name": "getCursorScreenPositions",
@@ -45291,7 +45291,7 @@
           "returnDescription": "The cursor positions in creation order.",
           "throws": [],
           "propertyType": null,
-          "line": 4493
+          "line": 3785
         },
         {
           "name": "setCursorScreenPosition",
@@ -45347,7 +45347,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4511
+          "line": 3803
         },
         {
           "name": "addCursorAtBufferPosition",
@@ -45403,7 +45403,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4528
+          "line": 3820
         },
         {
           "name": "addCursorAtScreenPosition",
@@ -45459,7 +45459,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4549
+          "line": 3841
         },
         {
           "name": "hasMultipleCursors",
@@ -45476,7 +45476,7 @@
           "returnDescription": "indicating whether or not there are multiple cursors.",
           "throws": [],
           "propertyType": null,
-          "line": 4565
+          "line": 3857
         },
         {
           "name": "getCursorCount",
@@ -45493,7 +45493,7 @@
           "returnDescription": "The number of cursors, one per selection.",
           "throws": [],
           "propertyType": null,
-          "line": 4576
+          "line": 3868
         },
         {
           "name": "moveUp",
@@ -45520,7 +45520,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4589
+          "line": 3881
         },
         {
           "name": "moveDown",
@@ -45547,7 +45547,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4601
+          "line": 3893
         },
         {
           "name": "moveLeft",
@@ -45574,7 +45574,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4613
+          "line": 3905
         },
         {
           "name": "moveRight",
@@ -45601,7 +45601,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4627
+          "line": 3919
         },
         {
           "name": "moveToBeginningOfLine",
@@ -45618,7 +45618,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4639
+          "line": 3931
         },
         {
           "name": "moveToBeginningOfScreenLine",
@@ -45635,7 +45635,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4649
+          "line": 3941
         },
         {
           "name": "moveToFirstCharacterOfLine",
@@ -45662,7 +45662,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4661
+          "line": 3953
         },
         {
           "name": "moveToEndOfLine",
@@ -45679,7 +45679,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4671
+          "line": 3963
         },
         {
           "name": "moveToEndOfScreenLine",
@@ -45696,7 +45696,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4681
+          "line": 3973
         },
         {
           "name": "moveToBeginningOfWord",
@@ -45713,7 +45713,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4691
+          "line": 3983
         },
         {
           "name": "moveToEndOfWord",
@@ -45730,7 +45730,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4701
+          "line": 3993
         },
         {
           "name": "moveToTop",
@@ -45747,7 +45747,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4715
+          "line": 4007
         },
         {
           "name": "moveToBottom",
@@ -45764,7 +45764,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4727
+          "line": 4019
         },
         {
           "name": "moveToBeginningOfNextWord",
@@ -45781,7 +45781,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4737
+          "line": 4029
         },
         {
           "name": "moveToPreviousWordBoundary",
@@ -45798,7 +45798,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4747
+          "line": 4039
         },
         {
           "name": "moveToNextWordBoundary",
@@ -45815,7 +45815,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4757
+          "line": 4049
         },
         {
           "name": "moveToPreviousSubwordBoundary",
@@ -45832,7 +45832,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4767
+          "line": 4059
         },
         {
           "name": "moveToNextSubwordBoundary",
@@ -45849,7 +45849,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4777
+          "line": 4069
         },
         {
           "name": "moveToBeginningOfNextParagraph",
@@ -45866,7 +45866,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4787
+          "line": 4079
         },
         {
           "name": "moveToBeginningOfPreviousParagraph",
@@ -45883,7 +45883,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4797
+          "line": 4089
         },
         {
           "name": "getLastCursor",
@@ -45900,7 +45900,7 @@
           "returnDescription": "most recently added {@link Cursor}",
           "throws": [],
           "propertyType": null,
-          "line": 4809
+          "line": 4101
         },
         {
           "name": "getWordUnderCursor",
@@ -45927,7 +45927,7 @@
           "returnDescription": "word surrounding the most recently added cursor.",
           "throws": [],
           "propertyType": null,
-          "line": 4823
+          "line": 4115
         },
         {
           "name": "getCursors",
@@ -45944,7 +45944,7 @@
           "returnDescription": "The cursors in creation order.",
           "throws": [],
           "propertyType": null,
-          "line": 4834
+          "line": 4126
         },
         {
           "name": "getCursorsOrderedByBufferPosition",
@@ -45961,7 +45961,7 @@
           "returnDescription": "The cursors ordered by buffer position.",
           "throws": [],
           "propertyType": null,
-          "line": 4848
+          "line": 4140
         },
         {
           "name": "getSelectedText",
@@ -46008,7 +46008,7 @@
           "returnDescription": "The complete selection, or `null` if it exceeds the limit.",
           "throws": [],
           "propertyType": null,
-          "line": 4922
+          "line": 4187
         },
         {
           "name": "getSelectedBufferRange",
@@ -46025,7 +46025,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 4948
+          "line": 4213
         },
         {
           "name": "getSelectedBufferRanges",
@@ -46042,7 +46042,7 @@
           "returnDescription": "The selection ranges in creation order.",
           "throws": [],
           "propertyType": null,
-          "line": 4962
+          "line": 4227
         },
         {
           "name": "hasNonEmptySelection",
@@ -46059,7 +46059,7 @@
           "returnDescription": "True if at least one selection contains text.",
           "throws": [],
           "propertyType": null,
-          "line": 4974
+          "line": 4239
         },
         {
           "name": "hasSelectedBufferRanges",
@@ -46086,7 +46086,7 @@
           "returnDescription": "Whether every range and the selection count match.",
           "throws": [],
           "propertyType": null,
-          "line": 4999
+          "line": 4258
         },
         {
           "name": "captureSelectionState",
@@ -46123,7 +46123,7 @@
           "returnDescription": "A check that returns false after editor destruction.",
           "throws": [],
           "propertyType": null,
-          "line": 5018
+          "line": 4277
         },
         {
           "name": "setSelectedBufferRange",
@@ -46179,7 +46179,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5087
+          "line": 4310
         },
         {
           "name": "setSelectedBufferRanges",
@@ -46235,7 +46235,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5103
+          "line": 4326
         },
         {
           "name": "getSelectedScreenRange",
@@ -46252,7 +46252,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5134
+          "line": 4357
         },
         {
           "name": "getSelectedScreenRanges",
@@ -46269,7 +46269,7 @@
           "returnDescription": "The selection ranges in creation order.",
           "throws": [],
           "propertyType": null,
-          "line": 5148
+          "line": 4371
         },
         {
           "name": "setSelectedScreenRange",
@@ -46315,7 +46315,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5164
+          "line": 4387
         },
         {
           "name": "setSelectedScreenRanges",
@@ -46361,7 +46361,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5182
+          "line": 4405
         },
         {
           "name": "addSelectionForBufferRange",
@@ -46437,7 +46437,7 @@
           "returnDescription": "added {@link Selection}.",
           "throws": [],
           "propertyType": null,
-          "line": 5219
+          "line": 4442
         },
         {
           "name": "addSelectionForScreenRange",
@@ -46513,7 +46513,7 @@
           "returnDescription": "added {@link Selection}.",
           "throws": [],
           "propertyType": null,
-          "line": 5252
+          "line": 4475
         },
         {
           "name": "selectToBufferPosition",
@@ -46540,7 +46540,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5267
+          "line": 4490
         },
         {
           "name": "selectToScreenPosition",
@@ -46586,7 +46586,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5288
+          "line": 4511
         },
         {
           "name": "selectUp",
@@ -46613,7 +46613,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5310
+          "line": 4533
         },
         {
           "name": "selectDown",
@@ -46640,7 +46640,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5326
+          "line": 4549
         },
         {
           "name": "selectLeft",
@@ -46667,7 +46667,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5342
+          "line": 4565
         },
         {
           "name": "selectRight",
@@ -46694,7 +46694,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5358
+          "line": 4581
         },
         {
           "name": "selectToTop",
@@ -46711,7 +46711,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5371
+          "line": 4594
         },
         {
           "name": "selectToBottom",
@@ -46728,7 +46728,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5384
+          "line": 4607
         },
         {
           "name": "selectAll",
@@ -46745,7 +46745,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5396
+          "line": 4619
         },
         {
           "name": "selectToBeginningOfLine",
@@ -46762,7 +46762,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5409
+          "line": 4632
         },
         {
           "name": "selectToFirstCharacterOfLine",
@@ -46779,7 +46779,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5424
+          "line": 4647
         },
         {
           "name": "selectToEndOfLine",
@@ -46796,7 +46796,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5437
+          "line": 4660
         },
         {
           "name": "selectToBeginningOfWord",
@@ -46813,7 +46813,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5450
+          "line": 4673
         },
         {
           "name": "selectToEndOfWord",
@@ -46830,7 +46830,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5463
+          "line": 4686
         },
         {
           "name": "selectToPreviousSubwordBoundary",
@@ -46847,7 +46847,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5476
+          "line": 4699
         },
         {
           "name": "selectToNextSubwordBoundary",
@@ -46864,7 +46864,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5491
+          "line": 4714
         },
         {
           "name": "selectLinesContainingCursors",
@@ -46881,7 +46881,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5503
+          "line": 4726
         },
         {
           "name": "selectWordsContainingCursors",
@@ -46898,7 +46898,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5513
+          "line": 4736
         },
         {
           "name": "selectSubwordsContainingCursors",
@@ -46915,7 +46915,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5523
+          "line": 4746
         },
         {
           "name": "selectToPreviousWordBoundary",
@@ -46932,7 +46932,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5538
+          "line": 4761
         },
         {
           "name": "selectToNextWordBoundary",
@@ -46949,7 +46949,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5551
+          "line": 4774
         },
         {
           "name": "selectToBeginningOfNextWord",
@@ -46966,7 +46966,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5564
+          "line": 4787
         },
         {
           "name": "selectToBeginningOfNextParagraph",
@@ -46983,7 +46983,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5577
+          "line": 4800
         },
         {
           "name": "selectToBeginningOfPreviousParagraph",
@@ -47000,7 +47000,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5592
+          "line": 4815
         },
         {
           "name": "selectLargerSyntaxNode",
@@ -47017,7 +47017,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5605
+          "line": 4828
         },
         {
           "name": "selectSmallerSyntaxNode",
@@ -47034,7 +47034,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5629
+          "line": 4852
         },
         {
           "name": "selectMarker",
@@ -47061,7 +47061,7 @@
           "returnDescription": "selected {@link Range} or `undefined` if the marker is invalid.",
           "throws": [],
           "propertyType": null,
-          "line": 5645
+          "line": 4868
         },
         {
           "name": "getLastSelection",
@@ -47078,7 +47078,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5661
+          "line": 4884
         },
         {
           "name": "getSelections",
@@ -47095,7 +47095,7 @@
           "returnDescription": "The current selections.",
           "throws": [],
           "propertyType": null,
-          "line": 5681
+          "line": 4904
         },
         {
           "name": "getSelectionsOrderedByBufferPosition",
@@ -47112,7 +47112,7 @@
           "returnDescription": "Selections ordered by their buffer positions.",
           "throws": [],
           "propertyType": null,
-          "line": 5695
+          "line": 4918
         },
         {
           "name": "selectionIntersectsBufferRange",
@@ -47168,7 +47168,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5741
+          "line": 4964
         },
         {
           "name": "destroySelections",
@@ -47195,7 +47195,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 5777
+          "line": 4985
         },
         {
           "name": "scan",
@@ -47330,7 +47330,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6122
+          "line": 5138
         },
         {
           "name": "scanInBufferRange",
@@ -47435,7 +47435,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6148
+          "line": 5164
         },
         {
           "name": "backwardsScanInBufferRange",
@@ -47540,7 +47540,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6169
+          "line": 5185
         },
         {
           "name": "getSoftTabs",
@@ -47557,7 +47557,7 @@
           "returnDescription": "indicating whether softTabs are enabled for this editor.",
           "throws": [],
           "propertyType": null,
-          "line": 6185
+          "line": 5201
         },
         {
           "name": "setSoftTabs",
@@ -47584,7 +47584,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6197
+          "line": 5213
         },
         {
           "name": "toggleSoftTabs",
@@ -47601,7 +47601,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6212
+          "line": 5228
         },
         {
           "name": "getTabLength",
@@ -47618,7 +47618,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6224
+          "line": 5240
         },
         {
           "name": "setTabLength",
@@ -47645,7 +47645,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6236
+          "line": 5252
         },
         {
           "name": "usesSoftTabs",
@@ -47662,7 +47662,7 @@
           "returnDescription": "`true` for leading spaces, `false` for a leading hard tab (`\\t`), or `undefined` when no non-comment line has leading whitespace.",
           "throws": [],
           "propertyType": null,
-          "line": 6264
+          "line": 5280
         },
         {
           "name": "getTabText",
@@ -47679,7 +47679,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6301
+          "line": 5317
         },
         {
           "name": "isSoftWrapped",
@@ -47696,7 +47696,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6326
+          "line": 5342
         },
         {
           "name": "setSoftWrapped",
@@ -47723,7 +47723,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6374
+          "line": 5390
         },
         {
           "name": "getSoftWrapMinColumn",
@@ -47740,7 +47740,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6411
+          "line": 5427
         },
         {
           "name": "getSoftWrapMaxColumn",
@@ -47757,7 +47757,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6423
+          "line": 5439
         },
         {
           "name": "getPreferredLineLength",
@@ -47774,7 +47774,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6435
+          "line": 5451
         },
         {
           "name": "toggleSoftWrapped",
@@ -47791,7 +47791,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6447
+          "line": 5463
         },
         {
           "name": "isOvertypeMode",
@@ -47808,7 +47808,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6465
+          "line": 5481
         },
         {
           "name": "setOvertypeMode",
@@ -47835,7 +47835,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6478
+          "line": 5494
         },
         {
           "name": "toggleOvertypeMode",
@@ -47852,7 +47852,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6495
+          "line": 5511
         },
         {
           "name": "applyOvertype",
@@ -47869,7 +47869,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6511
+          "line": 5527
         },
         {
           "name": "getSoftWrapColumn",
@@ -47886,7 +47886,7 @@
           "returnDescription": "The wrapping column, or the large-line safety limit when ordinary wrapping is disabled.",
           "throws": [],
           "propertyType": null,
-          "line": 6529
+          "line": 5545
         },
         {
           "name": "indentationForBufferRow",
@@ -47913,7 +47913,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6573
+          "line": 5589
         },
         {
           "name": "setIndentationForBufferRow",
@@ -47968,7 +47968,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6597
+          "line": 5613
         },
         {
           "name": "indentSelectedRows",
@@ -48015,7 +48015,7 @@
           "returnDescription": "Small edits return per-selection results; await large edits before reading changed text.",
           "throws": [],
           "propertyType": null,
-          "line": 6633
+          "line": 5649
         },
         {
           "name": "outdentSelectedRows",
@@ -48062,7 +48062,7 @@
           "returnDescription": "Small edits return per-selection results; await large edits before reading changed text.",
           "throws": [],
           "propertyType": null,
-          "line": 6653
+          "line": 5669
         },
         {
           "name": "indentLevelForLine",
@@ -48089,7 +48089,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6675
+          "line": 5691
         },
         {
           "name": "autoIndentSelectedRows",
@@ -48136,7 +48136,7 @@
           "returnDescription": "The changed flag and resulting revision, or undefined when unavailable. Await asynchronous plans before reading changed text.",
           "throws": [],
           "propertyType": null,
-          "line": 6704
+          "line": 5720
         },
         {
           "name": "getGrammar",
@@ -48153,7 +48153,7 @@
           "returnDescription": "The current Tree-sitter grammar or the null grammar sentinel.",
           "throws": [],
           "propertyType": null,
-          "line": 6788
+          "line": 5804
         },
         {
           "name": "getSyntaxAvailability",
@@ -48170,7 +48170,7 @@
           "returnDescription": "Availability with an `available` boolean and optional `deferred`, `reason` and `failure`.",
           "throws": [],
           "propertyType": null,
-          "line": 6805
+          "line": 5821
         },
         {
           "name": "onDidChangeSyntaxAvailability",
@@ -48197,7 +48197,7 @@
           "returnDescription": "Subscription to language-mode availability changes.",
           "throws": [],
           "propertyType": null,
-          "line": 6824
+          "line": 5840
         },
         {
           "name": "retrySyntaxAnalysis",
@@ -48214,7 +48214,7 @@
           "returnDescription": "Whether a new analysis was started.",
           "throws": [],
           "propertyType": null,
-          "line": 6835
+          "line": 5851
         },
         {
           "name": "onDidTokenize",
@@ -48241,7 +48241,7 @@
           "returnDescription": "Subscription to tokenization completion.",
           "throws": [],
           "propertyType": null,
-          "line": 6857
+          "line": 5873
         },
         {
           "name": "whenGrammarSettled",
@@ -48278,7 +48278,7 @@
           "returnDescription": "Resolves to whether the current grammar settled successfully.",
           "throws": [],
           "propertyType": null,
-          "line": 6877
+          "line": 5893
         },
         {
           "name": "getRootScopeDescriptor",
@@ -48295,7 +48295,7 @@
           "returnDescription": "The root grammar scopes, suitable for language-specific {@link Config#get} settings.",
           "throws": [],
           "propertyType": null,
-          "line": 6893
+          "line": 5909
         },
         {
           "name": "scopeDescriptorForBufferPosition",
@@ -48322,7 +48322,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6914
+          "line": 5930
         },
         {
           "name": "getScopeDescriptorsForBufferPositions",
@@ -48358,7 +48358,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 6931
+          "line": 5947
         },
         {
           "name": "getCommentDelimitersForBufferPositions",
@@ -48394,7 +48394,7 @@
           "returnDescription": "Null when the analysis was invalidated.",
           "throws": [],
           "propertyType": null,
-          "line": 6946
+          "line": 5962
         },
         {
           "name": "syntaxTreeScopeDescriptorForBufferPosition",
@@ -48421,7 +48421,7 @@
           "returnDescription": "Worker syntax resolves asynchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7017
+          "line": 6033
         },
         {
           "name": "getSyntaxNodeAtBufferPosition",
@@ -48457,7 +48457,7 @@
           "returnDescription": "A Tree-sitter syntax node, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 7048
+          "line": 6064
         },
         {
           "name": "getSyntaxNodeContainingBufferRange",
@@ -48493,7 +48493,7 @@
           "returnDescription": "A Tree-sitter syntax node, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 7076
+          "line": 6092
         },
         {
           "name": "hasGrammarQuery",
@@ -48520,7 +48520,7 @@
           "returnDescription": "Whether the query is declared by a current language layer.",
           "throws": [],
           "propertyType": null,
-          "line": 7096
+          "line": 6112
         },
         {
           "name": "getGrammarQueryCaptureGroups",
@@ -48566,7 +48566,7 @@
           "returnDescription": "Resolves to grammar/captures groups from the current language layers.",
           "throws": [],
           "propertyType": null,
-          "line": 7126
+          "line": 6142
         },
         {
           "name": "analyzeSyntax",
@@ -48640,7 +48640,7 @@
           "returnDescription": "Analysis data, or null when analysis is unavailable, disabled by None, or the invocation becomes obsolete. Errors in package analysis code still reject.",
           "throws": [],
           "propertyType": null,
-          "line": 7163
+          "line": 6179
         },
         {
           "name": "bufferRangeForScopeAtCursor",
@@ -48667,7 +48667,7 @@
           "returnDescription": "The matching buffer range, or null/undefined when no matching scope is found.",
           "throws": [],
           "propertyType": null,
-          "line": 7211
+          "line": 6225
         },
         {
           "name": "bufferRangeForScopeAtPosition",
@@ -48703,7 +48703,7 @@
           "returnDescription": "The matching buffer range, or null/undefined when no matching scope is found.",
           "throws": [],
           "propertyType": null,
-          "line": 7229
+          "line": 6243
         },
         {
           "name": "isBufferRowCommented",
@@ -48730,7 +48730,7 @@
           "returnDescription": "Whether the first non-whitespace character has a comment scope, or undefined for a blank row. Worker syntax resolves asynchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7243
+          "line": 6257
         },
         {
           "name": "copySelectedText",
@@ -48757,7 +48757,7 @@
           "returnDescription": "A promise when the clipboard adapter flushes asynchronously; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7295
+          "line": 6309
         },
         {
           "name": "cutSelectedText",
@@ -48804,7 +48804,7 @@
           "returnDescription": "A promise when the clipboard adapter flushes asynchronously; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7322
+          "line": 6336
         },
         {
           "name": "pasteText",
@@ -48841,7 +48841,7 @@
           "returnDescription": "A promise when clipboard reading or indentation is asynchronous, false when an observer cancels a synchronous paste, or undefined on synchronous completion or refusal.",
           "throws": [],
           "propertyType": null,
-          "line": 7348
+          "line": 6362
         },
         {
           "name": "cutToEndOfLine",
@@ -48888,7 +48888,7 @@
           "returnDescription": "A promise when the clipboard adapter flushes asynchronously; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7371
+          "line": 6385
         },
         {
           "name": "cutToEndOfBufferLine",
@@ -48935,7 +48935,7 @@
           "returnDescription": "A promise when the clipboard adapter flushes asynchronously; otherwise completes synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7393
+          "line": 6407
         },
         {
           "name": "getFoldableRangeAtBufferRow",
@@ -48962,7 +48962,7 @@
           "returnDescription": "The exact foldable range, or `null` when the row does not start one. Worker syntax resolves asynchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 7419
+          "line": 6433
         },
         {
           "name": "foldCurrentRow",
@@ -48979,7 +48979,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7434
+          "line": 6448
         },
         {
           "name": "unfoldCurrentRow",
@@ -48996,7 +48996,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7444
+          "line": 6458
         },
         {
           "name": "foldBufferRow",
@@ -49042,7 +49042,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7462
+          "line": 6476
         },
         {
           "name": "unfoldBufferRow",
@@ -49069,7 +49069,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7474
+          "line": 6488
         },
         {
           "name": "foldSelectedLines",
@@ -49086,7 +49086,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7484
+          "line": 6498
         },
         {
           "name": "foldAll",
@@ -49103,7 +49103,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7496
+          "line": 6510
         },
         {
           "name": "unfoldAll",
@@ -49120,7 +49120,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7506
+          "line": 6520
         },
         {
           "name": "foldAllAtIndentLevel",
@@ -49147,7 +49147,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7518
+          "line": 6532
         },
         {
           "name": "isFoldableAtBufferRow",
@@ -49174,7 +49174,7 @@
           "returnDescription": "Whether the row is foldable; undefined when the language mode supplies no foldability check.",
           "throws": [],
           "propertyType": null,
-          "line": 7533
+          "line": 6547
         },
         {
           "name": "isFoldableAtScreenRow",
@@ -49201,7 +49201,7 @@
           "returnDescription": "Whether the row is foldable; undefined when the language mode supplies no foldability check.",
           "throws": [],
           "propertyType": null,
-          "line": 7559
+          "line": 6573
         },
         {
           "name": "toggleFoldAtBufferRow",
@@ -49228,7 +49228,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7571
+          "line": 6585
         },
         {
           "name": "isFoldedAtCursorRow",
@@ -49245,7 +49245,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7583
+          "line": 6597
         },
         {
           "name": "isFoldedAtBufferRow",
@@ -49272,7 +49272,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7596
+          "line": 6610
         },
         {
           "name": "isFoldedAtScreenRow",
@@ -49299,7 +49299,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7613
+          "line": 6627
         },
         {
           "name": "addGutter",
@@ -49526,7 +49526,7 @@
           "returnDescription": "newly-created {@link Gutter}.",
           "throws": [],
           "propertyType": null,
-          "line": 7677
+          "line": 6691
         },
         {
           "name": "getGutters",
@@ -49543,7 +49543,7 @@
           "returnDescription": "The gutters in display order.",
           "throws": [],
           "propertyType": null,
-          "line": 7689
+          "line": 6703
         },
         {
           "name": "gutterWithName",
@@ -49570,7 +49570,7 @@
           "returnDescription": "The named gutter, or null when no matching gutter exists.",
           "throws": [],
           "propertyType": null,
-          "line": 7706
+          "line": 6720
         },
         {
           "name": "scrollToCursorPosition",
@@ -49607,7 +49607,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7724
+          "line": 6738
         },
         {
           "name": "scrollToZone",
@@ -49624,7 +49624,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7734
+          "line": 6748
         },
         {
           "name": "scrollToBufferPosition",
@@ -49670,7 +49670,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7748
+          "line": 6762
         },
         {
           "name": "scrollToScreenPosition",
@@ -49716,7 +49716,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7763
+          "line": 6777
         },
         {
           "name": "scrollToScreenRange",
@@ -49782,7 +49782,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7779
+          "line": 6793
         },
         {
           "name": "shouldAutoIndent",
@@ -49799,7 +49799,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7857
+          "line": 6871
         },
         {
           "name": "shouldAutoIndentOnPaste",
@@ -49816,7 +49816,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7869
+          "line": 6883
         },
         {
           "name": "getScrollPastEnd",
@@ -49833,7 +49833,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7881
+          "line": 6895
         },
         {
           "name": "getScrollZone",
@@ -49850,7 +49850,7 @@
           "returnDescription": "The two landing percentages, preserving their order.",
           "throws": [],
           "propertyType": null,
-          "line": 7897
+          "line": 6911
         },
         {
           "name": "getWheelScrollMultiplier",
@@ -49867,7 +49867,7 @@
           "returnDescription": "positive distance multiplier.",
           "throws": [],
           "propertyType": null,
-          "line": 7911
+          "line": 6925
         },
         {
           "name": "getSmoothScrolling",
@@ -49884,7 +49884,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 7923
+          "line": 6937
         },
         {
           "name": "getWheelScrollDuration",
@@ -49901,7 +49901,7 @@
           "returnDescription": "non-negative duration in milliseconds.",
           "throws": [],
           "propertyType": null,
-          "line": 7938
+          "line": 6952
         },
         {
           "name": "getCommandScrollDuration",
@@ -49918,7 +49918,7 @@
           "returnDescription": "non-negative duration in milliseconds.",
           "throws": [],
           "propertyType": null,
-          "line": 7953
+          "line": 6967
         },
         {
           "name": "getAltWheelScrollMultiplier",
@@ -49935,7 +49935,7 @@
           "returnDescription": "positive distance multiplier.",
           "throws": [],
           "propertyType": null,
-          "line": 7967
+          "line": 6981
         },
         {
           "name": "getCommandScrollDistance",
@@ -49952,7 +49952,7 @@
           "returnDescription": "positive distance in editor heights.",
           "throws": [],
           "propertyType": null,
-          "line": 7981
+          "line": 6995
         },
         {
           "name": "getSoftWrapDebounceInterval",
@@ -49969,7 +49969,7 @@
           "returnDescription": "non-negative `Number`.",
           "throws": [],
           "propertyType": null,
-          "line": 7994
+          "line": 7008
         },
         {
           "name": "doesShowLineNumbers",
@@ -49986,7 +49986,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 8006
+          "line": 7020
         },
         {
           "name": "getUndoGroupingInterval",
@@ -50003,7 +50003,7 @@
           "returnDescription": "time interval `Number` in milliseconds.",
           "throws": [],
           "propertyType": null,
-          "line": 8019
+          "line": 7033
         },
         {
           "name": "getNonWordCharacters",
@@ -50030,7 +50030,7 @@
           "returnDescription": "containing the non-word characters.",
           "throws": [],
           "propertyType": null,
-          "line": 8033
+          "line": 7047
         },
         {
           "name": "getElement",
@@ -50047,7 +50047,7 @@
           "returnDescription": "The editor's view element.",
           "throws": [],
           "propertyType": null,
-          "line": 8104
+          "line": 7113
         },
         {
           "name": "getPlaceholderText",
@@ -50064,7 +50064,7 @@
           "returnDescription": "The placeholder text, or undefined when none is configured.",
           "throws": [],
           "propertyType": null,
-          "line": 8123
+          "line": 7132
         },
         {
           "name": "setPlaceholderText",
@@ -50091,7 +50091,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 8136
+          "line": 7145
         },
         {
           "name": "getVisibleBufferRowRange",
@@ -50128,7 +50128,7 @@
           "returnDescription": "The first and last buffer rows.",
           "throws": [],
           "propertyType": null,
-          "line": 8274
+          "line": 7283
         },
         {
           "name": "getRenderedBufferRanges",
@@ -50145,7 +50145,7 @@
           "returnDescription": "Ordered, non-overlapping buffer ranges with exclusive ends.",
           "throws": [],
           "propertyType": null,
-          "line": 8297
+          "line": 7306
         },
         {
           "name": "hasPendingIndentation",
@@ -50162,7 +50162,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 8406
+          "line": 7412
         },
         {
           "name": "hasPendingTextInput",
@@ -50179,7 +50179,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 8421
+          "line": 7423
         },
         {
           "name": "whenPendingTextInputSettled",
@@ -50216,7 +50216,7 @@
           "returnDescription": "Whether the existing input settled without superseding intent.",
           "throws": [],
           "propertyType": null,
-          "line": 8438
+          "line": 7441
         },
         {
           "name": "isApplyingAutomaticIndentation",
@@ -50233,7 +50233,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 8489
+          "line": 7454
         },
         {
           "name": "autoIndentBufferRowsAtRows",
@@ -50279,7 +50279,7 @@
           "returnDescription": "The changed flag and resulting revision, or undefined when obsolete.",
           "throws": [],
           "propertyType": null,
-          "line": 8534
+          "line": 7513
         },
         {
           "name": "getCommentDelimitersForBufferPosition",
@@ -50306,7 +50306,7 @@
           "returnDescription": "The appropriate comment delimiters, or `null` when none are known.",
           "throws": [],
           "propertyType": null,
-          "line": 8604
+          "line": 7590
         },
         {
           "name": "getParagraphRangesForBufferRows",
@@ -50342,7 +50342,7 @@
           "returnDescription": "Null when invalidated.",
           "throws": [],
           "propertyType": null,
-          "line": 8668
+          "line": 7654
         }
       ]
     },
@@ -51547,7 +51547,7 @@
       "source": "src/ui/tooltip-manager.js",
       "sourcePath": "src/ui/tooltip-manager.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 74,
+      "line": 121,
       "members": [
         {
           "name": "add",
@@ -51683,7 +51683,7 @@
           "returnDescription": "on which `.dispose()` can be called to remove the tooltip.",
           "throws": [],
           "propertyType": null,
-          "line": 164
+          "line": 211
         },
         {
           "name": "addComposite",
@@ -51719,7 +51719,7 @@
           "returnDescription": "on which `.dispose()` can be called to remove the composite tooltip.",
           "throws": [],
           "propertyType": null,
-          "line": 186
+          "line": 233
         },
         {
           "name": "findTooltips",
@@ -51746,7 +51746,7 @@
           "returnDescription": "of `Tooltip` objects that match the `target`.",
           "throws": [],
           "propertyType": null,
-          "line": 311
+          "line": 346
         }
       ]
     },
@@ -61531,5 +61531,5 @@
     }
   ],
   "memberCount": 1768,
-  "generatedAt": "2026-12-27T02:42:08.665Z"
+  "generatedAt": "2026-12-27T03:27:32.700Z"
 }
