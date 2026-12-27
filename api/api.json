@@ -15805,7 +15805,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1492
+          "line": 1509
         },
         {
           "name": "setValues",
@@ -15832,7 +15832,7 @@
           "returnDescription": "Resolves after rendering.",
           "throws": [],
           "propertyType": null,
-          "line": 1509
+          "line": 1526
         },
         {
           "name": "getFieldEditor",
@@ -15859,7 +15859,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1521
+          "line": 1538
         },
         {
           "name": "getFieldElement",
@@ -15886,7 +15886,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1536
+          "line": 1553
         },
         {
           "name": "setReadOnly",
@@ -15913,7 +15913,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1563
+          "line": 1580
         },
         {
           "name": "validateFields",
@@ -15930,7 +15930,7 @@
           "returnDescription": "Whether the form can be submitted.",
           "throws": [],
           "propertyType": null,
-          "line": 1586
+          "line": 1603
         },
         {
           "name": "focusField",
@@ -15957,7 +15957,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1612
+          "line": 1629
         },
         {
           "name": "setFieldStatus",
@@ -15993,7 +15993,7 @@
           "returnDescription": "Resolves after rendering.",
           "throws": [],
           "propertyType": null,
-          "line": 1625
+          "line": 1642
         },
         {
           "name": "onDidChangeValues",
@@ -16020,7 +16020,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1639
+          "line": 1656
         },
         {
           "name": "getQuery",
@@ -16037,7 +16037,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1670
+          "line": 1687
         },
         {
           "name": "getQueryStatus",
@@ -16054,7 +16054,7 @@
           "returnDescription": "A frozen {available, length, maxLength} record.",
           "throws": [],
           "propertyType": null,
-          "line": 1685
+          "line": 1702
         },
         {
           "name": "setQuery",
@@ -16100,7 +16100,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1706
+          "line": 1723
         },
         {
           "name": "clearQuery",
@@ -16117,7 +16117,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1717
+          "line": 1734
         },
         {
           "name": "selectQuery",
@@ -16134,7 +16134,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1728
+          "line": 1745
         },
         {
           "name": "getQueryEditor",
@@ -16151,7 +16151,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1739
+          "line": 1756
         },
         {
           "name": "getParsedQuery",
@@ -16168,7 +16168,7 @@
           "returnDescription": "A frozen {text, data} record; InputDialog uses the raw query and null data.",
           "throws": [],
           "propertyType": null,
-          "line": 1750
+          "line": 1767
         },
         {
           "name": "setQueryFromSelection",
@@ -16185,7 +16185,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1763
+          "line": 1780
         }
       ]
     },
@@ -31987,12 +31987,12 @@
       "name": "SelectList",
       "superClass": "InputDialog",
       "visibility": "Experimental",
-      "description": "Detached fuzzy-searchable select-list model. Extends InputDialog with items,\nfiltering, selection and list rendering. Call {@link InputDialog#getElement} to lazily\ncreate its unmounted surface, or use {@link Workspace#addSelectList} to give\nit a modal host.\n\nHosted lists support keep-open mode by default. Set `supportsKeepOpen: false`\nfor a surface that must finish after one choice. Individual terminal actions\nin a repeatable list declare disposition `complete`.\n\nA flat `items` source may also supply `overflowSections`, an alternative\ngrouping of exactly the same items. It applies only while the unfiltered\nlist actually overflows its viewport; shorter lists retain their natural\norder without section separators. Pass `null` to remove this alternative.\n\nBuilt-in fuzzy search uses a dedicated Chromium worker per list by default,\nregardless of list size. It prepares text, scores, sorts and traces the first\npage. Set `search.worker: false` for a list known to always be small; this\npath prepares candidates on demand and matches synchronously.\n\nSet `search.prepareOnIdle: true` to prepare the worker's candidates before\na query when `getFilterText` is pure. This option applies only to workers.\nSource replacement and destruction cancel pending preparation.\n\nA flat immutable `items` source may supply `search.sharedCandidateProjection`\nin place of `getFilterText`. This pure item-to-string function also identifies\nthe worker corpus. Lists with the same items array, projection, and diacritic\npolicy share the prepared text while retaining independent query results.\nExplicit item preparation can also share the base records when the source\nsupplies stable default IDs.\n\nWhile the worker filters, the previous rows remain visible and selection\nand actions cannot confirm a stale match. A spinner replaces the action\naffordance after 250 ms of continuous filtering; superseding a query does\nnot restart that delay. Source loading retains its separate loading message.\nAll matches are published together, and `setQuery()` resolves after rendering.\nNew input, source changes and destruction cancel obsolete requests.\n\nQuery sources, custom matchers and custom filters retain their own execution\ncontract. Custom sort callbacks still run on the UI thread after worker\nranking. Pure score modifiers run there in yielding batches; only numeric\nscores cross back to the worker. There is no global backend setting.\n\nA recents adapter's `save(ids, change)` receives the operation's intent:\n`{type: 'record'|'remove'|'clear'|'limit'|'replace', id?, limit}`. Apply it to\nthe latest stored IDs with {@link updateRecentItemIds} inside a scoped\nstate's `mutate()` callback. Returning the committed IDs synchronizes a\nsuccessful no-op too; returning nothing remains valid for other adapters.\nSet `adapter.serializesWrites: true` when the adapter owns write ordering.\nCore then invokes save immediately, letting scoped state capture the current\nproject before a rebind. Other adapters retain core's serial save queue.\nProject adapters notify `onDidChange` on a project rebind even when the IDs\nare equal. Use the scoped state's `observe()` subscription, skipping its\ninitial callback, so a pending save cannot project into a different project.\n\nDestroy this model with the inherited {@link InputDialog#destroy}; calling\nthe inherited {@link InputDialog#confirm} delegates to {@link #confirmSelection}.",
+      "description": "Detached fuzzy-searchable select-list model. Extends InputDialog with items,\nfiltering, selection and list rendering. Call {@link InputDialog#getElement} to lazily\ncreate its unmounted surface, or use {@link Workspace#addSelectList} to give\nit a modal host.\n\nHosted lists support keep-open mode by default. Set `supportsKeepOpen: false`\nfor a surface that must finish after one choice. Individual terminal actions\nin a repeatable list declare disposition `complete`.\n\nA flat `items` source may also supply `overflowSections`, an alternative\ngrouping of exactly the same items. It applies only while the unfiltered\nlist actually overflows its viewport; shorter lists retain their natural\norder without section separators. Pass `null` to remove this alternative.\n\nBuilt-in fuzzy search uses a dedicated Chromium worker per list by default,\nregardless of list size. It prepares text, scores, sorts and traces the first\npage. Set `search.worker: false` for a list known to always be small; this\npath prepares candidates on demand and matches synchronously.\n\nSet `search.prepareOnIdle: true` to prepare the worker's candidates before\na query when `getFilterText` is pure. This option applies only to workers.\nSource replacement and destruction cancel pending preparation.\n\nA flat immutable `items` source may supply `search.sharedCandidateProjection`\nin place of `getFilterText`. This pure item-to-string function also identifies\nthe worker corpus. Lists with the same items array, projection, and diacritic\npolicy share the prepared text while retaining independent query results.\nExplicit item preparation can also share the base records when the source\nsupplies stable default IDs.\n\nWhile the worker filters, the previous rows remain visible and selection\nand actions cannot confirm a stale match. A spinner replaces the action\naffordance after 250 ms of continuous filtering; superseding a query does\nnot restart that delay. A source loading its first results has a message\nline. While rows are visible, refresh progress stays in the query row.\nAll matches are published together, and `setQuery()` resolves after rendering.\nNew input, source changes and destruction cancel obsolete requests.\n\nQuery sources, custom matchers and custom filters retain their own execution\ncontract. Custom sort callbacks still run on the UI thread after worker\nranking. Pure score modifiers run there in yielding batches; only numeric\nscores cross back to the worker. There is no global backend setting.\n\nA recents adapter's `save(ids, change)` receives the operation's intent:\n`{type: 'record'|'remove'|'clear'|'limit'|'replace', id?, limit}`. Apply it to\nthe latest stored IDs with {@link updateRecentItemIds} inside a scoped\nstate's `mutate()` callback. Returning the committed IDs synchronizes a\nsuccessful no-op too; returning nothing remains valid for other adapters.\nSet `adapter.serializesWrites: true` when the adapter owns write ordering.\nCore then invokes save immediately, letting scoped state capture the current\nproject before a rebind. Other adapters retain core's serial save queue.\nProject adapters notify `onDidChange` on a project rebind even when the IDs\nare equal. Use the scoped state's `observe()` subscription, skipping its\ninitial callback, so a pending save cannot project into a different project.\n\nDestroy this model with the inherited {@link InputDialog#destroy}; calling\nthe inherited {@link InputDialog#confirm} delegates to {@link #confirmSelection}.",
       "summary": "Detached fuzzy-searchable select-list model. Extends InputDialog with items, filtering, selection and list rendering. Call {@link InputDialog#getElement} to lazily create its unmounted surface, or use {@link Workspace#addSelectList} to give it a modal host.",
       "source": "src/ui/lists/select-list.js",
       "sourcePath": "src/ui/lists/select-list.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 91,
+      "line": 92,
       "members": [
         {
           "name": "isKeepOpen",
@@ -32009,7 +32009,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 359
+          "line": 360
         },
         {
           "name": "supportsKeepOpen",
@@ -32026,7 +32026,7 @@
           "returnDescription": "False for an explicit supportsKeepOpen opt-out and internal action lists.",
           "throws": [],
           "propertyType": null,
-          "line": 371
+          "line": 372
         },
         {
           "name": "setKeepOpen",
@@ -32053,7 +32053,7 @@
           "returnDescription": "Resolves after the view updates.",
           "throws": [],
           "propertyType": null,
-          "line": 384
+          "line": 385
         },
         {
           "name": "onDidChangeKeepOpen",
@@ -32080,7 +32080,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 417
+          "line": 418
         },
         {
           "name": "getParsedQuery",
@@ -32097,7 +32097,7 @@
           "returnDescription": "A frozen {text, data} record; data is the arbitrary metadata returned by search.parseQuery.",
           "throws": [],
           "propertyType": null,
-          "line": 797
+          "line": 798
         },
         {
           "name": "setSource",
@@ -32124,7 +32124,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 814
+          "line": 815
         },
         {
           "name": "getItems",
@@ -32141,7 +32141,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1315
+          "line": 1322
         },
         {
           "name": "prepareItems",
@@ -32177,7 +32177,7 @@
           "returnDescription": "The same array, ready for a subsequent update.",
           "throws": [],
           "propertyType": null,
-          "line": 1330
+          "line": 1337
         },
         {
           "name": "getFilteredItems",
@@ -32194,7 +32194,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1348
+          "line": 1355
         },
         {
           "name": "getDisplayedItems",
@@ -32211,7 +32211,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1369
+          "line": 1376
         },
         {
           "name": "getItemCount",
@@ -32228,7 +32228,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1380
+          "line": 1387
         },
         {
           "name": "getMatchCount",
@@ -32245,7 +32245,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1392
+          "line": 1399
         },
         {
           "name": "onDidChangeItems",
@@ -32302,7 +32302,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1408
+          "line": 1415
         },
         {
           "name": "onDidChangeSelection",
@@ -32399,7 +32399,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1428
+          "line": 1435
         },
         {
           "name": "setItems",
@@ -32455,7 +32455,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1443
+          "line": 1450
         },
         {
           "name": "setSections",
@@ -32511,7 +32511,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1458
+          "line": 1465
         },
         {
           "name": "refresh",
@@ -32538,7 +32538,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1470
+          "line": 1477
         },
         {
           "name": "refreshScores",
@@ -32555,7 +32555,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1486
+          "line": 1493
         },
         {
           "name": "getItemId",
@@ -32582,7 +32582,7 @@
           "returnDescription": "A non-null primitive stable ID from getItemId, object.id, or a primitive item.",
           "throws": [],
           "propertyType": null,
-          "line": 1505
+          "line": 1512
         },
         {
           "name": "showMore",
@@ -32619,7 +32619,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1968
+          "line": 1975
         },
         {
           "name": "getFilterKey",
@@ -32646,7 +32646,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2019
+          "line": 2026
         },
         {
           "name": "getMatchIndices",
@@ -32682,7 +32682,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2036
+          "line": 2043
         },
         {
           "name": "getSelectedItem",
@@ -32699,7 +32699,7 @@
           "returnDescription": "The selected source item, or null when no item is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 2075
+          "line": 2082
         },
         {
           "name": "getSelectedItemId",
@@ -32716,7 +32716,7 @@
           "returnDescription": "The selected non-null primitive stable ID, or null when none is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 2086
+          "line": 2093
         },
         {
           "name": "getSelectedIndex",
@@ -32733,7 +32733,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2097
+          "line": 2104
         },
         {
           "name": "selectPrevious",
@@ -32750,7 +32750,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2197
+          "line": 2204
         },
         {
           "name": "selectNext",
@@ -32767,7 +32767,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2210
+          "line": 2217
         },
         {
           "name": "selectFirst",
@@ -32784,7 +32784,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2240
+          "line": 2247
         },
         {
           "name": "selectLast",
@@ -32801,7 +32801,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2251
+          "line": 2258
         },
         {
           "name": "selectNone",
@@ -32818,7 +32818,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2280
+          "line": 2287
         },
         {
           "name": "selectIndex",
@@ -32863,7 +32863,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2294
+          "line": 2301
         },
         {
           "name": "selectItem",
@@ -32890,7 +32890,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2343
+          "line": 2350
         },
         {
           "name": "selectItemById",
@@ -32917,7 +32917,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2366
+          "line": 2373
         },
         {
           "name": "getScrollTop",
@@ -32934,7 +32934,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2382
+          "line": 2389
         },
         {
           "name": "setScrollTop",
@@ -32961,7 +32961,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2394
+          "line": 2401
         },
         {
           "name": "scrollToItem",
@@ -32988,7 +32988,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2409
+          "line": 2416
         },
         {
           "name": "scrollToSelectedItem",
@@ -33005,7 +33005,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2426
+          "line": 2433
         },
         {
           "name": "hasMoreItems",
@@ -33022,7 +33022,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2443
+          "line": 2450
         },
         {
           "name": "getRemainingItemCount",
@@ -33039,7 +33039,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2454
+          "line": 2461
         },
         {
           "name": "resetDisplayedItemLimit",
@@ -33056,7 +33056,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2465
+          "line": 2472
         },
         {
           "name": "getRecentItemIds",
@@ -33073,7 +33073,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2484
+          "line": 2491
         },
         {
           "name": "setRecentItemIds",
@@ -33119,7 +33119,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2498
+          "line": 2505
         },
         {
           "name": "getRecentLimit",
@@ -33136,7 +33136,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2527
+          "line": 2534
         },
         {
           "name": "setRecentLimit",
@@ -33163,7 +33163,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2539
+          "line": 2546
         },
         {
           "name": "isRecentItem",
@@ -33190,7 +33190,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2558
+          "line": 2565
         },
         {
           "name": "recordRecentItem",
@@ -33217,7 +33217,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2571
+          "line": 2578
         },
         {
           "name": "removeRecentItem",
@@ -33244,7 +33244,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2586
+          "line": 2593
         },
         {
           "name": "clearRecentItems",
@@ -33261,7 +33261,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2601
+          "line": 2608
         },
         {
           "name": "onDidChangeRecentItemIds",
@@ -33318,7 +33318,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2617
+          "line": 2624
         },
         {
           "name": "confirmSelection",
@@ -33335,7 +33335,7 @@
           "returnDescription": "Primary action completion, a paging result for the Show more row, or undefined after a confirmation event.",
           "throws": [],
           "propertyType": null,
-          "line": 2631
+          "line": 2638
         },
         {
           "name": "onDidConfirmSelection",
@@ -33402,7 +33402,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2664
+          "line": 2671
         },
         {
           "name": "onDidConfirmEmptySelection",
@@ -33449,7 +33449,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2678
+          "line": 2685
         }
       ]
     },
@@ -61262,5 +61262,5 @@
     }
   ],
   "memberCount": 1758,
-  "generatedAt": "2026-12-26T23:25:48.894Z"
+  "generatedAt": "2026-12-27T00:10:00.117Z"
 }
