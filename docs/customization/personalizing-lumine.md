@@ -21,6 +21,8 @@ Open the config file with `application:open-your-config`. Base settings live und
 
 ## Scrolling
 
+Choose **Settings > Core** to set **Smooth Scrolling**, wheel and Alt multipliers, wheel duration and scroll step settings for lists, panels and text editors. Override any of these in **Settings > Editor** for text editors or for a particular language. Clear an override to resume inheriting changes. The wheel multiplier defaults to 1. Set it to 0.5 in **Editor** for half-speed wheel scrolling in text editors only. The Core scroll step keys are `core.commandScrollDistance` and `core.commandScrollDuration`.
+
 Use **Alt+Page Down** or **Alt+Page Up** to scroll without moving the cursor in the document. Add **Shift** for precise scrolling. Both modes take 150 ms per step by default.
 
 The same shortcuts scroll PDFs, Jupyter notebooks, Markdown previews and panels such as Settings, Tree View and search results. In a notebook they move the notebook in both command and edit mode, preserving the active cell. Plain Page Up and Page Down keep each view's usual behavior.
