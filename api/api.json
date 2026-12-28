@@ -29434,6 +29434,42 @@
           "line": 205
         },
         {
+          "name": "bindWheelInput",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::bindWheelInput(element, listener)",
+          "category": "DOM Surfaces",
+          "visibility": "Experimental",
+          "description": "Observe wheel input on a native scrollport with custom modifier gestures.\nOrdinary input stays passive. Rebind when the element moves to another window.",
+          "summary": "Observe wheel input on a native scrollport with custom modifier gestures. Ordinary input stays passive. Rebind when the element moves to another window.",
+          "parameters": [
+            {
+              "name": "element",
+              "source": "element",
+              "optional": false,
+              "rest": false,
+              "type": "HTMLElement",
+              "description": "Native scrollport.",
+              "defaultValue": null
+            },
+            {
+              "name": "listener",
+              "source": "listener",
+              "optional": false,
+              "rest": false,
+              "type": "Function",
+              "description": "Receives the wheel event and a boolean indicating whether this listener can cancel it.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "Disposable",
+          "returnDescription": "Removes the listener and releases its window subscription.",
+          "throws": [],
+          "propertyType": null,
+          "line": 221
+        },
+        {
           "name": "createActivity",
           "kind": "method",
           "static": false,
@@ -29467,7 +29503,7 @@
           "returnDescription": "Controller with active, reveal(), clear() and dispose(), or null for an inert document. Dispose when the surface is removed or moves to another document.",
           "throws": [],
           "propertyType": null,
-          "line": 252
+          "line": 270
         },
         {
           "name": "getGeometry",
@@ -29494,7 +29530,7 @@
           "returnDescription": "layout (overlay or gutter); CSS-pixel verticalSize and horizontalSize track thicknesses, scrollEndInset (extra bottom extent for an overflowing horizontal overlay), viewportWidth and viewportHeight excluding reserved gutters, verticalTrackSize and horizontalTrackSize lengths (vertical spans the full height including any horizontal gutter, horizontal excludes the vertical rail), scrollWidth and scrollHeight, canScrollVertically and canScrollHorizontally. Editor snapshots also include rowGeometryVersion for marker projection invalidation.",
           "throws": [],
           "propertyType": null,
-          "line": 267
+          "line": 285
         },
         {
           "name": "getVerticalTrack",
@@ -29521,7 +29557,7 @@
           "returnDescription": "Track owned by this scroll surface.",
           "throws": [],
           "propertyType": null,
-          "line": 335
+          "line": 353
         },
         {
           "name": "observe",
@@ -29557,7 +29593,7 @@
           "returnDescription": "Removes exactly this observation.",
           "throws": [],
           "propertyType": null,
-          "line": 353
+          "line": 371
         },
         {
           "name": "getFrameSource",
@@ -29574,7 +29610,7 @@
           "returnDescription": "Standalone browser script; contains no Node integration.",
           "throws": [],
           "propertyType": null,
-          "line": 457
+          "line": 475
         }
       ]
     },
@@ -61620,6 +61656,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1771,
-  "generatedAt": "2026-12-28T04:15:42.513Z"
+  "memberCount": 1772,
+  "generatedAt": "2026-12-28T04:34:30.463Z"
 }
