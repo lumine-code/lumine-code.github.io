@@ -50859,8 +50859,8 @@
           "signature": "::bindVerticalScrollLayer(layer)",
           "category": "Scrolling",
           "visibility": "Extended",
-          "description": "Bind an empty positioning layer to the vertical motion of the rendered\nlines. Place children relative to this layer's top, including mounted\nrows outside the viewport. The editor owns its transform and height.\nClip the layer to the editor in its parent. Dispose before removing it.",
-          "summary": "Bind an empty positioning layer to the vertical motion of the rendered lines. Place children relative to this layer's top, including mounted rows outside the viewport. The editor owns its transform and height. Clip the layer to the editor in its parent. Dispose before removing it.",
+          "description": "Bind an empty positioning layer to the vertical motion of the rendered\nlines. Place children relative to this layer's top, including mounted\nrows outside the viewport. The editor owns its transform and height.\nRead {@link #getVerticalScrollLayerLayout} after the lines are laid out.\nClip the layer to the editor in its parent. Dispose before removing it.",
+          "summary": "Bind an empty positioning layer to the vertical motion of the rendered lines. Place children relative to this layer's top, including mounted rows outside the viewport. The editor owns its transform and height. Read {@link #getVerticalScrollLayerLayout} after the lines are laid out. Clip the layer to the editor in its parent. Dispose before removing it.",
           "parameters": [
             {
               "name": "layer",
@@ -50876,7 +50876,24 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 349
+          "line": 350
+        },
+        {
+          "name": "getVerticalScrollLayerLayout",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::getVerticalScrollLayerLayout()",
+          "category": "Scrolling",
+          "visibility": "Extended",
+          "description": "Get the geometry of a layer bound by {@link #bindVerticalScrollLayer}.\nRead it in {@link #onDidLayoutVisibleLines} to use the mounted rows of\nthat frame. Subtract `origin` from the row's document pixel position to\nplace a child. The origin can change as the editor moves through a file.\nFor an unbound viewport overlay use `renderedScrollTop` and\n`renderedScrollLeft`. Both offsets follow the displayed device pixels,\nincluding the last sample when the animation ends.",
+          "summary": "Get the geometry of a layer bound by {@link #bindVerticalScrollLayer}. Read it in {@link #onDidLayoutVisibleLines} to use the mounted rows of that frame. Subtract `origin` from the row's document pixel position to place a child. The origin can change as the editor moves through a file. For an unbound viewport overlay use `renderedScrollTop` and `renderedScrollLeft`. Both offsets follow the displayed device pixels, including the last sample when the animation ends.",
+          "parameters": [],
+          "returnType": "Object|null",
+          "returnDescription": "Frozen snapshot with inclusive `firstScreenRow` and `lastScreenRow`, the rendered offsets, pixel `origin` and `animated` indicating whether the layer currently follows Chromium's vertical scroll timeline. Returns null without a visible, mounted layout.",
+          "throws": [],
+          "propertyType": null,
+          "line": 379
         },
         {
           "name": "syncScrollFrom",
@@ -50942,7 +50959,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 423
+          "line": 463
         },
         {
           "name": "scrollToTop",
@@ -50959,7 +50976,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 482
+          "line": 522
         },
         {
           "name": "scrollToBottom",
@@ -50976,7 +50993,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 492
+          "line": 532
         },
         {
           "name": "getInputElement",
@@ -50993,7 +51010,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 508
+          "line": 548
         },
         {
           "name": "pixelPositionForBufferPosition",
@@ -51020,7 +51037,7 @@
           "returnDescription": "with two values: `top` and `left`, representing the pixel position.",
           "throws": [],
           "propertyType": null,
-          "line": 531
+          "line": 571
         },
         {
           "name": "pixelPositionForScreenPosition",
@@ -51047,7 +51064,7 @@
           "returnDescription": "with two values: `top` and `left`, representing the pixel position.",
           "throws": [],
           "propertyType": null,
-          "line": 550
+          "line": 590
         },
         {
           "name": "pixelPositionBeforeBlocksForScreenRow",
@@ -51093,7 +51110,7 @@
           "returnDescription": "Vertical pixel offset before this row's blocks.",
           "throws": [],
           "propertyType": null,
-          "line": 569
+          "line": 609
         },
         {
           "name": "pixelPositionAfterBlocksForScreenRow",
@@ -51139,7 +51156,7 @@
           "returnDescription": "Vertical pixel offset after this row's blocks.",
           "throws": [],
           "propertyType": null,
-          "line": 588
+          "line": 628
         },
         {
           "name": "screenPositionForColumnSelection",
@@ -51166,7 +51183,7 @@
           "returnDescription": "Screen row and column, including virtual space.",
           "throws": [],
           "propertyType": null,
-          "line": 604
+          "line": 644
         },
         {
           "name": "updateDragScroll",
@@ -51231,7 +51248,7 @@
           "returnDescription": "Whether another scroll frame is needed.",
           "throws": [],
           "propertyType": null,
-          "line": 634
+          "line": 674
         },
         {
           "name": "invalidateBlockDecorationDimensions",
@@ -51258,7 +51275,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 724
+          "line": 764
         },
         {
           "name": "captureScrollAnchor",
@@ -51295,7 +51312,7 @@
           "returnDescription": "A row or bottom anchor, or null until the view has been measured.",
           "throws": [],
           "propertyType": null,
-          "line": 739
+          "line": 779
         },
         {
           "name": "holdScrollAnchor",
@@ -51322,7 +51339,7 @@
           "returnDescription": "A handle with `isActive()`, `restore()` and `dispose()`. Restoring reapplies the position synchronously and returns whether this handle still owns the anchor. Disposal leaves any newer anchor intact.",
           "throws": [],
           "propertyType": null,
-          "line": 756
+          "line": 796
         },
         {
           "name": "restoreLayoutScrollAnchor",
@@ -51339,7 +51356,7 @@
           "returnDescription": "Whether there was a pending or settling anchor.",
           "throws": [],
           "propertyType": null,
-          "line": 769
+          "line": 809
         },
         {
           "name": "pinScrollAnchorToBlockDecoration",
@@ -51366,7 +51383,7 @@
           "returnDescription": "ends the pin",
           "throws": [],
           "propertyType": null,
-          "line": 795
+          "line": 835
         }
       ]
     },
@@ -62341,6 +62358,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1789,
-  "generatedAt": "2026-12-29T19:50:29.376Z"
+  "memberCount": 1790,
+  "generatedAt": "2026-12-29T22:10:23.855Z"
 }
