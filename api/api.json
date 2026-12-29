@@ -653,7 +653,7 @@
       "source": "src/app/renderer/application-service.js",
       "sourcePath": "src/app/renderer/application-service.js",
       "repository": "https://github.com/lumine-code/lumine",
-      "line": 12,
+      "line": 13,
       "members": [
         {
           "name": "getPath",
@@ -680,7 +680,7 @@
           "returnDescription": "The cached path synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 28
+          "line": 29
         },
         {
           "name": "getLocale",
@@ -697,7 +697,7 @@
           "returnDescription": "The cached locale synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 42
+          "line": 43
         },
         {
           "name": "getResourcePath",
@@ -714,7 +714,34 @@
           "returnDescription": "The absolute resource path synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 54
+          "line": 55
+        },
+        {
+          "name": "getMediaURL",
+          "kind": "method",
+          "static": false,
+          "async": false,
+          "signature": "::getMediaURL(filePath)",
+          "category": "Application Information",
+          "visibility": "Public",
+          "description": "Address a local image, audio track or video for the current editor window.\nUse anonymous CORS for images that will be read back through a canvas.\nKeep the original file path for navigation, storage and exported documents.",
+          "summary": "Address a local image, audio track or video for the current editor window. Use anonymous CORS for images that will be read back through a canvas. Keep the original file path for navigation, storage and exported documents.",
+          "parameters": [
+            {
+              "name": "filePath",
+              "source": "filePath",
+              "optional": false,
+              "rest": false,
+              "type": "String",
+              "description": "Absolute filesystem path.",
+              "defaultValue": null
+            }
+          ],
+          "returnType": "String",
+          "returnDescription": "A media URL valid until the window reloads.",
+          "throws": [],
+          "propertyType": null,
+          "line": 70
         },
         {
           "name": "getName",
@@ -731,7 +758,7 @@
           "returnDescription": "The application name synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 66
+          "line": 82
         },
         {
           "name": "getVersion",
@@ -748,7 +775,7 @@
           "returnDescription": "The version synchronously.",
           "throws": [],
           "propertyType": null,
-          "line": 78
+          "line": 94
         },
         {
           "name": "versionSatisfies",
@@ -775,7 +802,7 @@
           "returnDescription": "Whether the current version satisfies the range.",
           "throws": [],
           "propertyType": null,
-          "line": 92
+          "line": 108
         },
         {
           "name": "getReleaseChannel",
@@ -792,7 +819,7 @@
           "returnDescription": "The release channel.",
           "throws": [],
           "propertyType": null,
-          "line": 105
+          "line": 121
         },
         {
           "name": "isReleasedVersion",
@@ -809,7 +836,7 @@
           "returnDescription": "Whether this is a released build.",
           "throws": [],
           "propertyType": null,
-          "line": 117
+          "line": 133
         },
         {
           "name": "openWindow",
@@ -836,7 +863,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 133
+          "line": 149
         },
         {
           "name": "createTaskProgress",
@@ -853,7 +880,7 @@
           "returnDescription": "An owned reporter with `update(status)` and `dispose()` methods.",
           "throws": [],
           "propertyType": null,
-          "line": 163
+          "line": 179
         },
         {
           "name": "getUserDefault",
@@ -889,7 +916,7 @@
           "returnDescription": "resolving to a serializable preference value.",
           "throws": [],
           "propertyType": null,
-          "line": 180
+          "line": 196
         },
         {
           "name": "getAccentColor",
@@ -906,7 +933,7 @@
           "returnDescription": "resolving to a `#rrggbb` string, or `null` where the platform has no accent color to report.",
           "throws": [],
           "propertyType": null,
-          "line": 193
+          "line": 209
         },
         {
           "name": "printToPDF",
@@ -951,7 +978,7 @@
           "returnDescription": "resolving to `{outcome: 'success', result: outputPath}`, or `{outcome: 'failure', error}` when the document could not be printed.",
           "throws": [],
           "propertyType": null,
-          "line": 216
+          "line": 232
         },
         {
           "name": "isDefaultProtocolClient",
@@ -996,7 +1023,7 @@
           "returnDescription": "resolving to a `Boolean`.",
           "throws": [],
           "propertyType": null,
-          "line": 233
+          "line": 249
         },
         {
           "name": "setAsDefaultProtocolClient",
@@ -1041,7 +1068,7 @@
           "returnDescription": "resolving to a `Boolean`.",
           "throws": [],
           "propertyType": null,
-          "line": 248
+          "line": 264
         },
         {
           "name": "getFileIcon",
@@ -1087,7 +1114,7 @@
           "returnDescription": "resolving to a data-URL `String`, or `null`.",
           "throws": [],
           "propertyType": null,
-          "line": 264
+          "line": 280
         },
         {
           "name": "restart",
@@ -1104,7 +1131,7 @@
           "returnDescription": "that resolves when restart is scheduled.",
           "throws": [],
           "propertyType": null,
-          "line": 277
+          "line": 293
         }
       ]
     },
@@ -16215,7 +16242,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 90
+          "line": 89
         },
         {
           "name": "getPanel",
@@ -16232,7 +16259,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 102
+          "line": 101
         },
         {
           "name": "show",
@@ -16299,7 +16326,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 158
+          "line": 156
         },
         {
           "name": "hide",
@@ -16316,7 +16343,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 184
+          "line": 181
         },
         {
           "name": "toggle",
@@ -16343,7 +16370,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 206
+          "line": 203
         },
         {
           "name": "cancel",
@@ -16370,7 +16397,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 218
+          "line": 215
         },
         {
           "name": "isVisible",
@@ -16387,7 +16414,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 237
+          "line": 234
         },
         {
           "name": "isDestroyed",
@@ -16404,7 +16431,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 249
+          "line": 246
         },
         {
           "name": "focus",
@@ -16421,7 +16448,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 262
+          "line": 259
         },
         {
           "name": "restoreQuery",
@@ -16438,7 +16465,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 274
+          "line": 271
         },
         {
           "name": "showActions",
@@ -16455,7 +16482,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 297
+          "line": 294
         },
         {
           "name": "onDidChangeVisible",
@@ -16522,7 +16549,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 340
+          "line": 337
         },
         {
           "name": "onDidOpen",
@@ -16579,7 +16606,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 355
+          "line": 352
         },
         {
           "name": "onDidResume",
@@ -16636,7 +16663,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 370
+          "line": 367
         },
         {
           "name": "onDidHide",
@@ -16693,7 +16720,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 385
+          "line": 382
         },
         {
           "name": "onDidCancel",
@@ -16760,7 +16787,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 401
+          "line": 398
         },
         {
           "name": "onDidDestroy",
@@ -16817,7 +16844,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 416
+          "line": 413
         },
         {
           "name": "destroy",
@@ -16834,7 +16861,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 461
+          "line": 458
         }
       ]
     },
@@ -62277,6 +62304,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1787,
-  "generatedAt": "2026-12-29T08:04:38.991Z"
+  "memberCount": 1788,
+  "generatedAt": "2026-12-29T09:13:36.145Z"
 }
