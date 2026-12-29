@@ -21387,7 +21387,44 @@
           "returnDescription": ", true if compatible, false if incompatible.",
           "throws": [],
           "propertyType": null,
-          "line": 1429
+          "line": 1424
+        },
+        {
+          "name": "checkCompatibility",
+          "kind": "method",
+          "static": false,
+          "async": true,
+          "signature": "::checkCompatibility({ signal } = {})",
+          "category": "Native Module Compatibility",
+          "visibility": "Extended",
+          "description": "Check native module compatibility using asynchronous dependency discovery.\nUse this for an explicit diagnostic. Each discovered binding is loaded\nin the current Electron context, one per turn. A cancelled or incomplete\nscan rejects without caching a partial result.",
+          "summary": "Check native module compatibility using asynchronous dependency discovery. Use this for an explicit diagnostic. Each discovered binding is loaded in the current Electron context, one per turn. A cancelled or incomplete scan rejects without caching a partial result.",
+          "parameters": [
+            {
+              "name": "options",
+              "source": "{ signal } = {}",
+              "optional": true,
+              "rest": false,
+              "type": "Object",
+              "description": "Diagnostic options.",
+              "defaultValue": "{}"
+            },
+            {
+              "name": "options.signal",
+              "type": "AbortSignal",
+              "description": "Cancel outstanding discovery.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.signal",
+              "rest": false,
+              "nested": true
+            }
+          ],
+          "returnType": "Promise<Boolean>",
+          "returnDescription": "Whether all native modules are compatible.",
+          "throws": [],
+          "propertyType": null,
+          "line": 1449
         },
         {
           "name": "rebuild",
@@ -21404,7 +21441,7 @@
           "returnDescription": "that resolves with an object containing `code`, `stdout`, and `stderr` properties based on the results of running `npm rebuild` on the package.",
           "throws": [],
           "propertyType": null,
-          "line": 1450
+          "line": 1477
         },
         {
           "name": "getBuildFailureOutput",
@@ -21421,7 +21458,7 @@
           "returnDescription": "or null if no previous build failure occurred.",
           "throws": [],
           "propertyType": null,
-          "line": 1473
+          "line": 1504
         }
       ]
     },
@@ -32359,7 +32396,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1308
+          "line": 1331
         },
         {
           "name": "prepareItems",
@@ -32395,7 +32432,7 @@
           "returnDescription": "The same array, ready for a subsequent update.",
           "throws": [],
           "propertyType": null,
-          "line": 1323
+          "line": 1346
         },
         {
           "name": "getFilteredItems",
@@ -32412,7 +32449,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1352
+          "line": 1375
         },
         {
           "name": "getDisplayedItems",
@@ -32429,7 +32466,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1373
+          "line": 1396
         },
         {
           "name": "getItemCount",
@@ -32446,7 +32483,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1384
+          "line": 1407
         },
         {
           "name": "getMatchCount",
@@ -32463,7 +32500,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1396
+          "line": 1419
         },
         {
           "name": "onDidChangeItems",
@@ -32520,7 +32557,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1412
+          "line": 1435
         },
         {
           "name": "onDidChangeSelection",
@@ -32617,7 +32654,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 1432
+          "line": 1455
         },
         {
           "name": "setItems",
@@ -32673,7 +32710,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1447
+          "line": 1470
         },
         {
           "name": "setSections",
@@ -32729,7 +32766,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1462
+          "line": 1485
         },
         {
           "name": "refresh",
@@ -32756,7 +32793,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1474
+          "line": 1497
         },
         {
           "name": "refreshScores",
@@ -32773,7 +32810,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1490
+          "line": 1513
         },
         {
           "name": "getItemId",
@@ -32800,7 +32837,7 @@
           "returnDescription": "A non-null primitive stable ID from getItemId, object.id, or a primitive item.",
           "throws": [],
           "propertyType": null,
-          "line": 1509
+          "line": 1532
         },
         {
           "name": "showMore",
@@ -32837,7 +32874,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1837
+          "line": 1861
         },
         {
           "name": "getFilterKey",
@@ -32864,7 +32901,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1888
+          "line": 1912
         },
         {
           "name": "getMatchIndices",
@@ -32900,7 +32937,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1905
+          "line": 1929
         },
         {
           "name": "getSelectedItem",
@@ -32917,7 +32954,7 @@
           "returnDescription": "The selected source item, or null when no item is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 1950
+          "line": 1974
         },
         {
           "name": "getSelectedItemId",
@@ -32934,7 +32971,7 @@
           "returnDescription": "The selected non-null primitive stable ID, or null when none is selected.",
           "throws": [],
           "propertyType": null,
-          "line": 1961
+          "line": 1985
         },
         {
           "name": "getSelectedIndex",
@@ -32951,7 +32988,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 1972
+          "line": 1996
         },
         {
           "name": "selectPrevious",
@@ -32968,7 +33005,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2033
+          "line": 2057
         },
         {
           "name": "selectNext",
@@ -32985,7 +33022,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2046
+          "line": 2070
         },
         {
           "name": "selectFirst",
@@ -33002,7 +33039,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2076
+          "line": 2100
         },
         {
           "name": "selectLast",
@@ -33019,7 +33056,7 @@
           "returnDescription": "Resolves after selection or after revealing another page.",
           "throws": [],
           "propertyType": null,
-          "line": 2087
+          "line": 2111
         },
         {
           "name": "selectNone",
@@ -33036,7 +33073,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2116
+          "line": 2140
         },
         {
           "name": "selectIndex",
@@ -33081,7 +33118,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2130
+          "line": 2154
         },
         {
           "name": "selectItem",
@@ -33108,7 +33145,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2179
+          "line": 2203
         },
         {
           "name": "selectItemById",
@@ -33135,7 +33172,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2202
+          "line": 2226
         },
         {
           "name": "getScrollTop",
@@ -33152,7 +33189,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2218
+          "line": 2242
         },
         {
           "name": "setScrollTop",
@@ -33179,7 +33216,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2230
+          "line": 2254
         },
         {
           "name": "scrollToItem",
@@ -33206,7 +33243,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2245
+          "line": 2269
         },
         {
           "name": "scrollToSelectedItem",
@@ -33223,7 +33260,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2262
+          "line": 2286
         },
         {
           "name": "hasMoreItems",
@@ -33240,7 +33277,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2279
+          "line": 2303
         },
         {
           "name": "getRemainingItemCount",
@@ -33257,7 +33294,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2290
+          "line": 2314
         },
         {
           "name": "resetDisplayedItemLimit",
@@ -33274,7 +33311,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2301
+          "line": 2325
         },
         {
           "name": "getRecentItemIds",
@@ -33291,7 +33328,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2320
+          "line": 2344
         },
         {
           "name": "setRecentItemIds",
@@ -33337,7 +33374,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2334
+          "line": 2358
         },
         {
           "name": "getRecentLimit",
@@ -33354,7 +33391,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2363
+          "line": 2387
         },
         {
           "name": "setRecentLimit",
@@ -33381,7 +33418,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2375
+          "line": 2399
         },
         {
           "name": "isRecentItem",
@@ -33408,7 +33445,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2394
+          "line": 2418
         },
         {
           "name": "recordRecentItem",
@@ -33435,7 +33472,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2407
+          "line": 2431
         },
         {
           "name": "removeRecentItem",
@@ -33462,7 +33499,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2422
+          "line": 2446
         },
         {
           "name": "clearRecentItems",
@@ -33479,7 +33516,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 2437
+          "line": 2461
         },
         {
           "name": "onDidChangeRecentItemIds",
@@ -33536,7 +33573,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2453
+          "line": 2477
         },
         {
           "name": "confirmSelection",
@@ -33553,7 +33590,7 @@
           "returnDescription": "Primary action completion, a paging result for the Show more row, or undefined after a confirmation event.",
           "throws": [],
           "propertyType": null,
-          "line": 2467
+          "line": 2491
         },
         {
           "name": "onDidConfirmSelection",
@@ -33620,7 +33657,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2500
+          "line": 2524
         },
         {
           "name": "onDidConfirmEmptySelection",
@@ -33667,7 +33704,7 @@
           "returnDescription": "Dispose to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 2514
+          "line": 2538
         }
       ]
     },
@@ -52786,7 +52823,7 @@
           "returnDescription": "Cancels the callback before it begins.",
           "throws": [],
           "propertyType": null,
-          "line": 497
+          "line": 502
         }
       ]
     },
@@ -62304,6 +62341,6 @@
       "line": 19
     }
   ],
-  "memberCount": 1788,
-  "generatedAt": "2026-12-29T09:13:36.145Z"
+  "memberCount": 1789,
+  "generatedAt": "2026-12-29T12:31:21.751Z"
 }
