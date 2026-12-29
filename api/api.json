@@ -20054,14 +20054,14 @@
           "signature": "::dismiss()",
           "category": "Methods",
           "visibility": "Extended",
-          "description": "Close a temporary or persistent notification. Manual dismissal and\ntimeout both notify `onDidDismiss` subscribers once per display.",
-          "summary": "Close a temporary or persistent notification. Manual dismissal and timeout both notify `onDidDismiss` subscribers once per display.",
+          "description": "Close a temporary or persistent notification. Manual dismissal and\ntimeout both notify `onDidDismiss` subscribers once per display. Closing a\nsequence step also dismisses earlier steps, including pinned ones. Reopening\na dismissed message from the log leaves it outside its original sequence.",
+          "summary": "Close a temporary or persistent notification. Manual dismissal and timeout both notify `onDidDismiss` subscribers once per display. Closing a sequence step also dismisses earlier steps, including pinned ones. Reopening a dismissed message from the log leaves it outside its original sequence.",
           "parameters": [],
           "returnType": null,
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 124
+          "line": 129
         },
         {
           "name": "isDismissed",
@@ -20078,7 +20078,7 @@
           "returnDescription": "True after dismissal and false when reopened from the log.",
           "throws": [],
           "propertyType": null,
-          "line": 138
+          "line": 143
         },
         {
           "name": "isPersistent",
@@ -20095,7 +20095,7 @@
           "returnDescription": "True for persistent notifications and messages pinned by the user.",
           "throws": [],
           "propertyType": null,
-          "line": 150
+          "line": 155
         }
       ]
     },
@@ -20145,7 +20145,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 43
+          "line": 45
         },
         {
           "name": "onDidClearNotifications",
@@ -20172,7 +20172,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 56
+          "line": 58
         },
         {
           "name": "onDidBeep",
@@ -20199,7 +20199,7 @@
           "returnDescription": "on which `.dispose()` can be called to unsubscribe.",
           "throws": [],
           "propertyType": null,
-          "line": 69
+          "line": 71
         },
         {
           "name": "addSuccess",
@@ -20321,6 +20321,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -20355,7 +20365,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 99
+          "line": 102
         },
         {
           "name": "addHint",
@@ -20477,6 +20487,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -20511,7 +20531,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 133
+          "line": 137
         },
         {
           "name": "addInfo",
@@ -20633,6 +20653,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -20667,7 +20697,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 159
+          "line": 164
         },
         {
           "name": "addWarning",
@@ -20789,6 +20819,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -20823,7 +20863,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 185
+          "line": 191
         },
         {
           "name": "addError",
@@ -20945,6 +20985,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -20989,7 +21039,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 212
+          "line": 219
         },
         {
           "name": "addFatalError",
@@ -21111,6 +21161,16 @@
               "nested": true
             },
             {
+              "name": "options.sequence",
+              "type": "Symbol",
+              "description": "Share a fresh symbol across the steps of one operation. Dismissing a step also closes earlier open steps in publication order.",
+              "optional": true,
+              "defaultValue": null,
+              "source": "options.sequence",
+              "rest": false,
+              "nested": true
+            },
+            {
               "name": "options.persistent",
               "type": "Boolean",
               "description": "Keep the notification open until dismissed. Defaults to `false` (close automatically).",
@@ -21175,7 +21235,7 @@
           "returnDescription": "that was added.",
           "throws": [],
           "propertyType": null,
-          "line": 241
+          "line": 249
         },
         {
           "name": "beep",
@@ -21192,7 +21252,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 267
+          "line": 302
         },
         {
           "name": "getNotifications",
@@ -21209,7 +21269,7 @@
           "returnDescription": "of {@link Notification Notifications}.",
           "throws": [],
           "propertyType": null,
-          "line": 283
+          "line": 318
         },
         {
           "name": "clear",
@@ -21226,7 +21286,7 @@
           "returnDescription": "",
           "throws": [],
           "propertyType": null,
-          "line": 297
+          "line": 332
         }
       ]
     },
@@ -61773,5 +61833,5 @@
     }
   ],
   "memberCount": 1776,
-  "generatedAt": "2026-12-29T01:39:10.551Z"
+  "generatedAt": "2026-12-29T02:52:53.571Z"
 }
