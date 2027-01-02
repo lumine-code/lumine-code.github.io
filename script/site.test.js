@@ -150,6 +150,41 @@ test("the home page and manual expose the same native theme button and initializ
   }
 });
 
+test("GitHub navigation opens the organization on every page", () => {
+  const { JSDOM } = require("jsdom");
+  const organization = "https://github.com/lumine-code";
+  for (const filename of [
+    "index.html",
+    "docs.html",
+    "api/index.html",
+    "packages.html",
+    "gallery.html",
+  ]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", filename), "utf8");
+    // Skip the generated API content between the header and footer.
+    const frame = JSDOM.fragment(
+      filename === "api/index.html"
+        ? html.replace(/<main\b[\s\S]*?<\/main>/, "")
+        : html,
+    );
+    assert.equal(
+      frame.querySelector(".nav-github")?.href,
+      organization,
+      filename,
+    );
+    for (const link of frame.querySelectorAll("footer a")) {
+      if (link.textContent.trim() === "GitHub")
+        assert.equal(link.href, organization, filename);
+    }
+    if (filename === "index.html") {
+      const card = [...frame.querySelectorAll(".home-resource")].find((link) =>
+        link.textContent.includes("On GitHub"),
+      );
+      assert.equal(card?.href, organization);
+    }
+  }
+});
+
 test("System is the default preference and follows live OS changes without storing them", () => {
   for (const systemDark of [false, true]) {
     const harness = siteHarness({ systemDark });
