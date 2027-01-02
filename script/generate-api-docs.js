@@ -801,7 +801,7 @@ function renderContent(api) {
 module.exports = () => renderContent(require("../api/api.json"));
 
 if (require.main === module) {
-  const { renderPage } = require("@asiloisad/site-kit");
+  const { renderPage } = require("@lumine-code/site-kit");
   const site = require("../site.json");
   const parser = require("@babel/parser");
   // --check renders everything and compares it with what is committed instead

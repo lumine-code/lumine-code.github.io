@@ -10,7 +10,7 @@ Served via GitHub Pages at **https://lumine-code.github.io**.
 
 ## Structure
 
-The layout comes from [Site Kit](https://github.com/asiloisad/site-kit), pinned in `package.json`. Run `npm ci`, edit `site.json` or the HTML fragments in `content/`, then run `npm run build` and `npm run build:check`. Commit the generated pages with their sources. The build reuses the checked-in API data, so it works without an editor checkout. Regenerate those data separately when the editor API changes.
+The layout comes from [Site Kit](https://github.com/lumine-code/site-kit), pinned in `package.json`. Run `npm ci`, edit `site.json` or the HTML fragments in `content/`, then run `npm run build` and `npm run build:check`. Commit the generated pages with their sources. The build reuses the checked-in API data, so it works without an editor checkout. Regenerate those data separately when the editor API changes.
 
 ```text
 site.json       # product copy, navigation, brand and page definitions
