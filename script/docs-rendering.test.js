@@ -64,7 +64,7 @@ function renderingHarness() {
   };
   const sourceLink = { hidden: true };
   const document = {
-    title: "",
+    title: source.match(/<title>([^<]+)<\/title>/)[1],
     addEventListener(name, listener) {
       assert.equal(name, "click");
       click = listener;
@@ -215,7 +215,7 @@ test("returning to a cached page prevents a slower page from replacing it", asyn
   await loadingB;
   assert.equal(harness.article.innerHTML, "page A");
   assert.equal(harness.location.hash, `#${pageA.route}`);
-  assert.equal(harness.document.title, `${pageA.title} — Lumine Documentation`);
+  assert.equal(harness.document.title, "Docs — Lumine");
   assert.deepEqual(harness.failures, []);
 });
 
@@ -231,7 +231,7 @@ test("a cold slow page fetch preserves the displayed article until the new page 
   harness.showLoaders();
   assert.equal(harness.article.contentNode, currentNode);
   assert.equal(harness.articleWrites, 1);
-  assert.equal(harness.document.title, `${pageA.title} — Lumine Documentation`);
+  assert.equal(harness.document.title, "Docs — Lumine");
   assert.equal(harness.loadingEl.textContent, `Loading ${pageB.title}…`);
 
   harness.succeed(pageB, "page B");
@@ -295,7 +295,7 @@ test("only the newest cold navigation can update the article or loading status",
   assert.equal(harness.articleWrites, 2);
   assert.equal(harness.loadingEl.textContent, "");
   assert.equal(harness.progressEl.hidden, true);
-  assert.equal(harness.document.title, `${pageC.title} — Lumine Documentation`);
+  assert.equal(harness.document.title, "Docs — Lumine");
 });
 
 test("a failed page clears loading state and the previously displayed page can be restored", async () => {
@@ -625,5 +625,5 @@ test("a stale fetch failure cannot replace the cached page with an error", async
   assert.deepEqual(harness.failures, []);
   assert.equal(harness.article.innerHTML, "page A");
   assert.equal(harness.location.hash, `#${pageA.route}`);
-  assert.equal(harness.document.title, `${pageA.title} — Lumine Documentation`);
+  assert.equal(harness.document.title, "Docs — Lumine");
 });

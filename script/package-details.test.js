@@ -27,6 +27,7 @@ async function harness(t, read) {
   );
   t.after(() => dom.window.close());
   const { window } = dom;
+  window.document.title = "Packages — Lumine";
   window.scrollTo = () => {};
   window.HTMLElement.prototype.scrollIntoView = () => {};
   window.fetch = read;
@@ -138,8 +139,10 @@ test("a slow previous version cannot replace the newly selected README", async (
     window.document.querySelector(".package-readme").textContent,
     /Old README/,
   );
+  assert.equal(window.document.title, "Packages — Lumine");
   window.document.querySelector(".package-back").click();
   await settled();
+  assert.equal(window.document.title, "Packages — Lumine");
   assert.equal(window.document.getElementById("packages-list").hidden, false);
   assert.equal(window.location.search, "?q=example");
 });

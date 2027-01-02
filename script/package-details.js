@@ -111,7 +111,6 @@
     if (!source) {
       detail.hidden = true;
       list.hidden = false;
-      document.title = "Packages — Lumine";
       if (selectedSource) {
         window.scrollTo(0, listScroll);
         const link = [...list.querySelectorAll("h2 a")].find(
@@ -158,7 +157,6 @@
       );
       return;
     }
-    document.title = `${item.name} — Lumine Packages`;
     const { refs, defaultId } = catalog.versions(item);
     const ref =
       refs.find((ref) => ref.id === params.get("ref")) ||
