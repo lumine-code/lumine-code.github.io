@@ -2,7 +2,6 @@
 
 const fs = require("fs");
 const path = require("path");
-const parser = require("@babel/parser");
 const MarkdownIt = require("markdown-it");
 
 const siteRoot = path.resolve(__dirname, "..");
@@ -17,26 +16,6 @@ function optionValue(name) {
   return value;
 }
 
-// --check renders everything and compares it with what is committed instead
-// of writing.
-const checkOnly = process.argv.includes("--check");
-const editorOption = optionValue("--editor") || process.env.LUMINE_CORE_ROOT;
-if (!editorOption) {
-  throw new Error(
-    "Pass --editor <path> or set LUMINE_CORE_ROOT to a Lumine editor checkout.",
-  );
-}
-const editorRoot = path.resolve(editorOption);
-const outputRoot = path.resolve(
-  optionValue("--output") || path.join(siteRoot, "api"),
-);
-const extractorPath = path.join(editorRoot, "script", "api-extractor.js");
-if (!fs.existsSync(extractorPath)) {
-  throw new Error(
-    `The editor checkout has no canonical API extractor: ${extractorPath}`,
-  );
-}
-const { SCHEMA_VERSION, extractApi } = require(extractorPath);
 // Enough of a lexer to colour an example, in every language the doc comments
 // actually use. A parser would be exact and would also refuse the fragments
 // half of these examples are, so this reads the shapes that are the same
@@ -531,7 +510,7 @@ function groupId(className, category) {
   return `${slug(className)}-group-${slug(category)}`;
 }
 
-function renderHtml(api) {
+function renderContent(api) {
   const [overviewClass, ...otherClasses] = api.classes;
   if (!overviewClass)
     throw new Error("The generated API has no overview class.");
@@ -693,40 +672,17 @@ function renderHtml(api) {
         .join("\n")}</div></section></section>`
     : "";
 
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lumine API reference</title>
-    <meta name="description" content="Generated API reference for Lumine ${escapeHtml(api.version)}." />
-    <link rel="icon" type="image/svg+xml" href="../assets/lumine.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script src="../script/site.js"></script>
-    <script src="../script/api-initial-state.js"></script>
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="../script/api-search.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#top">Skip to content</a>
-    <header class="nav">
-      <a class="brand" href="../index.html" aria-label="Lumine home"><img src="../assets/lumine.svg" alt="" width="34" height="34" /><span>Lumine</span></a>
-      <nav class="nav-links" aria-label="Primary navigation"><a href="../docs.html">Docs</a><a href="./" aria-current="page">API</a><a href="../packages.html">Packages</a><a href="../gallery.html">Gallery</a><a class="nav-github" href="https://github.com/lumine-code" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a class="nav-discord" href="https://discord.gg/VkUdqcu2vc" aria-label="Discord" title="Discord"><img src="../assets/discord.svg" alt="" width="20" height="20" /></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Color theme: System. Switch to Light." title="Color theme: System. Switch to Light.">System</button></nav>
-      <div class="page-loading-bar api-loading-bar" aria-hidden="true"></div>
-    </header>
-    <main class="api-main" id="top" tabindex="-1">
+  return {
+    description: `Generated API reference for Lumine ${api.version}.`,
+    html: `    <main class="api-main" id="top" tabindex="-1">
       <header class="api-header"><p class="eyebrow">03 / Reference</p><h1>Lumine API reference</h1><p>Explore the classes and methods you can use to extend Lumine.</p><p class="api-meta">Version ${escapeHtml(api.version)} &middot; ${api.classes.length} classes &middot; ${api.objects.length} objects &middot; ${api.memberCount} documented members</p></header>
       <div class="api-layout"><aside class="api-sidebar" data-api-sidebar>
         <form class="api-search" role="search"><label class="api-rail-heading" for="api-search-input">Find an API</label><div class="api-search-field"><input id="api-search-input" data-api-search type="search" placeholder="Class or method name" autocomplete="off" spellcheck="false" aria-controls="api-search-results" /><button type="button" aria-label="Clear API search" hidden>&times;</button></div></form>
         <p class="api-search-status" data-api-search-status role="status" hidden></p><nav class="api-search-results" id="api-search-results" data-api-search-results aria-label="API search results" hidden></nav>
         <details class="api-tree" open><summary class="api-rail-heading">Browse API</summary><nav class="api-tree-scroll" aria-label="API index">${apiIndexList}</nav></details></aside><article class="api-content">${classes}${functions}</article></div>
     </main>
-    <div class="api-toast" data-api-toast role="status" aria-live="polite">Link copied</div>
-    <footer class="footer"><a class="footer-brand" href="../index.html"><img src="../assets/lumine.svg" alt="" width="28" height="28" /><span>Lumine</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="../docs.html">Docs</a><a href="./">API</a><a href="https://github.com/lumine-code">GitHub</a><a href="https://github.com/lumine-code/lumine/issues">Issues</a><a href="https://github.com/orgs/lumine-code/discussions">Discussions</a><a href="https://discord.gg/VkUdqcu2vc">Discord</a><a href="https://github.com/lumine-code/lumine/releases">Releases</a></nav><p class="footer-legal">MIT licensed &middot; &copy; 2026 lumine-code</p></footer>
-    <script>
+    <div class="api-toast" data-api-toast role="status" aria-live="polite">Link copied</div>`,
+    afterFooter: `    <script>
       const navLinks = [...document.querySelectorAll('[data-api-nav]')];
       const expandableMembers = [...document.querySelectorAll('[data-api-expandable]')];
       const navigationTrees = [...document.querySelectorAll('details.api-tree')];
@@ -836,62 +792,91 @@ function renderHtml(api) {
 
       window.addEventListener('hashchange', () => showClass(true));
       showClass();
-    </script>
-  </body>
-</html>`;
+    </script>`,
+  };
 }
 
-const api = extractApi({ editorRoot, parser });
-if (api.schemaVersion !== SCHEMA_VERSION) {
-  throw new Error(
-    `Unsupported API schema ${api.schemaVersion}; expected ${SCHEMA_VERSION}.`,
+// Rebuild the website from the checked-in reference without a sibling editor.
+// Running the extractor directly also uses the shared page frame.
+module.exports = () => renderContent(require("../api/api.json"));
+
+if (require.main === module) {
+  const { renderPage } = require("@asiloisad/site-kit");
+  const site = require("../site.json");
+  const parser = require("@babel/parser");
+  // --check renders everything and compares it with what is committed instead
+  // of writing.
+  const checkOnly = process.argv.includes("--check");
+  const editorOption = optionValue("--editor") || process.env.LUMINE_CORE_ROOT;
+  if (!editorOption) {
+    throw new Error(
+      "Pass --editor <path> or set LUMINE_CORE_ROOT to a Lumine editor checkout.",
+    );
+  }
+  const editorRoot = path.resolve(editorOption);
+  const outputRoot = path.resolve(
+    optionValue("--output") || path.join(siteRoot, "api"),
   );
-}
-api.generatedAt = new Date().toISOString();
+  const extractorPath = path.join(editorRoot, "script", "api-extractor.js");
+  if (!fs.existsSync(extractorPath)) {
+    throw new Error(
+      `The editor checkout has no canonical API extractor: ${extractorPath}`,
+    );
+  }
+  const { SCHEMA_VERSION, extractApi } = require(extractorPath);
 
-const rendered = {
-  "api.json": `${JSON.stringify(api, null, 2)}\n`,
-  "index.html": renderHtml(api).replace(/[ \t]+$/gm, ""),
-};
-const summary = `${api.classes.length} classes, ${api.objects.length} objects and ${api.memberCount} documented members`;
+  const api = extractApi({ editorRoot, parser });
+  if (api.schemaVersion !== SCHEMA_VERSION) {
+    throw new Error(
+      `Unsupported API schema ${api.schemaVersion}; expected ${SCHEMA_VERSION}.`,
+    );
+  }
+  api.generatedAt = new Date().toISOString();
 
-// Timestamps differ on every run and checkout line endings depend on Git's
-// platform settings. Everything else — the version, the members,
-// the source line each one links to — is a real difference worth failing on:
-// a moved line number is a reference link that now points at the wrong code.
-function normalizeGeneratedOutput(contents, file) {
-  contents = contents.replace(/\r\n/g, "\n");
-  if (file !== "api.json") return contents;
-  return contents.replace(/^(\s*"generatedAt": ).*$/m, "$1null,");
-}
+  const rendered = {
+    "api.json": `${JSON.stringify(api, null, 2)}\n`,
+    "index.html": renderPage(site, "api/", renderContent(api)),
+  };
+  const summary = `${api.classes.length} classes, ${api.objects.length} objects and ${api.memberCount} documented members`;
 
-if (checkOnly) {
-  const stale = [];
-  for (const [file, contents] of Object.entries(rendered)) {
-    const committed = path.join(outputRoot, file);
-    const before = fs.existsSync(committed)
-      ? fs.readFileSync(committed, "utf8")
-      : null;
-    if (before === null) stale.push(`${file} has never been generated`);
-    else if (
-      normalizeGeneratedOutput(before, file) !==
-      normalizeGeneratedOutput(contents, file)
-    )
-      stale.push(
-        `${file} does not match the editor source it is generated from`,
-      );
+  // Timestamps differ on every run and checkout line endings depend on Git's
+  // platform settings. Everything else — the version, the members,
+  // the source line each one links to — is a real difference worth failing on:
+  // a moved line number is a reference link that now points at the wrong code.
+  function normalizeGeneratedOutput(contents, file) {
+    contents = contents.replace(/\r\n/g, "\n");
+    if (file !== "api.json") return contents;
+    return contents.replace(/^(\s*"generatedAt": ).*$/m, "$1null,");
   }
 
-  for (const line of stale) console.error(`error: ${line}`);
-  console.log(
-    `api reference: ${summary}, ${stale.length} file(s) out of date` +
-      (stale.length ? " — run npm run docs:api and commit the result" : ""),
-  );
-  process.exitCode = stale.length > 0 ? 1 : 0;
-} else {
-  fs.mkdirSync(outputRoot, { recursive: true });
-  for (const [file, contents] of Object.entries(rendered)) {
-    fs.writeFileSync(path.join(outputRoot, file), contents);
+  if (checkOnly) {
+    const stale = [];
+    for (const [file, contents] of Object.entries(rendered)) {
+      const committed = path.join(outputRoot, file);
+      const before = fs.existsSync(committed)
+        ? fs.readFileSync(committed, "utf8")
+        : null;
+      if (before === null) stale.push(`${file} has never been generated`);
+      else if (
+        normalizeGeneratedOutput(before, file) !==
+        normalizeGeneratedOutput(contents, file)
+      )
+        stale.push(
+          `${file} does not match the editor source it is generated from`,
+        );
+    }
+
+    for (const line of stale) console.error(`error: ${line}`);
+    console.log(
+      `api reference: ${summary}, ${stale.length} file(s) out of date` +
+        (stale.length ? " — run npm run docs:api and commit the result" : ""),
+    );
+    process.exitCode = stale.length > 0 ? 1 : 0;
+  } else {
+    fs.mkdirSync(outputRoot, { recursive: true });
+    for (const [file, contents] of Object.entries(rendered)) {
+      fs.writeFileSync(path.join(outputRoot, file), contents);
+    }
+    console.log(`Generated ${summary} in ${outputRoot}`);
   }
-  console.log(`Generated ${summary} in ${outputRoot}`);
 }

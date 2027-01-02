@@ -1,0 +1,72 @@
+<main id="packages" tabindex="-1">
+      <div class="section-line">
+        <p>Packages / Extend Lumine</p>
+        <p id="packages-total">The public catalog</p>
+      </div>
+      <div id="packages-list">
+        <section class="gallery-intro" aria-labelledby="packages-title">
+          <h1 id="packages-title">Make room for your workflow.</h1>
+          <p>
+            Find languages, themes, and tools in the
+            <a href="https://github.com/lumine-code/packages"
+              >Lumine package catalog ↗</a
+            >. Choose Install to open a package in Lumine. You can also find it
+            in Settings → Install.
+          </p>
+        </section>
+        <div
+          class="gallery-controls packages-controls"
+          role="search"
+          aria-label="Filter packages"
+        >
+          <label for="packages-search"
+            >Search packages<input
+              id="packages-search"
+              type="search"
+              placeholder="Try Python, notebook, dark theme…"
+              autocomplete="off"
+          /></label>
+          <label for="packages-category"
+            >Category<select id="packages-category">
+              <option value="all">Everything</option>
+              <option value="packages">Packages</option>
+              <option value="grammars">Grammars</option>
+              <option value="themes">Themes</option>
+            </select></label
+          >
+          <label for="packages-distribution"
+            >Included in Lumine<select id="packages-distribution" disabled>
+              <option value="all">All packages</option>
+              <option value="bundled">Bundled</option>
+              <option value="optional">Optional</option>
+            </select></label
+          >
+          <button type="button" id="packages-clear">Clear filters</button>
+        </div>
+        <p class="gallery-status" id="packages-status" role="status">
+          Loading the latest catalog…
+        </p>
+        <p class="gallery-status" id="packages-notice" hidden></p>
+        <noscript
+          ><p class="gallery-status">
+            Enable JavaScript to search, or
+            <a href="https://github.com/lumine-code/packages"
+              >browse the catalog on GitHub</a
+            >.
+          </p></noscript
+        >
+        <div class="gallery-grid" id="packages-grid"></div>
+        <div class="gallery-more-wrap">
+          <button class="btn" id="packages-more" type="button" hidden>
+            Show more packages</button
+          ><button class="btn" id="packages-retry" type="button" hidden>
+            Try again
+          </button>
+        </div>
+      </div>
+      <section
+        id="package-details"
+        hidden
+        aria-labelledby="package-title"
+      ></section>
+    </main>

@@ -457,6 +457,21 @@ test("loads shared presentation and an external API stylesheet without embedding
   const html = fs.readFileSync(path.join(fixture.output, "index.html"), "utf8");
   const { parse } = await import("parse5");
   const nodes = elements(parse(html));
+  const tabs = elements(nodes.find((node) => hasClass(node, "nav-links")));
+  for (const target of [
+    "../docs.html",
+    "./",
+    "../packages.html",
+    "../gallery.html",
+    "https://github.com/lumine-code",
+  ]) {
+    assert.ok(
+      tabs.some(
+        (node) => node.tagName === "a" && attribute(node, "href") === target,
+      ),
+      `Missing API navigation link to ${target}`,
+    );
+  }
   assert.deepEqual(
     nodes
       .filter(

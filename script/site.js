@@ -20,6 +20,7 @@
   const updateControls = () => {
     const label = `Color theme: ${labels[preference]}. Switch to ${labels[nextPreference()]}.`;
     document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.hidden = false;
       button.textContent = labels[preference];
       button.setAttribute("aria-label", label);
       button.setAttribute("title", label);

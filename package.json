@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "start": "node script/serve.js",
+    "build": "site-kit build",
+    "build:check": "site-kit check",
     "docs:api": "node script/generate-api-docs.js",
     "docs:api:check": "node script/generate-api-docs.js --check",
     "test:api-docs": "node --test script/generate-api-docs.test.js script/api-search.test.js",
@@ -15,6 +17,7 @@
     "assets:check": "node script/check-assets.js"
   },
   "devDependencies": {
+    "@asiloisad/site-kit": "https://codeload.github.com/asiloisad/site-kit/tar.gz/a92c050bb0843558ce6f626914648df54356a939",
     "@babel/parser": "^8.1.9",
     "dompurify": "^3.5.2",
     "jsdom": "^31.3.0",

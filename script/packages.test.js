@@ -136,7 +136,6 @@ test("all main pages expose Packages, including regenerated API navigation", () 
     "gallery.html",
     "packages.html",
     "api/index.html",
-    "script/generate-api-docs.js",
   ]) {
     const html = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
     assert.match(html, /href="(?:\.\.\/)?packages.html"/, file);

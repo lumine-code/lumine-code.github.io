@@ -1,0 +1,86 @@
+<main id="gallery" tabindex="-1">
+      <div class="section-line">
+        <p>Gallery / Lumine in use</p>
+        <p id="gallery-total">Editor and packages</p>
+      </div>
+      <section class="gallery-intro" aria-labelledby="gallery-title">
+        <h1 id="gallery-title">See what fits your workflow.</h1>
+        <p>
+          Real screenshots of the editor and its packages. Enlarge a screenshot
+          or open a package’s details to learn more and install it.
+        </p>
+      </section>
+      <div
+        class="gallery-controls"
+        role="search"
+        aria-label="Filter screenshots"
+      >
+        <label for="gallery-search"
+          >Search packages and features<input
+            id="gallery-search"
+            type="search"
+            placeholder="Try Jupyter, Python, search…"
+            autocomplete="off"
+        /></label>
+        <label for="gallery-category"
+          >Category<select id="gallery-category">
+            <option value="all">Everything</option>
+            <option value="editor">Editor</option>
+            <option value="packages">Packages</option>
+            <option value="grammars">Grammars</option>
+            <option value="themes">Themes</option>
+          </select></label
+        >
+        <button type="button" id="gallery-clear">Clear filters</button>
+      </div>
+      <p class="gallery-status" id="gallery-status" role="status">
+        Loading screenshots…
+      </p>
+      <noscript
+        ><p class="gallery-status">
+          Enable JavaScript to browse the gallery, or
+          <a href="https://github.com/lumine-code"
+            >explore the repositories on GitHub</a
+          >.
+        </p></noscript
+      >
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-more-wrap">
+        <button class="btn" id="gallery-more" type="button" hidden>
+          Show more screenshots
+        </button>
+      </div>
+    </main>
+    <dialog
+      class="gallery-viewer"
+      id="gallery-viewer"
+      aria-labelledby="gallery-viewer-title"
+      aria-describedby="gallery-viewer-caption"
+    >
+      <header>
+        <div class="gallery-card-heading">
+          <h2 id="gallery-viewer-title"></h2>
+          <span class="gallery-optional" title="Installed separately" hidden
+            >optional</span
+          >
+        </div>
+        <button type="button" data-close aria-label="Close preview" autofocus>
+          Close ×
+        </button>
+      </header>
+      <div class="gallery-viewer-image"><img alt="" /></div>
+      <p id="gallery-viewer-caption"></p>
+      <footer>
+        <a class="gallery-source" href="https://github.com/lumine-code"
+          >View image in repository ↗</a
+        >
+        <nav aria-label="Preview navigation">
+          <button type="button" data-previous aria-label="Previous screenshot">
+            ←</button
+          ><span class="gallery-position"></span
+          ><button type="button" data-next aria-label="Next screenshot">
+            →
+          </button>
+        </nav>
+      </footer>
+    </dialog>

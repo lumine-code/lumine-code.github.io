@@ -50,7 +50,7 @@ test("all main surfaces link to the gallery and it reuses the three-state theme 
     "index.html",
     "docs.html",
     "api/index.html",
-    "script/generate-api-docs.js",
+    "packages.html",
   ]) {
     assert.match(
       fs.readFileSync(path.join(root, file), "utf8"),

@@ -10,21 +10,25 @@ Served via GitHub Pages at **https://lumine-code.github.io**.
 
 ## Structure
 
+The layout comes from [Site Kit](https://github.com/asiloisad/site-kit), pinned in `package.json`. Run `npm ci`, edit `site.json` or the HTML fragments in `content/`, then run `npm run build` and `npm run build:check`. Commit the generated pages with their sources. The build reuses the checked-in API data, so it works without an editor checkout. Regenerate those data separately when the editor API changes.
+
 ```text
-index.html      # landing page
-packages.html   # live package catalog
+site.json       # product copy, navigation, brand and page definitions
+content/        # page-specific HTML for Docs, Packages and Gallery
+index.html      # generated landing page
+packages.html   # generated page for the live package catalog
 api/            # generated API reference and its presentation stylesheet
 docs/           # Markdown documentation rendered by docs.html
-styles.css      # shared themes, typography, landing page and manual styles
-script/site.js  # theme preference and shared keyboard navigation
-assets/         # logo assets
+styles.css      # generated themes, typography, landing page and manual styles
+script/site.js  # generated theme switcher and shared keyboard navigation
+assets/         # editor logo, icons and local fonts
 ```
 
 The manual has seven pages in six chapters: Getting started, Workspace, Customization, Packages and themes, Troubleshooting, and Extending Lumine. Detailed guides live in the editor's or owning package's `docs/`. `docs/manifest.json` declares the pages and redirects from retired routes, including heading-specific redirects when a section moved separately.
 
 Run `npm run test:docs` to check navigation, legacy redirects and links in the manual. External GitHub documentation links stay external; relative Markdown links and heading links are routed inside the manual.
 
-The theme button cycles through System, Light and Dark and shows the current preference. System follows live operating-system changes; an explicit theme is saved across pages. Shared colors and typography live in `styles.css`, and API-specific presentation lives in `api/styles.css`. Edit the API markup in `script/generate-api-docs.js`, then regenerate the reference. Run `npm run test:site` to check theme selection, storage fallback and keyboard navigation.
+The theme button cycles through System, Light and Dark and shows the current preference. System follows live operating-system changes. The browser remembers an explicit choice across pages. Edit shared colors and typography in Site Kit and API-specific presentation in `api/styles.css`. Edit the API markup in `script/generate-api-docs.js`, then regenerate the reference. Run `npm run test:site` to check theme selection, storage fallback and keyboard navigation.
 
 The API search finds classes, methods and properties by name or description. Qualified names such as `TextEditor.getText` work too. Search results open the matching contract, and the index scrolls with the page. The manual provides an on-page contents list and a direct link to each guide's source.
 

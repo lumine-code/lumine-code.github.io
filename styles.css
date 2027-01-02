@@ -1,3 +1,21 @@
+@font-face {
+  font-family: Archivo;
+  src: url(assets/fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(assets/fonts/inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url(assets/fonts/geist-mono.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --bg: #f2f1ee;
@@ -163,6 +181,7 @@ pre {
   object-fit: contain;
 }
 .nav-links > a,
+.nav-links > .nav-discord,
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -383,6 +402,49 @@ pre {
 .home-resource-arrow {
   color: var(--accent);
   font-size: 22px;
+}
+
+.brand .night,
+:root[data-theme="dark"] .brand .day {
+  display: none;
+}
+:root[data-theme="dark"] .brand .night {
+  display: block;
+}
+.nav-links > .nav-discord:disabled,
+.home-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.home-footer button {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.home-actions summary {
+  list-style: none;
+  cursor: pointer;
+}
+.home-actions summary::-webkit-details-marker {
+  display: none;
+}
+.home-actions details[open] summary span {
+  transform: rotate(90deg);
+}
+.home-actions details p {
+  margin: 12px auto 0;
+  color: var(--soft);
+  font-size: 15px;
+  text-wrap: balance;
+}
+.placeholder-title {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 96px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.placeholder .home-tagline {
+  text-wrap: balance;
 }
 
 /* Reading typography and navigation for the manual. */
@@ -848,6 +910,7 @@ button.nav-group-title::after {
     height: 26px;
   }
   .nav-links > a,
+  .nav-links > .nav-discord,
   .theme-toggle {
     padding: 0 12px;
     font-size: 12px;
@@ -866,6 +929,7 @@ button.nav-group-title::after {
     display: none;
   }
   .nav-links > a,
+  .nav-links > .nav-discord,
   .theme-toggle {
     padding-inline: 10px;
   }
@@ -967,6 +1031,14 @@ button.nav-group-title::after {
   }
 }
 @media (max-width: 380px) {
+  .compact-labels .section-line {
+    gap: 8px;
+    padding-inline: 16px;
+    font-size: 11px;
+  }
+  .compact-labels .home-kicker {
+    font-size: clamp(13px, 4.2vw, 16px);
+  }
   .brand {
     padding: 0 12px;
   }
@@ -977,6 +1049,7 @@ button.nav-group-title::after {
     flex: 1;
   }
   .nav-links > a,
+  .nav-links > .nav-discord,
   .theme-toggle {
     flex: 1;
     padding: 0 10px;
@@ -1004,6 +1077,7 @@ button.nav-group-title::after {
     margin-left: 0;
   }
   .nav-links > a,
+  .nav-links > .nav-discord,
   .theme-toggle {
     flex: 1 1 auto;
     min-width: 0;
